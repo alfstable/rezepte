@@ -1,0 +1,41 @@
+{
+  "name": "Kartoffelgratin",
+  "short": "Gratin dauphinois: Kartoffeln in Knoblauchsahne, langsam im Ofen gebacken.",
+  "lead": "Dünne Kartoffelscheiben in Sahne mit Knoblauch und Muskat, mit Comté bestreut und bei niedriger Hitze weich und cremig gebacken.",
+  "description": "Kartoffelgratin (Gratin dauphinois) mit Sahne, Knoblauch, Muskat und Comté, langsam bei 120 °C gebacken. Nach Marco Pierre White (BBC Maestro), angepasst.",
+  "added": "2026-12-17",
+  "icon": "gratin",
+  "servings": 4,
+  "time": { "prep": 20, "cook": 90, "active": 25 },
+  "category": "Beilage",
+  "cuisine": "Französisch",
+  "tags": ["Vegetarisch", "Ofen", "Gäste"],
+  "early": "Gut 1½ Std. im Ofen plus 10 Min. Ruhe: knapp 2 Std. vor dem Essen anfangen.",
+  "ingredients": [
+    { "group": "Gratin", "items": [
+      { "q": "800 g", "name": "festkochende Kartoffeln", "bring": "800 g Kartoffeln festkochend" },
+      { "q": "400 ml", "name": "Sahne", "bring": "2 Becher Sahne" },
+      { "q": "2", "name": "Knoblauchzehen", "note": "fein gerieben", "bring": "Knoblauch" },
+      { "q": "80 g", "name": "Comté oder Gruyère", "note": "gerieben" },
+      { "q": "1 EL", "name": "Butter", "note": "für Form und Alufolie" },
+      { "name": "Salz, Pfeffer, Muskatnuss", "bring": ["Salz", "Pfeffer", "Muskatnuss"] }
+    ]}
+  ],
+  "steps": [
+    { "icon": "oven", "title": "Ofen auf 120 °C Ober-/Unterhitze.", "text": "Auflaufform (ca. 20 × 25 cm) und ein Stück Alufolie buttern." },
+    { "icon": "mix", "title": "Knoblauchsahne anrühren.", "text": "Sahne mit Knoblauch, 1 gestrichenen TL Salz, Pfeffer und ein paar Abrieben Muskat verrühren. Kräftig würzen, die Kartoffeln nehmen viel Salz." },
+    { "icon": "cut", "title": "Kartoffeln in 2–3 mm Scheiben hobeln.", "text": "Schälen, gleichmäßig dünn hobeln, nicht waschen: die Stärke bindet die Sahne." },
+    { "icon": "spread", "title": "Schichten.", "text": "Scheiben dachziegelartig in die Form legen, nach jeder Lage Sahne darüber schöpfen. Die Sahne soll die Kartoffeln gerade bedecken. Käse obenauf." },
+    { "icon": "oven", "title": "Zugedeckt backen, 120 °C.", "text": "Mit der gebutterten Folie abdecken, [60 Min.] backen." },
+    { "icon": "oven", "title": "Offen fertig backen.", "text": "Folie ab, [20 Min.] weiterbacken. Fertig, wenn ein Messer ohne Widerstand durchgleitet und die Sahne am Rand dick blubbert. Wenig Farbe: zum Schluss [3–5 Min.] unter den Grill." },
+    { "icon": "serve", "title": "Ruhen lassen.", "text": "[10 Min.] stehen lassen, dann bindet die Sahne und das Gratin lässt sich sauber schneiden." }
+  ],
+  "side": "Zu Steak au poivre, Braten oder Lamm.",
+  "sideRecipe": "steak-au-poivre",
+  "drink": "Was zum Hauptgericht passt, z. B. trockener Lemberger.",
+  "notes": [
+    "Für 4 Personen auf 800 g umgerechnet (Vorlage: 1 kg Kartoffeln, 500 ml Sahne, 100 g Käse). Mengen und Zeiten nach der Nachschrift auf bigspud.co.uk."
+  ],
+  "source": { "title": "Gratin Dauphinois", "by": "Marco Pierre White (BBC Maestro)", "url": "https://www.youtube.com/watch?v=JtJJPIY3-l8" },
+  "video": { "youtube": "JtJJPIY3-l8", "name": "Gratin Dauphinois mit Marco Pierre White (BBC Maestro)" }
+}

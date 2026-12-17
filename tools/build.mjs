@@ -78,7 +78,7 @@ function check(slug, r) {
   for (const g of r.ingredients) for (const it of g.items) {
     if (it.q && !parseQ(it.q)) problems.push(`${slug}: Menge "${it.q}" nicht lesbar (Format: "350 g", "ca. 1 l", "3–4 Zweige")`);
   }
-  if (!r.source.url) problems.push(`${slug}: Quelle braucht eine url`);
+  if (!r.source.url && !r.source.own) problems.push(`${slug}: Quelle braucht eine url`);
 }
 
 // ---------- page chrome ----------
@@ -144,7 +144,7 @@ function recipePage(slug, r) {
     r.nutrition ? `<div class="fact"><span class="k">Pro Portion</span><span class="v">${r.nutrition.calories} kcal${r.nutrition.protein ? `, ${r.nutrition.protein} g Eiweiß` : ''}</span></div>` : '',
   ].join('');
   const src = r.source;
-  const credit = `Angepasst nach <a href="${esc(src.url)}">${esc(src.title)}${src.by ? ` von ${esc(src.by)}` : ''}</a>${src.remark ? ` (${esc(src.remark)})` : ''}.`;
+  const credit = src.own ? `${esc(src.title)}${src.by ? ` von ${esc(src.by)}` : ''}${src.remark ? ` (${esc(src.remark)})` : ''}.` : `Angepasst nach <a href="${esc(src.url)}">${esc(src.title)}${src.by ? ` von ${esc(src.by)}` : ''}</a>${src.remark ? ` (${esc(src.remark)})` : ''}.`;
   const icn = [r.icon, ...r.steps.map(s => s.icon)];
 
   return `${head({ title: `${r.name} – ${SITE_NAME}`, desc: r.description, url, depth: '../', extra: `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>\n` })}
