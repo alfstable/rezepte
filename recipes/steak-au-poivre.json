@@ -94,6 +94,11 @@
           "q": "200 ml",
           "name": "Sahne",
           "bring": "1 Becher Sahne"
+        },
+        {
+          "q": "1 TL",
+          "name": "grober Dijon-Senf",
+          "bring": "Grober Dijon-Senf"
         }
       ]
     }
@@ -131,8 +136,8 @@
     },
     {
       "icon": "simmer",
-      "title": "Demi-Glace und Sahne, köcheln.",
-      "text": "Einrühren, [3–4 Min.] köcheln, bis die Soße einen Löffel überzieht. Fleischsaft vom Brett dazu, mit Salz abschmecken."
+      "title": "Demi-Glace, Sahne und Senf, köcheln.",
+      "text": "Demi-Glace, Sahne und Senf einrühren, [3–4 Min.] köcheln, bis die Soße einen Löffel überzieht. Fleischsaft vom Brett dazu, mit Salz abschmecken."
     },
     {
       "icon": "taste",
