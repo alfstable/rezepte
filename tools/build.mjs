@@ -82,7 +82,8 @@ function check(slug, r) {
 }
 
 // ---------- page chrome ----------
-const head = ({ title, desc, url, depth, extra = '' }) => `<!doctype html>
+// image: link preview (WhatsApp, Signal, iMessage …); recipe photo if there is one, else the site card.
+const head = ({ title, desc, url, depth, extra = '', image = { src: 'assets/share.png', w: 1200, h: 630, alt: SITE_NAME }, ogTitle = title }) => `<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -92,10 +93,18 @@ const head = ({ title, desc, url, depth, extra = '' }) => `<!doctype html>
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${SITE_NAME}">
-<meta property="og:title" content="${esc(title)}">
+<meta property="og:title" content="${esc(ogTitle)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}assets/share.png">
+<meta property="og:image" content="${SITE}${image.src}">
+<meta property="og:image:secure_url" content="${SITE}${image.src}">
+<meta property="og:image:type" content="${image.src.endsWith('.png') ? 'image/png' : 'image/jpeg'}">
+<meta property="og:image:width" content="${image.w}">
+<meta property="og:image:height" content="${image.h}">
+<meta property="og:image:alt" content="${esc(image.alt)}">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}${image.src}">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121a2b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${depth}assets/icon.svg" type="image/svg+xml">
@@ -147,7 +156,7 @@ function recipePage(slug, r) {
   const credit = src.own ? `${esc(src.title)}${src.by ? ` von ${esc(src.by)}` : ''}${src.remark ? ` (${esc(src.remark)})` : ''}.` : `Angepasst nach <a href="${esc(src.url)}">${esc(src.title)}${src.by ? ` von ${esc(src.by)}` : ''}</a>${src.remark ? ` (${esc(src.remark)})` : ''}.`;
   const icn = [r.icon, ...r.steps.map(s => s.icon)];
 
-  return `${head({ title: `${r.name} – ${SITE_NAME}`, desc: r.description, url, depth: '../', extra: `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>\n` })}
+  return `${head({ title: `${r.name} – ${SITE_NAME}`, ogTitle: r.name, desc: r.description, url, depth: '../', ...(r.photo && { image: { src: r.photo.src, w: 1200, h: r.photo.h || 675, alt: r.photo.alt || r.name } }), extra: `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>\n` })}
 <body class="recipe" data-slug="${slug}">
 ${sprite(icn)}
 ${masthead('../')}

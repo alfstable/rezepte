@@ -77,6 +77,7 @@ Rules:
 - **Bring line**: by default `q + name` (e.g. `800 g Süßkartoffeln`), German supermarket names. Use `"bring"` when the shopping item differs (a string, a list, or `false` to leave it out).
 - **Optional**: `"optional": true` on a group or an item adds ` (optional)` to its Bring lines, so it can be spotted and unticked in Bring's import screen (Bring has no ingredient sections). Name the group e.g. `"Toppings (optional)"` so the page says it too.
 - **Steps**: start with the action and the heat or doneness cue. `[ … ]` marks a time; times up to 6 hours become tappable timers.
+- **Link preview** (WhatsApp etc.): a recipe with a `photo` shares that photo (`og:image` with size); without one the site card `assets/share.png` is used. WhatsApp caches previews per URL.
 - **Illustrations**: drawn SVGs only. A hero `photo` is optional and only when we chose it on purpose; always credit it. Step icons: `cut marinate fridge dry simmer oven sear stir pour serve mix taste roll spread`. Dish icons: `pasta bowl pot tray steak gratin`. New ones go into `assets/icons.svg` (64×64, classes `i-o` line, `i-s` fill, `i-a` accent).
 - **Source**: always credit with a link.
 - No caraway (Kümmel); the build refuses it. Cumin (Kreuzkümmel) is fine.
