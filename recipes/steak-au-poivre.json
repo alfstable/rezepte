@@ -5,38 +5,140 @@
   "description": "Steak au poivre: Rumpsteak mit Pfeffersoße aus grünem Pfeffer in Lake, Cognac, Wein, Demi-Glace und Sahne. Arons Familienrezept, dazu Kartoffelgratin.",
   "added": "2026-12-17",
   "icon": "steak",
+  "photo": {
+    "src": "assets/photos/steak-au-poivre.jpg",
+    "alt": "Zwei Steaks mit Pfefferkruste in cremiger Pfeffersoße auf ovaler weißer Platte, eines in Scheiben geschnitten, rosa innen",
+    "credit": "Symbolfoto"
+  },
   "servings": 4,
-  "time": { "prep": 15, "cook": 20, "active": 30, "extra": "+ 30 Min. Steaks temperieren" },
+  "time": {
+    "prep": 15,
+    "cook": 20,
+    "active": 30,
+    "extra": "+ 30 Min. Steaks temperieren"
+  },
   "category": "Hauptgericht",
   "cuisine": "Französisch",
-  "tags": ["Rind", "Klassiker", "Gäste"],
+  "tags": [
+    "Rind",
+    "Klassiker",
+    "Gäste"
+  ],
   "early": "Steaks 30–45 Min. vorher aus dem Kühlschrank nehmen. Das Gratin braucht gut 1½ Std.: zuerst in den Ofen schieben.",
   "ingredients": [
-    { "group": "Steaks", "items": [
-      { "q": "4", "name": "Rumpsteaks", "note": "je ca. 200–250 g, 2,5–3 cm dick", "bring": "4 Rumpsteaks" },
-      { "q": "2 EL", "name": "Butterschmalz", "note": "oder Rapsöl" },
-      { "q": "1 EL", "name": "Butter" },
-      { "name": "Salz, schwarzer Pfeffer", "note": "grob geschrotet", "bring": ["Salz", "Schwarzer Pfeffer"] }
-    ]},
-    { "group": "Pfeffersoße", "items": [
-      { "q": "1", "name": "Zwiebel", "note": "fein gewürfelt" },
-      { "q": "1", "name": "Knoblauchzehe", "note": "fein gehackt", "bring": "Knoblauch" },
-      { "q": "2 EL", "name": "grüner Pfeffer in Lake", "note": "abgetropft, durch die Knoblauchpresse gedrückt", "bring": "1 Glas grüner Pfeffer in Lake" },
-      { "q": "4 cl", "name": "Cognac oder Weinbrand", "bring": "Cognac oder Weinbrand" },
-      { "q": "100 ml", "name": "trockener Weiß- oder Rotwein", "bring": "Trockener Wein" },
-      { "q": "2 EL", "name": "Demi-Glace oder Soßenkonzentrat", "note": "z. B. Kalbsfond-Konzentrat", "bring": "Demi-Glace oder Soßenkonzentrat" },
-      { "q": "200 ml", "name": "Sahne", "bring": "1 Becher Sahne" }
-    ]}
+    {
+      "group": "Steaks",
+      "items": [
+        {
+          "q": "4",
+          "name": "Rumpsteaks",
+          "note": "je ca. 200–250 g, 2,5–3 cm dick",
+          "bring": "4 Rumpsteaks"
+        },
+        {
+          "q": "2 EL",
+          "name": "Butterschmalz",
+          "note": "oder Rapsöl"
+        },
+        {
+          "q": "1 EL",
+          "name": "Butter"
+        },
+        {
+          "name": "Salz, schwarzer Pfeffer",
+          "note": "grob geschrotet",
+          "bring": [
+            "Salz",
+            "Schwarzer Pfeffer"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Pfeffersoße",
+      "items": [
+        {
+          "q": "1",
+          "name": "Zwiebel",
+          "note": "fein gewürfelt"
+        },
+        {
+          "q": "1",
+          "name": "Knoblauchzehe",
+          "note": "fein gehackt",
+          "bring": "Knoblauch"
+        },
+        {
+          "q": "2 EL",
+          "name": "grüner Pfeffer in Lake",
+          "note": "abgetropft, durch die Knoblauchpresse gedrückt",
+          "bring": "1 Glas grüner Pfeffer in Lake"
+        },
+        {
+          "q": "4 cl",
+          "name": "Cognac oder Weinbrand",
+          "bring": "Cognac oder Weinbrand"
+        },
+        {
+          "q": "100 ml",
+          "name": "trockener Weiß- oder Rotwein",
+          "bring": "Trockener Wein"
+        },
+        {
+          "q": "2 EL",
+          "name": "Demi-Glace oder Soßenkonzentrat",
+          "note": "z. B. Kalbsfond-Konzentrat",
+          "bring": "Demi-Glace oder Soßenkonzentrat"
+        },
+        {
+          "q": "200 ml",
+          "name": "Sahne",
+          "bring": "1 Becher Sahne"
+        }
+      ]
+    }
   ],
   "steps": [
-    { "icon": "dry", "title": "Steaks temperieren.", "text": "[30–45 Min.] vor dem Braten aus dem Kühlschrank, gut trocken tupfen. Gratin jetzt schon im Ofen." },
-    { "icon": "cut", "title": "Soße vorbereiten.", "text": "Zwiebel fein würfeln, Knoblauch hacken, grünen Pfeffer abtropfen und durch die Knoblauchpresse drücken. Alles neben den Herd stellen." },
-    { "icon": "sear", "title": "Steaks braten, hohe Hitze.", "text": "Pfanne sehr heiß, Butterschmalz. Steaks salzen, je Seite [2–3 Min.] bis tief braun. Butter dazu, schäumend über die Steaks löffeln. Kern 52–54 °C für medium-rare, 57 °C für medium." },
-    { "icon": "serve", "title": "Steaks ruhen lassen.", "text": "Auf ein warmes Brett, grob pfeffern, locker mit Alufolie abdecken, [5 Min.] ruhen lassen. Saft auffangen." },
-    { "icon": "stir", "title": "Zwiebel anschwitzen, mittlere Hitze.", "text": "Im Bratfett [2–3 Min.] bis glasig. Knoblauch und Pfeffer [30 Sek.] mitrühren, nicht bräunen." },
-    { "icon": "pour", "title": "Mit Cognac und Wein ablöschen.", "text": "Pfanne kurz vom Herd, Cognac angießen (wer flambiert: Dunstabzug aus, Abstand). Bratsatz loskratzen, fast ganz einkochen. Wein dazu, [2 Min.] auf die Hälfte einkochen." },
-    { "icon": "simmer", "title": "Demi-Glace und Sahne, köcheln.", "text": "Einrühren, [3–4 Min.] köcheln, bis die Soße einen Löffel überzieht. Fleischsaft vom Brett dazu, mit Salz abschmecken." },
-    { "icon": "taste", "title": "Anrichten.", "text": "Steaks in Scheiben schneiden oder ganz servieren, Soße darüber, Gratin daneben." }
+    {
+      "icon": "dry",
+      "title": "Steaks temperieren.",
+      "text": "[30–45 Min.] vor dem Braten aus dem Kühlschrank, gut trocken tupfen. Gratin jetzt schon im Ofen."
+    },
+    {
+      "icon": "cut",
+      "title": "Soße vorbereiten.",
+      "text": "Zwiebel fein würfeln, Knoblauch hacken, grünen Pfeffer abtropfen und durch die Knoblauchpresse drücken. Alles neben den Herd stellen."
+    },
+    {
+      "icon": "sear",
+      "title": "Steaks braten, hohe Hitze.",
+      "text": "Pfanne sehr heiß, Butterschmalz. Steaks salzen, je Seite [2–3 Min.] bis tief braun. Butter dazu, schäumend über die Steaks löffeln. Kern 52–54 °C für medium-rare, 57 °C für medium."
+    },
+    {
+      "icon": "serve",
+      "title": "Steaks ruhen lassen.",
+      "text": "Auf ein warmes Brett, grob pfeffern, locker mit Alufolie abdecken, [5 Min.] ruhen lassen. Saft auffangen."
+    },
+    {
+      "icon": "stir",
+      "title": "Zwiebel anschwitzen, mittlere Hitze.",
+      "text": "Im Bratfett [2–3 Min.] bis glasig. Knoblauch und Pfeffer [30 Sek.] mitrühren, nicht bräunen."
+    },
+    {
+      "icon": "pour",
+      "title": "Mit Cognac und Wein ablöschen.",
+      "text": "Pfanne kurz vom Herd, Cognac angießen (wer flambiert: Dunstabzug aus, Abstand). Bratsatz loskratzen, fast ganz einkochen. Wein dazu, [2 Min.] auf die Hälfte einkochen."
+    },
+    {
+      "icon": "simmer",
+      "title": "Demi-Glace und Sahne, köcheln.",
+      "text": "Einrühren, [3–4 Min.] köcheln, bis die Soße einen Löffel überzieht. Fleischsaft vom Brett dazu, mit Salz abschmecken."
+    },
+    {
+      "icon": "taste",
+      "title": "Anrichten.",
+      "text": "Steaks in Scheiben schneiden oder ganz servieren, Soße darüber, Gratin daneben."
+    }
   ],
   "side": "Kartoffelgratin, dazu grüne Bohnen oder ein Feldsalat.",
   "sideRecipe": "kartoffelgratin",
@@ -45,5 +147,10 @@
     "Mengen ergänzt: Arons Zutatenliste hatte keine. Gepresster grüner Pfeffer verteilt die Schärfe gleichmäßig in der Soße.",
     "Alkohol verkocht beim Einkochen größtenteils, aber nie ganz."
   ],
-  "source": { "title": "Pfeffersoße", "by": "Aron", "own": true, "remark": "Familienrezept" }
+  "source": {
+    "title": "Pfeffersoße",
+    "by": "Aron",
+    "own": true,
+    "remark": "Familienrezept"
+  }
 }
