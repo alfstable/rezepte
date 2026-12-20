@@ -13,8 +13,8 @@
   "servings": 8,
   "time": {
     "prep": 40,
-    "cook": 170,
-    "active": 80
+    "cook": 180,
+    "active": 75
   },
   "category": "Hauptgericht",
   "cuisine": "Italienisch",
@@ -175,8 +175,10 @@
       "group": "Zum Schichten",
       "items": [
         {
-          "q": "500 g",
-          "name": "Lasagneplatten"
+          "q": "750 g",
+          "name": "frische Lasagneplatten",
+          "note": "Kühlregal, nicht vorkochen",
+          "bring": "750 g frische Lasagneplatten (Kühlregal)"
         },
         {
           "q": "100 g",
@@ -224,22 +226,17 @@
     {
       "icon": "taste",
       "title": "Bechamel fertig machen, Herd aus.",
-      "text": "Zwiebel und Körner raus, Salz, Muskat, Parmesan nach und nach einrühren."
-    },
-    {
-      "icon": "simmer",
-      "title": "Platten vorkochen, kräftig gesalzenes Wasser.",
-      "text": "Großer Topf, höchstens [2–3 Min.], Platten versetzt einlegen, nicht rühren. Ofen auf 180 °C Ober-/Unterhitze."
+      "text": "Zwiebel und Körner raus, Salz, Muskat, Parmesan nach und nach einrühren. Ofen auf 180 °C Ober-/Unterhitze."
     },
     {
       "icon": "spread",
       "title": "Schichten.",
-      "text": "2 Löffel Bechamel in die Form, dann Platten, Bechamel, Bolognese, wiederholen. Oberste Bechamel etwas dünner, Mozzarella und Parmesan drauf."
+      "text": "2 Löffel Bechamel in die Form, dann frische Platten, Bechamel, Bolognese, wiederholen. Oberste Bechamel etwas dünner, Mozzarella und Parmesan drauf."
     },
     {
       "icon": "oven",
       "title": "Backen, 180 °C.",
-      "text": "[ca. 20 Min.], bis der Käse goldbraun gefleckt ist und es am Rand blubbert."
+      "text": "[25–30 Min.], bis der Käse goldbraun gefleckt ist, es am Rand blubbert und ein Messer ohne Widerstand durch die Platten geht."
     },
     {
       "icon": "serve",
@@ -250,7 +247,7 @@
   "side": "Grüner Salat mit Zitronen-Vinaigrette.",
   "drink": "Trockener Chianti Classico oder Montepulciano d'Abruzzo.",
   "notes": [
-    "Tims Tipps: Platten in Salzwasser vorkochen, damit die Lasagne nicht fad wird; Parmesanrinde in der Bolognese mitkochen. Form ca. 25×35 cm."
+    "Mit frischen Platten statt Tims vorgekochten getrockneten: Bolognese und Bechamel ruhig kräftig abschmecken, die Platten bringen kein Salz mit. Tipp: Parmesanrinde in der Bolognese mitkochen. Form ca. 25×35 cm."
   ],
   "source": {
     "title": "An diesem Lasagne Rezept arbeite ich seit 13 Jahren",
