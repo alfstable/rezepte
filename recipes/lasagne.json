@@ -1,0 +1,264 @@
+{
+  "name": "Lasagne",
+  "short": "Bolognese mit Salsiccia, cremige Parmesan-Bechamel und gratinierter Käse.",
+  "lead": "Würzige Bolognese aus Rind, Schwein und Salsiccia, eine Bechamel mit Nelke und Lorbeer, Schicht für Schicht gebaut und goldbraun überbacken.",
+  "description": "Lasagne mit Bolognese aus gemischtem Hack und Salsiccia, Rotwein und Kräutern, Parmesan-Bechamel und Mozzarella. Nach Tim Armann (Brot mit Ei).",
+  "added": "2026-12-20",
+  "icon": "pasta",
+  "photo": {
+    "src": "assets/photos/lasagne.jpg",
+    "alt": "Ein Stück Lasagne mit goldbraun gratiniertem Käse auf einem hellen Teller, dahinter die Auflaufform, Tomate, Basilikum und Parmesan",
+    "credit": "Symbolfoto"
+  },
+  "servings": 8,
+  "time": {
+    "prep": 40,
+    "cook": 170,
+    "active": 80
+  },
+  "category": "Hauptgericht",
+  "cuisine": "Italienisch",
+  "tags": [
+    "Pasta",
+    "Rind",
+    "Schwein",
+    "Gäste",
+    "Am Vortag",
+    "Wochenende"
+  ],
+  "early": "Die Bolognese schmort 2 Std., dazu Backen und Ruhen: ca. 3½ Std. vorher anfangen. Bolognese oder ganze Lasagne gehen gut am Vortag.",
+  "ingredients": [
+    {
+      "group": "Bolognese",
+      "items": [
+        {
+          "q": "2",
+          "name": "Karotten"
+        },
+        {
+          "q": "4 Stangen",
+          "name": "Staudensellerie",
+          "bring": "1 Staudensellerie"
+        },
+        {
+          "q": "60 g",
+          "name": "Fenchel",
+          "bring": "1 Fenchelknolle"
+        },
+        {
+          "q": "4",
+          "name": "gelbe Zwiebeln"
+        },
+        {
+          "q": "2",
+          "name": "Knoblauchzehen",
+          "bring": "Knoblauch"
+        },
+        {
+          "q": "6 EL",
+          "name": "Olivenöl"
+        },
+        {
+          "q": "1000 g",
+          "name": "gemischtes Hackfleisch",
+          "note": "Rind und Schwein"
+        },
+        {
+          "q": "4",
+          "name": "Salsiccia",
+          "note": "Brät aus der Haut",
+          "bring": "4 Salsiccia (oder grobe Bratwurst)"
+        },
+        {
+          "q": "4 EL",
+          "name": "Tomatenmark"
+        },
+        {
+          "q": "6–8 Zweige",
+          "name": "Thymian",
+          "bring": "1 Bund Thymian"
+        },
+        {
+          "q": "2 Zweige",
+          "name": "Rosmarin",
+          "bring": "1 Bund Rosmarin"
+        },
+        {
+          "q": "4 Zweige",
+          "name": "Oregano",
+          "bring": "1 Bund Oregano"
+        },
+        {
+          "q": "4",
+          "name": "Lorbeerblätter",
+          "bring": "Lorbeerblätter"
+        },
+        {
+          "q": "250 ml",
+          "name": "trockener Rotwein"
+        },
+        {
+          "q": "600 g",
+          "name": "passierte Tomaten"
+        },
+        {
+          "q": "300 ml",
+          "name": "Gemüsebrühe"
+        },
+        {
+          "q": "120 ml",
+          "name": "Milch"
+        },
+        {
+          "q": "140 g",
+          "name": "Parmesan"
+        },
+        {
+          "name": "Salz, Pfeffer",
+          "bring": [
+            "Salz",
+            "Pfeffer"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Bechamel",
+      "items": [
+        {
+          "q": "1",
+          "name": "weiße Zwiebel"
+        },
+        {
+          "q": "50 g",
+          "name": "Butter"
+        },
+        {
+          "q": "50 g",
+          "name": "Mehl"
+        },
+        {
+          "q": "700 ml",
+          "name": "kalte Milch"
+        },
+        {
+          "q": "3",
+          "name": "Gewürznelken",
+          "bring": "Gewürznelken"
+        },
+        {
+          "q": "1",
+          "name": "Lorbeerblatt",
+          "bring": false
+        },
+        {
+          "q": "4–5",
+          "name": "Pfefferkörner",
+          "bring": "Pfefferkörner"
+        },
+        {
+          "q": "2 Prisen",
+          "name": "Salz",
+          "bring": false
+        },
+        {
+          "name": "Muskatnuss",
+          "bring": "Muskatnuss"
+        },
+        {
+          "q": "150 g",
+          "name": "Parmesan"
+        }
+      ]
+    },
+    {
+      "group": "Zum Schichten",
+      "items": [
+        {
+          "q": "500 g",
+          "name": "Lasagneplatten"
+        },
+        {
+          "q": "100 g",
+          "name": "Parmesan"
+        },
+        {
+          "q": "250 g",
+          "name": "schnittfester Mozzarella",
+          "bring": "250 g Mozzarella am Stück (schnittfest)"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "icon": "cut",
+      "title": "Gemüse fein würfeln.",
+      "text": "Karotten, Fenchel, Sellerie, Zwiebeln klein würfeln, Knoblauch fein hacken."
+    },
+    {
+      "icon": "sear",
+      "title": "Hack und Salsiccia anbraten, mittlere bis hohe Hitze.",
+      "text": "Reichlich Olivenöl im schweren Bräter. Hack und Salsiccia-Brät (aus der Pelle) [10–15 Min.] krümelig braun braten, bis sich Röststoffe am Boden bilden."
+    },
+    {
+      "icon": "stir",
+      "title": "Gemüse im Bratfett anschwitzen.",
+      "text": "Gemüse dazu, leicht salzen, [ca. 8 Min.] bis glasig. Knoblauch und Tomatenmark [2–3 Min.] mitrösten."
+    },
+    {
+      "icon": "pour",
+      "title": "Ablöschen und auffüllen.",
+      "text": "Rotwein angießen, Bratsatz lösen, kurz einkochen. Passata, Brühe, Lorbeer und Kräuterzweige dazu."
+    },
+    {
+      "icon": "simmer",
+      "title": "Zugedeckt schmoren, kleine Hitze.",
+      "text": "[2 Std.] sanft simmern, bis weich und sämig. Kräuter raus, Milch und Parmesan einrühren, kräftig abschmecken."
+    },
+    {
+      "icon": "stir",
+      "title": "Bechamel, mittlere bis kleine Hitze.",
+      "text": "Butter schmelzen, Mehl blond anschwitzen, kalte Milch nach und nach einrühren. Zwiebel mit Lorbeer und Nelken spicken, mit Pfefferkörnern [15 Min.] leise köcheln, rühren."
+    },
+    {
+      "icon": "taste",
+      "title": "Bechamel fertig machen, Herd aus.",
+      "text": "Zwiebel und Körner raus, Salz, Muskat, Parmesan nach und nach einrühren."
+    },
+    {
+      "icon": "simmer",
+      "title": "Platten vorkochen, kräftig gesalzenes Wasser.",
+      "text": "Großer Topf, höchstens [2–3 Min.], Platten versetzt einlegen, nicht rühren. Ofen auf 180 °C Ober-/Unterhitze."
+    },
+    {
+      "icon": "spread",
+      "title": "Schichten.",
+      "text": "2 Löffel Bechamel in die Form, dann Platten, Bechamel, Bolognese, wiederholen. Oberste Bechamel etwas dünner, Mozzarella und Parmesan drauf."
+    },
+    {
+      "icon": "oven",
+      "title": "Backen, 180 °C.",
+      "text": "[ca. 20 Min.], bis der Käse goldbraun gefleckt ist und es am Rand blubbert."
+    },
+    {
+      "icon": "serve",
+      "title": "Ruhen lassen, dann anschneiden.",
+      "text": "Mind. [15 Min.], besser bis 1 Std., dann halten die Schichten."
+    }
+  ],
+  "side": "Grüner Salat mit Zitronen-Vinaigrette.",
+  "drink": "Trockener Chianti Classico oder Montepulciano d'Abruzzo.",
+  "notes": [
+    "Tims Tipps: Platten in Salzwasser vorkochen, damit die Lasagne nicht fad wird; Parmesanrinde in der Bolognese mitkochen. Form ca. 25×35 cm."
+  ],
+  "source": {
+    "title": "An diesem Lasagne Rezept arbeite ich seit 13 Jahren",
+    "by": "Tim Armann (Brot mit Ei)",
+    "url": "https://www.youtube.com/watch?v=bI5mVP00mQE"
+  },
+  "video": {
+    "youtube": "bI5mVP00mQE",
+    "name": "Brot mit Ei: Lasagne"
+  }
+}
