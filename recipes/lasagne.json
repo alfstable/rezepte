@@ -60,13 +60,12 @@
         },
         {
           "q": "1000 g",
-          "name": "gemischtes Hackfleisch",
-          "note": "Rind und Schwein"
+          "name": "Hack, Rind und Schwein",
+          "bring": "1000 g gemischtes Hackfleisch"
         },
         {
           "q": "4",
           "name": "Salsiccia",
-          "note": "Brät aus der Haut",
           "bring": "4 Salsiccia (oder grobe Bratwurst)"
         },
         {
@@ -177,7 +176,6 @@
         {
           "q": "750 g",
           "name": "frische Lasagneplatten",
-          "note": "Kühlregal, nicht vorkochen",
           "bring": "750 g frische Lasagneplatten (Kühlregal)"
         },
         {
@@ -236,7 +234,7 @@
     {
       "icon": "oven",
       "title": "Backen, 180 °C.",
-      "text": "[25–30 Min.], bis der Käse goldbraun gefleckt ist, es am Rand blubbert und ein Messer ohne Widerstand durch die Platten geht."
+      "text": "[25–30 Min.], bis der Käse goldbraun gefleckt ist und ein Messer ohne Widerstand durch die Platten geht."
     },
     {
       "icon": "serve",
@@ -247,7 +245,7 @@
   "side": "Grüner Salat mit Zitronen-Vinaigrette.",
   "drink": "Trockener Chianti Classico oder Montepulciano d'Abruzzo.",
   "notes": [
-    "Mit frischen Platten statt Tims vorgekochten getrockneten: Bolognese und Bechamel ruhig kräftig abschmecken, die Platten bringen kein Salz mit. Tipp: Parmesanrinde in der Bolognese mitkochen. Form ca. 25×35 cm."
+    "Frische Platten bringen kein Salz mit: Soßen kräftig abschmecken. Tims Buch: getrocknete Platten roh schichten, 30–40 Min. backen. Tipp: Parmesanrinde in der Bolognese mitkochen."
   ],
   "source": {
     "title": "An diesem Lasagne Rezept arbeite ich seit 13 Jahren",
