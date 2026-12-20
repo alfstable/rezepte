@@ -194,7 +194,7 @@
     {
       "icon": "cut",
       "title": "Gemüse fein würfeln.",
-      "text": "Karotten, Fenchel, Sellerie, Zwiebeln klein würfeln, Knoblauch fein hacken."
+      "text": "Karotten, Fenchel, Sellerie, Zwiebeln klein würfeln, Knoblauch fein hacken. Thymian, Rosmarin, Oregano abzupfen und hacken."
     },
     {
       "icon": "sear",
@@ -209,12 +209,12 @@
     {
       "icon": "pour",
       "title": "Ablöschen und auffüllen.",
-      "text": "Rotwein angießen, Bratsatz lösen, kurz einkochen. Passata, Brühe, Lorbeer und Kräuterzweige dazu."
+      "text": "Kräuter dazu, mit Rotwein ablöschen, Bratsatz lösen, Wein vollständig einkochen. Passata, Brühe und Lorbeer dazu."
     },
     {
       "icon": "simmer",
       "title": "Zugedeckt schmoren, kleine Hitze.",
-      "text": "[2 Std.] sanft simmern, bis weich und sämig. Kräuter raus, Milch und Parmesan einrühren, kräftig abschmecken."
+      "text": "[2 Std.] sanft simmern, bis weich und sämig. Lorbeer raus, Milch und Parmesan einrühren, kräftig abschmecken."
     },
     {
       "icon": "stir",
