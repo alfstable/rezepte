@@ -175,9 +175,9 @@
       "group": "Zum Schichten",
       "items": [
         {
-          "q": "1000 g",
+          "q": "500 g",
           "name": "frischer Nudelteig",
-          "bring": "2 Packungen Nudelteig (Bürger, Kühlregal)"
+          "bring": "1 Packung Nudelteig (Bürger, Kühlregal)"
         },
         {
           "q": "100 g",
@@ -246,7 +246,7 @@
   "side": "Grüner Salat mit Zitronen-Vinaigrette.",
   "drink": "Trockener Chianti Classico oder Montepulciano d'Abruzzo.",
   "notes": [
-    "Frischer Nudelteig (z. B. Bürger, 2 × 500 g) wird nicht vorgekocht; Reste einfrieren. Er bringt kein Salz mit: Soßen kräftig abschmecken. Tims Buch: getrocknete Platten roh schichten, 30–40 Min. backen."
+    "Frischer Nudelteig (z. B. Bürger, 500 g) wird nicht vorgekocht. Er bringt kein Salz mit: Soßen kräftig abschmecken. Tims Buch: getrocknete Platten roh schichten, 30–40 Min. backen."
   ],
   "source": {
     "title": "An diesem Lasagne Rezept arbeite ich seit 13 Jahren",
