@@ -7,8 +7,9 @@
   "icon": "pasta",
   "photo": {
     "src": "assets/photos/lasagne.jpg",
-    "alt": "Ein Stück Lasagne mit goldbraun gratiniertem Käse auf einem hellen Teller, dahinter die Auflaufform, Tomate, Basilikum und Parmesan",
-    "credit": "Symbolfoto"
+    "alt": "Ein Stück Lasagne mit vielen Schichten wird mit dem Heber aus der Auflaufform gehoben",
+    "credit": "Tim Armann, Mach's lecker! (DK Verlag)",
+    "href": "https://www.dorlingkindersley.de/buch/tim-armann-mach-s-lecker-9783831049301"
   },
   "servings": 8,
   "time": {
