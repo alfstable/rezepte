@@ -175,9 +175,9 @@
       "group": "Zum Schichten",
       "items": [
         {
-          "q": "750 g",
-          "name": "frische Lasagneplatten",
-          "bring": "750 g frische Lasagneplatten (Kühlregal)"
+          "q": "1000 g",
+          "name": "frischer Nudelteig",
+          "bring": "2 Packungen Nudelteig (Bürger, Kühlregal)"
         },
         {
           "q": "100 g",
@@ -229,13 +229,13 @@
     },
     {
       "icon": "spread",
-      "title": "Schichten.",
-      "text": "2 Löffel Bechamel in die Form, dann frische Platten, Bechamel, Bolognese, wiederholen. Oberste Bechamel etwas dünner, Mozzarella und Parmesan drauf."
+      "title": "Teig zuschneiden und schichten.",
+      "text": "Nudelteig auf Formgröße schneiden. 2 Löffel Bechamel in die Form, Teigplatte, Bechamel, Bolognese, wiederholen. Oberste Bechamel dünner, Mozzarella und Parmesan drauf."
     },
     {
       "icon": "oven",
       "title": "Backen, 180 °C.",
-      "text": "[25–30 Min.], bis der Käse goldbraun gefleckt ist und ein Messer ohne Widerstand durch die Platten geht."
+      "text": "[25–30 Min.], bis der Käse goldbraun gefleckt ist und ein Messer ohne Widerstand durch die Schichten geht."
     },
     {
       "icon": "serve",
@@ -246,7 +246,7 @@
   "side": "Grüner Salat mit Zitronen-Vinaigrette.",
   "drink": "Trockener Chianti Classico oder Montepulciano d'Abruzzo.",
   "notes": [
-    "Frische Platten bringen kein Salz mit: Soßen kräftig abschmecken. Tims Buch: getrocknete Platten roh schichten, 30–40 Min. backen. Tipp: Parmesanrinde in der Bolognese mitkochen."
+    "Frischer Nudelteig (z. B. Bürger, 2 × 500 g) wird nicht vorgekocht; Reste einfrieren. Er bringt kein Salz mit: Soßen kräftig abschmecken. Tims Buch: getrocknete Platten roh schichten, 30–40 Min. backen."
   ],
   "source": {
     "title": "An diesem Lasagne Rezept arbeite ich seit 13 Jahren",
