@@ -187,7 +187,7 @@ ${r.ingredients.map(g => `${g.group ? `<h3>${esc(g.group)}</h3>\n` : ''}<ul clas
 </section>
 <section class="method" aria-labelledby="h-steps">
 <h2 id="h-steps">Zubereitung <button id="reset" class="link no-print" type="button">Häkchen zurücksetzen</button></h2>
-<p class="hint">Schritt antippen, wenn erledigt. Zeiten antippen startet einen Timer.</p>
+<p class="hint">Schritt antippen, wenn erledigt. Zeit antippen startet einen Timer, gedrückt halten stoppt ihn.</p>
 <ol class="steps">
 ${r.steps.map(s => `<li>${ill(s.icon)}<strong>${esc(s.title)}</strong> ${stepHtml(s.text)}</li>`).join('\n')}
 </ol>
