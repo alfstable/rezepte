@@ -69,22 +69,22 @@
     {
       "icon": "preheat",
       "title": "Ofen auf 120 °C Ober-/Unterhitze.",
-      "text": "Auflaufform (ca. 20 × 25 cm) und ein Stück Alufolie buttern."
+      "text": "Auflaufform (ca. 20 × 25 cm) und ein Stück Alufolie mit {Butter} einfetten."
     },
     {
       "icon": "mix",
       "title": "Knoblauchsahne anrühren.",
-      "text": "Sahne mit Knoblauch, 1 gestrichenen TL Salz, Pfeffer und ein paar Abrieben Muskat verrühren. Kräftig würzen, die Kartoffeln nehmen viel Salz."
+      "text": "{Sahne} mit {Knoblauchzehen}, {=1 TL} Salz (gestrichen), Pfeffer und ein paar Abrieben Muskat verrühren. Kräftig würzen, die Kartoffeln nehmen viel Salz."
     },
     {
       "icon": "cut", "do": "Hobeln",
       "title": "Kartoffeln in 2–3 mm Scheiben hobeln.",
-      "text": "Schälen, gleichmäßig dünn hobeln, nicht waschen: die Stärke bindet die Sahne."
+      "text": "{Kartoffeln} schälen, gleichmäßig dünn hobeln, nicht waschen: die Stärke bindet die Sahne."
     },
     {
       "icon": "spread", "do": "Schichten",
       "title": "Schichten.",
-      "text": "Scheiben dachziegelartig in die Form legen, nach jeder Lage Sahne darüber schöpfen. Die Sahne soll die Kartoffeln gerade bedecken. Käse obenauf."
+      "text": "Scheiben dachziegelartig in die Form legen, nach jeder Lage Sahne darüber schöpfen. Die Sahne soll die Kartoffeln gerade bedecken. {Käse|Comté} obenauf."
     },
     {
       "icon": "oven",

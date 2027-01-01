@@ -180,32 +180,32 @@
     {
       "icon": "stir", "do": "Dünsten",
       "title": "Zwiebelstreifen anschwitzen, mittlere Hitze.",
-      "text": "1 EL Öl, 1 EL Butter, Zwiebelstreifen [ca. 10 Min.|Zwiebeln anschwitzen] bis glasig. Abkühlen lassen."
+      "text": "{1/4 Öl}, {1/2 Butter|Braten/Butter}, {Zwiebeln|Füllung/Zwiebeln} in Streifen [ca. 10 Min.|Zwiebeln anschwitzen] bis glasig. Abkühlen lassen."
     },
     {
       "icon": "spread", "do": "Belegen",
       "title": "Fleisch bestreichen und belegen.",
-      "text": "Salzen, pfeffern, Paprika. Untere zwei Drittel mit Senf bestreichen, je 2 Scheiben Speck. 2 Rouladen mit je 2 Gurkenstreifen, 2 mit Möhre, Sellerie und 1 Gurke belegen, Zwiebeln darüber."
+      "text": "{Gewürzgurken} in Streifen schneiden, von {Möhre} und {Sellerie} je 2 Streifen abnehmen, Rest würfeln. {Rinderrouladen} salzen, pfeffern, Paprika. Untere zwei Drittel mit {Senf} bestreichen, {Speck} darauf verteilen (je 2). Die Hälfte der Rouladen nur mit Gurke, die andere mit Möhre, Sellerie und Gurke belegen, Zwiebeln darüber."
     },
     {
       "icon": "roll", "do": "Aufrollen",
       "title": "Aufrollen und binden.",
-      "text": "Seiten einschlagen, straff aufrollen, mit Küchengarn längs und quer fest binden. Außen salzen, pfeffern."
+      "text": "Seiten einschlagen, straff aufrollen, mit {Küchengarn} längs und quer fest binden. Außen salzen, pfeffern."
     },
     {
       "icon": "sear",
       "title": "Rouladen anbraten, hohe Hitze.",
-      "text": "1 EL Öl im Schmortopf, Rouladen rundum kräftig braun anbraten, [ca. 8 Min.|Rouladen anbraten] Herausnehmen."
+      "text": "{1/4 Öl} im Schmortopf, Rouladen rundum kräftig braun anbraten, [ca. 8 Min.|Rouladen anbraten] Herausnehmen."
     },
     {
       "icon": "stir", "do": "Rösten",
       "title": "Gemüse rösten, mittlere Hitze.",
-      "text": "2 EL Öl, Gemüsewürfel [ca. 5 Min.|Gemüse rösten] rösten. Tomatenmark [2 Min.|Tomatenmark rösten] mit, Mehl darüber, kurz anschwitzen."
+      "text": "{2/4 Öl}, {Zwiebeln|Schmorsoße/Zwiebeln} und Gemüse in Würfeln [ca. 5 Min.|Gemüse rösten] rösten. {Tomatenmark} [2 Min.|Tomatenmark rösten] mit, {Mehl} darüber, kurz anschwitzen."
     },
     {
       "icon": "pour", "do": "Ablöschen",
       "title": "Mit Rotwein ablöschen.",
-      "text": "Wein angießen, Bratsatz loskratzen. Rouladen zurück, heiße Brühe dazu."
+      "text": "{Wein} angießen, Bratsatz loskratzen. Rouladen zurück, {heiße Brühe|Gemüsebrühe} dazu."
     },
     {
       "icon": "simmer", "do": "Schmoren",
@@ -215,12 +215,12 @@
     {
       "icon": "mix",
       "title": "Knödelmasse ansetzen.",
-      "text": "Zwiebel und Knoblauch reiben, in Butter glasig dünsten. Milch und Sahne dazu, mit Salz, Pfeffer, Muskat würzen, aufkochen. Über das Brot gießen, Eier, Käse, Petersilie unterheben, [20 Min.|Knödelmasse ziehen] ziehen lassen."
+      "text": "{Zwiebel|Semmelknödel/Zwiebel} und {Knoblauchzehe} reiben, in {Butter|Semmelknödel/Butter} glasig dünsten. {Milch} und {Sahne} dazu, mit Salz, Pfeffer, Muskat würzen, aufkochen. Über {Knödelbrot} gießen, {Eier}, {Käse}, {Petersilie} unterheben, [20 Min.|Knödelmasse ziehen] ziehen lassen."
     },
     {
       "icon": "taste",
       "title": "Soße fertig machen.",
-      "text": "Rouladen herausnehmen. Soße durch ein Sieb drücken, aufkochen, 1 EL kalte Butter einrühren, abschmecken."
+      "text": "Rouladen herausnehmen. Soße durch ein Sieb drücken, aufkochen, {1/2 kalte Butter|Braten/Butter} einrühren, abschmecken."
     },
     {
       "icon": "simmer", "do": "Garziehen",

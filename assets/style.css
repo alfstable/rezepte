@@ -168,6 +168,7 @@ ul.check input.just:checked::before,ol.steps li.just.done::after{animation:tick 
 @media (forced-colors:active){ul.check input{-webkit-appearance:auto;appearance:auto}ul.check input:checked::before{content:none}}
 ul.check input:checked+.ing{color:var(--done);text-decoration:line-through}
 .qty{font-weight:700;font-variant-numeric:tabular-nums}
+ol.steps .qty{white-space:nowrap}
 /* rolling digits after changing the servings */
 .roll{display:inline-block;position:relative;clip-path:inset(0)}
 .roll span{display:inline-block;animation:roll-in .35s cubic-bezier(.2,.8,.3,1)}
@@ -270,7 +271,7 @@ body{padding-bottom:var(--timerbar,0)}
   ul.check label{padding:1.2pt 0;gap:0}
   ul.check input{display:none}
   ul.check input:checked+.ing,ol.steps li.done{text-decoration:none;color:#000}
-  ol.steps li{padding:2pt 0 2pt 21pt;break-inside:avoid;background:none!important}
+  ol.steps li{line-height:1.27;padding:1.6pt 0 1.6pt 21pt;break-inside:avoid;background:none!important}
   ol.steps li+li{margin-top:0}
   ol.steps li::before,ol.steps li.done::before{content:counter(s);width:14pt;height:14pt;top:2pt;left:0;font-size:7.5pt;border:1pt solid #000;color:#000}
   ol.steps li.done::after{content:none}

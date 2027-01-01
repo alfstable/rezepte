@@ -195,42 +195,42 @@
     {
       "icon": "cut",
       "title": "Gemüse fein würfeln.",
-      "text": "Karotten, Fenchel, Sellerie, Zwiebeln klein würfeln, Knoblauch fein hacken. Thymian, Rosmarin, Oregano abzupfen und hacken."
+      "text": "{Karotten}, {Fenchel}, {Sellerie}, {Zwiebeln} klein würfeln, {Knoblauchzehen} fein hacken. {Thymian}, {Rosmarin}, {Oregano} abzupfen und hacken."
     },
     {
       "icon": "sear",
       "title": "Hack und Salsiccia anbraten, mittlere bis hohe Hitze.",
-      "text": "Reichlich Olivenöl im schweren Bräter. Hack und Salsiccia-Brät (aus der Pelle) [10–15 Min.|Hack anbraten] krümelig braun braten, bis sich Röststoffe am Boden bilden."
+      "text": "{Olivenöl} im schweren Bräter. {Hack} und das Brät von {Salsiccia} [10–15 Min.|Hack anbraten] krümelig braun braten, bis sich Röststoffe am Boden bilden."
     },
     {
       "icon": "stir", "do": "Dünsten",
       "title": "Gemüse im Bratfett anschwitzen.",
-      "text": "Gemüse dazu, leicht salzen, [ca. 8 Min.|Gemüse anschwitzen] bis glasig. Knoblauch und Tomatenmark [2–3 Min.|Tomatenmark rösten] mitrösten."
+      "text": "Gemüse dazu, leicht salzen, [ca. 8 Min.|Gemüse anschwitzen] bis glasig. Knoblauch und {Tomatenmark} [2–3 Min.|Tomatenmark rösten] mitrösten."
     },
     {
       "icon": "pour", "do": "Ablöschen",
       "title": "Ablöschen und auffüllen.",
-      "text": "Kräuter dazu, mit Rotwein ablöschen, Bratsatz lösen, Wein vollständig einkochen. Passata, Brühe und Lorbeer dazu."
+      "text": "Kräuter dazu, mit {Rotwein} ablöschen, Bratsatz lösen, Wein vollständig einkochen. {Passata|passierte Tomaten}, {Brühe} und {Lorbeerblätter} dazu."
     },
     {
       "icon": "simmer", "do": "Schmoren",
       "title": "Zugedeckt schmoren, kleine Hitze.",
-      "text": "[2 Std.|Bolognese schmoren] sanft simmern, bis weich und sämig. Lorbeer raus, Milch und Parmesan einrühren, kräftig abschmecken."
+      "text": "[2 Std.|Bolognese schmoren] sanft simmern, bis weich und sämig. Lorbeer raus, {Milch|Bolognese/Milch} und {Parmesan|Bolognese/Parmesan} einrühren, kräftig abschmecken."
     },
     {
       "icon": "stir",
       "title": "Bechamel, mittlere bis kleine Hitze.",
-      "text": "Butter schmelzen, Mehl blond anschwitzen, kalte Milch nach und nach einrühren. Zwiebel mit Lorbeer und Nelken spicken, mit Pfefferkörnern [15 Min.|Bechamel köcheln] leise köcheln, rühren."
+      "text": "{Butter} schmelzen, {Mehl} blond anschwitzen, {kalte Milch} nach und nach einrühren. {Zwiebel|weiße Zwiebel} mit {Lorbeerblatt} und {Nelken} spicken, mit {Pfefferkörnern|Pfefferkörner} [15 Min.|Bechamel köcheln] leise köcheln, rühren."
     },
     {
       "icon": "taste",
       "title": "Bechamel fertig machen, Herd aus.",
-      "text": "Zwiebel und Körner raus, Salz, Muskat, Parmesan nach und nach einrühren. Ofen auf 180 °C Ober-/Unterhitze."
+      "text": "Zwiebel und Körner raus, {Salz|Bechamel/Salz}, Muskat, {Parmesan|Bechamel/Parmesan} nach und nach einrühren. Ofen auf 180 °C Ober-/Unterhitze."
     },
     {
       "icon": "spread", "do": "Schichten",
       "title": "Teig zuschneiden und schichten.",
-      "text": "Nudelteig auf Formgröße schneiden. 2 Löffel Bechamel in die Form, Teiglage, Bechamel, Bolognese, wiederholen. Oberste Bechamel dünner, Mozzarella und Parmesan drauf."
+      "text": "{Nudelteig} auf Formgröße schneiden. 2 Löffel Bechamel in die Form, Teiglage, Bechamel, Bolognese, wiederholen. Oberste Bechamel dünner, {Mozzarella} und {Parmesan|Schichten/Parmesan} drauf."
     },
     {
       "icon": "oven",

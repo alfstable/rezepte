@@ -216,32 +216,32 @@
     {
       "icon": "simmer", "do": "Schmelzen",
       "title": "Niter Kebbeh: Butter langsam schmelzen, mittlere Hitze.",
-      "text": "Ohne zu bräunen. Dann aufkochen, bis die Oberfläche ganz voll Schaum ist, alle übrigen Zutaten einrühren. Kleinste Hitze, offen und ohne Rühren [45 Min.|Butter klären], bis der Bodensatz goldbraun und die Butter klar ist. Leicht abkühlen, komplett ins Glas."
+      "text": "{Butter|Gewürzbutter/Butter} nicht bräunen. Dann aufkochen, bis die Oberfläche ganz voll Schaum ist. {Zwiebel|Gewürzbutter/Zwiebel}, {Knoblauchzehen|Gewürzbutter/Knoblauch}, {Ingwer|Gewürzbutter/Ingwer}, {Kurkuma}, {Zimtstange}, {|Kardamomkapsel} Kardamomkapsel und Nelke einrühren. Kleinste Hitze, offen und ohne Rühren [45 Min.|Butter klären], bis der Bodensatz goldbraun und die Butter klar ist. Leicht abkühlen, komplett ins Glas."
     },
     {
       "icon": "sear", "do": "Rösten",
       "title": "Berbere: Gewürze rösten, niedrige Hitze, ca. 2 Min.",
-      "text": "Ingwer, Kardamom, Koriander, Bockshornklee, Muskat, Zimt und Piment in beschichteter Pfanne unter Rühren [2 Min.|Gewürze rösten] erwärmen, [5 Min.|Gewürze abkühlen] abkühlen. Mit Knoblauch, Zwiebel, ½ EL Salz und Wein im Mixer glatt pürieren."
+      "text": "{Ingwerpulver}, {|Kardamom, Koriander} Kardamom und Koriander, {|Bockshornklee} Bockshornklee und Muskat, {|Zimt, Piment} Zimt und Piment in beschichteter Pfanne unter Rühren [2 Min.|Gewürze rösten] erwärmen, [5 Min.|Gewürze abkühlen] abkühlen. Mit {Knoblauchzehen|Gewürzpaste/Knoblauch}, {Zwiebel|Gewürzpaste/große Zwiebel}, {1/2 Salz} und {Wein|Gewürzpaste/Rotwein} im Mixer glatt pürieren."
     },
     {
       "icon": "sear", "do": "Rösten",
       "title": "Berbere fertig: Paprika rösten, niedrige Hitze, bis es duftet.",
-      "text": "Paprika, Cayenne, Pfeffer und ½ EL Salz in derselben Pfanne [2 Min.|Paprika rösten] rösten, ständig rühren. Wasser in 60-ml-Portionen einrühren, Gewürzpüree dazu, kräftig rühren, kleinste Hitze [10–15 Min.|Berbere köcheln]. Abgekühlt ins Glas, mit Öl abdecken."
+      "text": "{Paprika|Paprika edelsüß}, {Cayenne}, {=¼ TL} Pfeffer und {1/2 Salz} in derselben Pfanne [2 Min.|Paprika rösten] rösten, ständig rühren. {Wasser} in 60-ml-Portionen einrühren, Gewürzpüree dazu, kräftig rühren, kleinste Hitze [10–15 Min.|Berbere köcheln] Abgekühlt ins Glas, mit Öl abdecken."
     },
     {
       "icon": "marinate",
       "title": "Hähnchen trocken tupfen, mit Zitronensaft und Salz einreiben.",
-      "text": "Abgedeckt [30 Min.|Hähnchen ruhen] ruhen lassen."
+      "text": "{Hähnchenteile} mit {Zitronensaft} und {=2 TL} Salz abgedeckt [30 Min.|Hähnchen ruhen] ruhen lassen."
     },
     {
       "icon": "stir", "do": "Dünsten",
       "title": "Zwiebeln ohne Fett anschwitzen, niedrige Hitze, ca. 10 Min.",
-      "text": "Im Schmortopf, bis sie weich und trocken sind, ohne Farbe. Niter Kebbeh einrühren; sobald es spritzt, Knoblauch, Ingwer, Kardamom und Muskat nacheinander einrühren."
+      "text": "{Zwiebeln|Doro Wat/Zwiebeln} im Schmortopf, bis sie weich und trocken sind, ohne Farbe. {Niter Kebbeh} einrühren; sobald es spritzt, {Knoblauchzehen|Doro Wat/Knoblauch}, {Ingwer|Doro Wat/Ingwer}, {=½ TL} Kardamom und {Muskat|Doro Wat/Muskat} nacheinander einrühren."
     },
     {
       "icon": "stir",
       "title": "Berbere und Paprika einrühren, 2 Min. köcheln.",
-      "text": "Nach [2 Min.|Berbere in die Soße] Wein und Wasser angießen, aufkochen und bei mittlerer Hitze einkochen, bis eine dicke Soße entsteht (ca. [10 Min.|Soße einkochen])."
+      "text": "{Berbere|Doro Wat/Berbere}, {=1 EL} Paprika. Nach [2 Min.|Berbere in die Soße] {Wein|Doro Wat/Rotwein} und {=180 ml} Wasser angießen, aufkochen und bei mittlerer Hitze einkochen, bis eine dicke Soße entsteht (ca. [10 Min.|Soße einkochen])."
     },
     {
       "icon": "simmer", "do": "Schmoren",
@@ -251,7 +251,7 @@
     {
       "icon": "serve",
       "title": "Anrichten.",
-      "text": "Doro Wat mit Basmatireis und Ayib servieren."
+      "text": "Doro Wat mit {Basmatireis} und Ayib servieren."
     }
   ],
   "side": "Basmatireis und Ayib.",

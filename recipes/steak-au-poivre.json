@@ -112,12 +112,12 @@
     {
       "icon": "cut",
       "title": "Soße vorbereiten.",
-      "text": "Zwiebel fein würfeln, Knoblauch hacken, grünen Pfeffer abtropfen und durch die Knoblauchpresse drücken. Alles neben den Herd stellen."
+      "text": "{Zwiebel} fein würfeln, {Knoblauchzehe} hacken, {grünen Pfeffer|grüner Pfeffer} abtropfen und durch die Knoblauchpresse drücken. Alles neben den Herd stellen."
     },
     {
       "icon": "sear",
       "title": "Steaks braten, hohe Hitze.",
-      "text": "Pfanne sehr heiß, Butterschmalz. Steaks salzen, je Seite [2–3 Min.|Steaks je Seite] bis tief braun. Butter dazu, schäumend über die Steaks löffeln. Kern 52–54 °C für medium-rare, 57 °C für medium."
+      "text": "Pfanne sehr heiß, {Butterschmalz}. {Steaks} salzen, je Seite [2–3 Min.|Steaks je Seite] bis tief braun. {Butter|Steaks/Butter} dazu, schäumend über die Steaks löffeln. Kern 52–54 °C für medium-rare, 57 °C für medium."
     },
     {
       "icon": "rest",
@@ -132,12 +132,12 @@
     {
       "icon": "pour", "do": "Ablöschen",
       "title": "Mit Cognac und Wein ablöschen.",
-      "text": "Pfanne kurz vom Herd, Cognac angießen (wer flambiert: Dunstabzug aus, Abstand). Bratsatz loskratzen, fast ganz einkochen. Wein dazu, [2 Min.|Wein einkochen] auf die Hälfte einkochen."
+      "text": "Pfanne kurz vom Herd, {Cognac} angießen (wer flambiert: Dunstabzug aus, Abstand). Bratsatz loskratzen, fast ganz einkochen. {Wein|trockener Weiß} dazu, [2 Min.|Wein einkochen] auf die Hälfte einkochen."
     },
     {
       "icon": "simmer",
       "title": "Demi-Glace, Sahne und Senf, köcheln.",
-      "text": "Demi-Glace, Sahne und Senf einrühren, [3–4 Min.|Soße köcheln] köcheln, bis die Soße einen Löffel überzieht. Fleischsaft vom Brett dazu, mit Salz abschmecken."
+      "text": "{Demi-Glace}, {Sahne} und {Senf} einrühren, [3–4 Min.|Soße köcheln] köcheln, bis die Soße einen Löffel überzieht. Fleischsaft vom Brett dazu, mit Salz abschmecken."
     },
     {
       "icon": "serve",

@@ -96,12 +96,12 @@
     {
       "icon": "cut",
       "title": "Kräuter, Zwiebeln und Knoblauch fein hacken.",
-      "text": "Zitrone und Orange heiß waschen, Schale fein abreiben."
+      "text": "{Frühlingszwiebeln}, {rote Zwiebel}, {Koriandergrün}, {Knoblauchzehen} und {|Oregano} Oregano, Basilikum und Thymian. Zitrone und Orange heiß waschen, {|Zitronenabrieb} Zitronen- und {|Orangenabrieb} Orangenschale fein abreiben."
     },
     {
       "icon": "mix",
       "title": "Alles verrühren.",
-      "text": "Sämtliche Zutaten in einer Schüssel mit Löffel oder Teigschaber gut mischen."
+      "text": "{Frischkäse}, {Joghurt}, {Paprikapulver}, {Honig} und alles Gehackte in einer Schüssel mit Löffel oder Teigschaber gut mischen."
     },
     {
       "icon": "rest",
