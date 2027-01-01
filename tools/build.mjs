@@ -190,7 +190,7 @@ ${r.early ? `<p class="early"><strong>Früh anfangen.</strong> ${esc(r.early)}</
 ${r.ingredients.map(g => `${g.group ? `<h3>${esc(g.group)}</h3>\n` : ''}<ul class="check">\n${g.items.map(item).join('\n')}\n</ul>`).join('\n')}
 </section>
 <section class="method" aria-labelledby="h-steps">
-<h2 id="h-steps">Zubereitung <button id="reset" class="link no-print" type="button">Häkchen zurücksetzen</button></h2>
+<h2 id="h-steps">Zubereitung <button id="reset" class="reset no-print" type="button">Häkchen zurücksetzen</button></h2>
 <p class="hint">Schritt antippen, wenn erledigt. Zeit antippen startet einen Timer, gedrückt halten stoppt ihn.</p>
 <ol class="steps">
 ${r.steps.map(s => `<li>${ill(s.icon)}<strong>${esc(s.title)}</strong> ${stepHtml(s.text)}</li>`).join('\n')}
