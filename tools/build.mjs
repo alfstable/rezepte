@@ -31,8 +31,9 @@ const sprite = ids => `<svg class="sprite" xmlns="http://www.w3.org/2000/svg" ar
 const ill = (id, cls = 'ill') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 // What a step symbol says under it. A step can use its own word: "do": "Kneten".
-const DO = { cut: 'Schneiden', wash: 'Waschen', dry: 'Trocknen', marinate: 'Würzen', rest: 'Ruhen', fridge: 'Kühlen', preheat: 'Vorheizen', oven: 'Backen', sear: 'Anbraten',
-  stir: 'Rühren', simmer: 'Köcheln', pour: 'Angießen', mix: 'Mischen', taste: 'Abschmecken', spread: 'Verteilen', roll: 'Ausrollen', serve: 'Servieren' };
+const DO = { cut: 'Schneiden', grate: 'Reiben', wash: 'Waschen', dry: 'Trocknen', season: 'Würzen', marinate: 'Marinieren', rest: 'Ruhen', fridge: 'Kühlen',
+  preheat: 'Vorheizen', oven: 'Backen', sear: 'Anbraten', sweat: 'Dünsten', flip: 'Wenden', simmer: 'Köcheln', pot: 'Schmoren', stir: 'Rühren', pour: 'Ablöschen', ladle: 'Angießen',
+  mix: 'Mischen', whisk: 'Verquirlen', knead: 'Kneten', sieve: 'Passieren', taste: 'Abschmecken', spread: 'Verteilen', layer: 'Schichten', dip: 'Eintauchen', roll: 'Ausrollen', rollup: 'Aufrollen', serve: 'Servieren' };
 const act = s => `<span class="act" aria-hidden="true">${ill(s.icon)}<span>${esc(s.do || DO[s.icon])}</span></span>`;
 
 // Quantity "350 g", "ca. 1 l", "3–4 Zweige", "je 1 TL", "½ Bund" -> parts the page script can scale.

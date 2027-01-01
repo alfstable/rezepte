@@ -4,7 +4,7 @@
   "lead": "Weiches Hefe-Fladenbrot mit Joghurt und Ei, das in der trockenen, sehr heißen Pfanne Blasen wirft und dunkle Röstflecken bekommt. Passt zu jedem Curry.",
   "description": "Indisches Naan-Brot aus Hefeteig mit Joghurt, Milch und Ei, in der heißen Pfanne gebacken. Nach Antikaorange auf Chefkoch.",
   "added": "2026-12-05",
-  "icon": "bread",
+  "icon": "naan",
   "photo": {
     "src": "assets/photos/naan.jpg",
     "alt": "Ein Stapel Naan mit Röstflecken auf einem Holzbrett, daneben Joghurt-Dip, Gewürze und ein Curry",
@@ -34,12 +34,12 @@
     ]}
   ],
   "steps": [
-    { "icon": "mix", "title": "Hefe aktivieren.", "text": "{lauwarme Milch|Vorteig/Milch} (ca. 37 °C) mit {Zucker|Vorteig/Zucker} und {Hefe} verrühren, warm stellen, [20 Min.|Hefe aktivieren] bis sie schäumt." },
-    { "icon": "mix", "do": "Kneten", "title": "Teig kneten.", "text": "{Mehl}, {Salz} und {Backpulver} mischen. {Zucker|Teig/Zucker}, Hefemilch, {Öl}, {Joghurt} und {Ei|Teig/Ei} dazu, [10 Min.|Teig kneten] kneten, bis der Teig glatt und geschmeidig ist." },
+    { "icon": "whisk", "title": "Hefe aktivieren.", "text": "{lauwarme Milch|Vorteig/Milch} (ca. 37 °C) mit {Zucker|Vorteig/Zucker} und {Hefe} verrühren, warm stellen, [20 Min.|Hefe aktivieren] bis sie schäumt." },
+    { "icon": "knead", "title": "Teig kneten.", "text": "{Mehl}, {Salz} und {Backpulver} mischen. {Zucker|Teig/Zucker}, Hefemilch, {Öl}, {Joghurt} und {Ei|Teig/Ei} dazu, [10 Min.|Teig kneten] kneten, bis der Teig glatt und geschmeidig ist." },
     { "icon": "rest", "do": "Gehen", "title": "Gehen lassen, warmer Ort.", "text": "Teigkugel in einer leicht geölten Schüssel wenden, abdecken, [1 Std.|Teig gehen lassen] bis sie sich verdoppelt hat." },
     { "icon": "roll", "title": "Teilen und ausrollen.", "text": "Kurz durchkneten, in {=6} Kugeln teilen, abdecken. Jede Kugel mit etwas Mehl dünn tropfenförmig oder rund ausrollen." },
     { "icon": "sear", "do": "Backen", "title": "Backen, Pfanne sehr heiß, ohne Fett.", "text": "Große beschichtete Pfanne oder Crêpepfanne auf höchster Stufe richtig heiß werden lassen. Fladen hinein, bis er Blasen wirft und unten braune Flecken hat, ca. [1–2 Min.|Naan backen]" },
-    { "icon": "sear", "do": "Wenden", "title": "Wenden, nur kurz.", "text": "Zweite Seite wenige Sekunden bräunen, sie verbrennt schnell." },
+    { "icon": "flip", "title": "Wenden, nur kurz.", "text": "Zweite Seite wenige Sekunden bräunen, sie verbrennt schnell." },
     { "icon": "serve", "title": "Warm servieren.", "text": "Fertige Naan in ein Tuch wickeln, bis alle gebacken sind." }
   ],
   "side": "Naan ist selbst die Beilage: zu Butter Chicken oder jedem Curry mit Soße.",

@@ -4,7 +4,7 @@
   "lead": "Würzige Bolognese aus Rind, Schwein und Salsiccia, eine Bechamel mit Nelke und Lorbeer, Schicht für Schicht gebaut und goldbraun überbacken.",
   "description": "Lasagne mit Bolognese aus gemischtem Hack und Salsiccia, Rotwein und Kräutern, Parmesan-Bechamel und Mozzarella. Nach Tim Armann (Brot mit Ei).",
   "added": "2026-12-20",
-  "icon": "pasta",
+  "icon": "gratin",
   "photo": {
     "src": "assets/photos/lasagne.jpg",
     "alt": "Ein Stück Lasagne mit vielen Schichten wird mit dem Heber aus der Auflaufform gehoben",
@@ -203,7 +203,7 @@
       "text": "{Olivenöl} im schweren Bräter. {Hack} und das Brät von {Salsiccia} [10–15 Min.|Hack anbraten] krümelig braun braten, bis sich Röststoffe am Boden bilden."
     },
     {
-      "icon": "stir", "do": "Dünsten",
+      "icon": "sweat",
       "title": "Gemüse im Bratfett anschwitzen.",
       "text": "Gemüse dazu, leicht salzen, [ca. 8 Min.|Gemüse anschwitzen] bis glasig. Knoblauch und {Tomatenmark} [2–3 Min.|Tomatenmark rösten] mitrösten."
     },
@@ -213,7 +213,7 @@
       "text": "Kräuter dazu, mit {Rotwein} ablöschen, Bratsatz lösen, Wein vollständig einkochen. {Passata|passierte Tomaten}, {Brühe} und {Lorbeerblätter} dazu."
     },
     {
-      "icon": "simmer", "do": "Schmoren",
+      "icon": "pot",
       "title": "Zugedeckt schmoren, kleine Hitze.",
       "text": "[2 Std.|Bolognese schmoren] sanft simmern, bis weich und sämig. Lorbeer raus, {Milch|Bolognese/Milch} und {Parmesan|Bolognese/Parmesan} einrühren, kräftig abschmecken."
     },
@@ -223,12 +223,12 @@
       "text": "{Butter} schmelzen, {Mehl} blond anschwitzen, {kalte Milch} nach und nach einrühren. {Zwiebel|weiße Zwiebel} mit {Lorbeerblatt} und {Nelken} spicken, mit {Pfefferkörnern|Pfefferkörner} [15 Min.|Bechamel köcheln] leise köcheln, rühren."
     },
     {
-      "icon": "taste",
+      "icon": "stir",
       "title": "Bechamel fertig machen, Herd aus.",
       "text": "Zwiebel und Körner raus, {Salz|Bechamel/Salz}, Muskat, {Parmesan|Bechamel/Parmesan} nach und nach einrühren. Ofen auf 180 °C Ober-/Unterhitze."
     },
     {
-      "icon": "spread", "do": "Schichten",
+      "icon": "layer",
       "title": "Teig zuschneiden und schichten.",
       "text": "{Nudelteig} auf Formgröße schneiden. 2 Löffel Bechamel in die Form, Teiglage, Bechamel, Bolognese, wiederholen. Oberste Bechamel dünner, {Mozzarella} und {Parmesan|Schichten/Parmesan} drauf."
     },

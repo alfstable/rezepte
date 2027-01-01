@@ -227,12 +227,12 @@
       "text": "{Paprika|Paprika edelsüß}, {Cayenne}, {=¼ TL} Pfeffer und {1/2 Salz} in derselben Pfanne [2 Min.|Paprika rösten] rösten, ständig rühren. {Wasser} in 60-ml-Portionen einrühren, Gewürzpüree dazu, kräftig rühren, kleinste Hitze [10–15 Min.|Berbere köcheln] Abgekühlt ins Glas, mit Öl abdecken."
     },
     {
-      "icon": "marinate",
+      "icon": "season", "do": "Einreiben",
       "title": "Hähnchen trocken tupfen, mit Zitronensaft und Salz einreiben.",
       "text": "{Hähnchenteile} mit {Zitronensaft} und {=2 TL} Salz abgedeckt [30 Min.|Hähnchen ruhen] ruhen lassen."
     },
     {
-      "icon": "stir", "do": "Dünsten",
+      "icon": "sweat",
       "title": "Zwiebeln ohne Fett anschwitzen, niedrige Hitze, ca. 10 Min.",
       "text": "{Zwiebeln|Doro Wat/Zwiebeln} im Schmortopf, bis sie weich und trocken sind, ohne Farbe. {Niter Kebbeh} einrühren; sobald es spritzt, {Knoblauchzehen|Doro Wat/Knoblauch}, {Ingwer|Doro Wat/Ingwer}, {=½ TL} Kardamom und {Muskat|Doro Wat/Muskat} nacheinander einrühren."
     },
@@ -242,7 +242,7 @@
       "text": "{Berbere|Doro Wat/Berbere}, {=1 EL} Paprika. Nach [2 Min.|Berbere in die Soße] {Wein|Doro Wat/Rotwein} und {=180 ml} Wasser angießen, aufkochen und bei mittlerer Hitze einkochen, bis eine dicke Soße entsteht (ca. [10 Min.|Soße einkochen])."
     },
     {
-      "icon": "simmer", "do": "Schmoren",
+      "icon": "pot",
       "title": "Hähnchen schmoren, Deckel drauf, mittlere Hitze.",
       "text": "Ca. [40–45 Min.|Hähnchen schmoren], ab und zu wenden, bis das Fleisch zart ist und sich vom Knochen löst (Keulen 80–85 °C Kerntemperatur). Wird die Soße zu dick, einen Schluck Wasser dazu."
     },
