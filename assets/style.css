@@ -13,7 +13,8 @@
   --bar:#1d3c8f;       /* masthead, timer bar: cobalt in both themes */
   --rim-soft:#e6ecf8;  /* illustration fill, chips */
   --saffron:#f1b62f;   /* illustration accent, timers */
-  --saffron-soft:#fbe2a0; /* running timer: time still left */
+  /* running timers: fill and time still left; dark text works on all of them */
+  --t0:#f1b62f;--t0s:#fbe2a0; --t1:#8cc58a;--t1s:#d3ebd1; --t2:#f2957a;--t2s:#fbd5c9; --t3:#9db7ff;--t3s:#dae4ff;
   --now:#fff4d6;       /* current step, early note */
   --done:#9aa3b2;
   --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.7 3.7 7.3-8' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
@@ -24,11 +25,11 @@
 }
 @media (prefers-color-scheme:dark){:root{
   --paper:#0e1422;--enamel:#151e31;--ink:#edf0f6;--mut:#a3adbf;--line:#28334a;
-  --rim:#9db7ff;--rim-fg:#0e1422;--rim-soft:#1f2b45;--saffron:#f3c04f;--saffron-soft:#b8923f;--now:#2b2a24;--done:#667086;
+  --rim:#9db7ff;--rim-fg:#0e1422;--rim-soft:#1f2b45;--saffron:#f3c04f;--t0s:#b8923f;--t1s:#6f9a6b;--t2s:#b8745f;--t3s:#7b90c9;--now:#2b2a24;--done:#667086;
   color-scheme:dark;
 }}
 
-@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}  /* timer progress */
+@property --p{syntax:"<percentage>";inherits:true;initial-value:0%}  /* timer progress */
 @property --h{syntax:"<percentage>";inherits:false;initial-value:0%}  /* hold-to-confirm progress */
 
 *{box-sizing:border-box}
@@ -49,9 +50,9 @@ button{font:inherit;color:inherit}
 .link{background:none;border:0;padding:0;color:var(--rim);text-decoration:underline;text-underline-offset:.15em;cursor:pointer;font:inherit}
 
 /* hold to confirm (app.js): the button fills while it is held */
-.hold{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background-image:linear-gradient(90deg,var(--hold-c,rgba(241,182,47,.55)) var(--h),transparent 0)}
+.hold{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background-image:linear-gradient(90deg,var(--hold-c,rgba(241,182,47,.55)) var(--h),transparent 0);transition:--h .2s ease-out}
 .hold.holding{--h:100%;transition:--h var(--hold) linear}
-@media (prefers-reduced-motion:reduce){.hold.holding{transition:none}}
+@media (prefers-reduced-motion:reduce){.hold,.hold.holding{transition:none}}
 
 /* illustration strokes/fills (symbols live in assets/icons.svg) */
 .i-o{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
@@ -176,8 +177,10 @@ ol.steps li.done .ill{opacity:.35}
 .timer{display:inline;font:inherit;font-weight:700;white-space:nowrap;background:var(--now);border:0;border-bottom:2px solid var(--saffron);border-radius:4px 4px 0 0;padding:0 4px;color:inherit}
 button.timer{cursor:pointer}
 button.timer::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:4px;vertical-align:-.05em;border:2px solid currentColor;border-radius:50%;box-sizing:border-box}
-/* running: saffron fills from the left as time passes, a darker layer shows a hold */
-button.timer.running{--hold-c:rgba(26,19,0,.3);background:linear-gradient(90deg,var(--hold-c) var(--h),transparent 0),linear-gradient(90deg,var(--saffron) var(--p),var(--saffron-soft) 0);color:#1a1300;transition:--p 1s linear}
+/* each running timer gets its own colour, the same in the text and in the bar (number and name carry the meaning) */
+.tc0{--t:var(--t0);--ts:var(--t0s)}.tc1{--t:var(--t1);--ts:var(--t1s)}.tc2{--t:var(--t2);--ts:var(--t2s)}.tc3{--t:var(--t3);--ts:var(--t3s)}
+/* running: the colour fills from the left as time passes, a darker layer shows a hold */
+button.timer.running{--hold-c:rgba(26,19,0,.3);background:linear-gradient(90deg,var(--hold-c) var(--h),transparent 0),linear-gradient(90deg,var(--t) var(--p),var(--ts) 0);border-bottom-color:var(--t);color:#1a1300;transition:--p 1s linear,--h .2s ease-out}
 button.timer.running.holding{transition:--p 1s linear,--h var(--hold) linear}
 @media (prefers-reduced-motion:reduce){button.timer.running,button.timer.running.holding{transition:none}}
 
@@ -191,20 +194,28 @@ button.timer.running.holding{transition:--p 1s linear,--h var(--hold) linear}
 .source{font-size:.9rem;color:var(--mut);margin:18px 2px 0}
 
 /* running timers */
-.timerbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:var(--bar);color:#fff}
-.timerbar .t{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 6px 6px 14px;font:700 1.1rem var(--serif);font-variant-numeric:tabular-nums}
-.timerbar .t.ring{background:var(--saffron);color:#1a1300;animation:ring 1s steps(2) infinite}
-.timerbar .t small{font:500 .8rem var(--sans);opacity:.85}
-.timerbar button{border:0;border-radius:999px;background-color:rgba(0,0,0,.2);color:inherit;min-width:36px;height:36px;cursor:pointer;font-size:.9rem;padding:0 10px}
-@keyframes ring{50%{transform:scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.timerbar .t.ring{animation:none}}
-body.has-timers{padding-bottom:72px}
+.timerbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow-y:auto;padding:8px 12px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:var(--bar);color:#fff}
+.timerbar .t{position:relative;flex:none;display:grid;grid-template-columns:minmax(0,1fr) 4.6rem 44px 44px;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:12px;padding:4px 6px 7px;overflow:hidden;transition:--p 1s linear}
+.timerbar .t::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--t) var(--p),rgba(255,255,255,.18) 0)}
+.timerbar button{border:0;border-radius:10px;background-color:rgba(0,0,0,.22);color:inherit;height:44px;padding:0;cursor:pointer;font-weight:700;font-size:.95rem;touch-action:manipulation}
+.timerbar .go{display:flex;align-items:center;gap:10px;min-width:0;background:none;text-align:left}
+.timerbar .go b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--t);color:#1a1300;font:700 .95rem/1 var(--serif)}
+.timerbar .go span{min-width:0;font-weight:600;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.timerbar time{text-align:right;padding-right:4px;font:700 1.15rem var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+.timerbar .x{--hold-c:rgba(255,255,255,.45)}
+.timerbar .t.ring{background:var(--t);color:#1a1300;animation:ring 1s ease-in-out infinite}
+.timerbar .t.ring .go b{background:#1a1300;color:#fff}
+@keyframes ring{50%{opacity:.72}}
+@media (prefers-reduced-motion:reduce){.timerbar .t.ring{animation:none}.timerbar .t{transition:none}}
+@media (max-width:359px){.timerbar{padding-left:8px;padding-right:8px}.timerbar .t{grid-template-columns:minmax(0,1fr) 3.9rem 40px 40px;gap:4px}.timerbar .go{gap:6px}.timerbar .go b{width:26px;height:26px}.timerbar .go span{font-size:.82rem}.timerbar time{font-size:1rem}}
+body{padding-bottom:var(--timerbar,0)}
+@media (min-width:860px){.timerbar{left:auto;right:16px;bottom:16px;width:440px;border-radius:18px;padding:10px;box-shadow:0 8px 28px rgba(10,20,50,.3)}}
 
 /* ---------- print: one A4 page ---------- */
 @media print{
   @page{size:A4;margin:10mm 11mm}
   :root{--paper:#fff;--enamel:#fff;--ink:#000;--mut:#333;--line:#bbb;--rim:#000;--rim-soft:#eee;--saffron:#999;--now:#fff;--done:#000}
-  body{font-size:10.5pt;line-height:1.32;background:#fff}
+  body{padding:0;font-size:10.5pt;line-height:1.32;background:#fff}
   .mast,.back,.actions,.hint,.no-print,.video-wrap,.timerbar,.tags,.stepper button,.lead,.hero-ill{display:none!important}
   .wrap{max-width:none;padding:0}
   .hero{margin:0 0 4pt}

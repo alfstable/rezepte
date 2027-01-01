@@ -153,12 +153,12 @@
     {
       "icon": "oven",
       "title": "Garen, bis weich und leicht golden.",
-      "text": "Heißluftfritteuse 190 °C, [ca. 13 Min.], nach der Hälfte schwenken. Backofen: 200 °C Ober-/Unterhitze, [ca. 25 Min.] Parallel weiter mit dem Mais."
+      "text": "Heißluftfritteuse 190 °C, [ca. 13 Min.|Kartoffeln Airfryer], nach der Hälfte schwenken. Backofen: 200 °C Ober-/Unterhitze, [ca. 25 Min.|Kartoffeln Ofen] Parallel weiter mit dem Mais."
     },
     {
       "icon": "sear",
       "title": "Mais rösten, mittelhohe Hitze.",
-      "text": "Aufgetauten Mais trocken tupfen, in etwas Öl [ca. 5 Min.] braten und selten rühren, bis braune Röststellen entstehen. Ersetzt den feuergerösteten Mais aus dem Original."
+      "text": "Aufgetauten Mais trocken tupfen, in etwas Öl [ca. 5 Min.|Mais rösten] braten und selten rühren, bis braune Röststellen entstehen. Ersetzt den feuergerösteten Mais aus dem Original."
     },
     {
       "icon": "mix",
@@ -168,7 +168,7 @@
     {
       "icon": "sear",
       "title": "Hack zuletzt braten, mittelhohe Hitze.",
-      "text": "1 EL Öl in die Pfanne, Hack in groben Stücken einlegen und ungestört braun werden lassen, [3–4 Min.] Dann zerkrümeln und durchbraten. Taco-Gewürz und 2–3 EL Wasser einrühren, [1–2 Min.] bis es saftig glänzt."
+      "text": "1 EL Öl in die Pfanne, Hack in groben Stücken einlegen und ungestört braun werden lassen, [3–4 Min.|Hack anbraten] Dann zerkrümeln und durchbraten. Taco-Gewürz und 2–3 EL Wasser einrühren, [1–2 Min.|Hack fertig braten] bis es saftig glänzt."
     },
     {
       "icon": "serve",

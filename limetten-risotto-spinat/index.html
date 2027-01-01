@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=c40014e7">
+<link rel="stylesheet" href="../assets/style.css?v=34dd92ec">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -157,13 +157,13 @@
 <p class="hint">Schritt antippen, wenn erledigt. Zeit antippen startet einen Timer, gedrückt halten stoppt ihn.</p>
 <ol class="steps">
 <li><svg class="ill" aria-hidden="true"><use href="#cut"/></svg><strong>Vorbereiten.</strong> Spinat grob schneiden, Schalotten fein würfeln. Fond in einem Topf erhitzen und heiß halten.</li>
-<li><svg class="ill" aria-hidden="true"><use href="#stir"/></svg><strong>Schalotten anschwitzen, mittlere Hitze.</strong> Olivenöl in einer Sauteuse, Schalotten glasig dünsten. Reis dazu, <button type="button" class="timer" data-min="1" aria-label="Timer 1–2 Min. starten">1–2 Min.</button> mitdünsten, bis die Körner glänzen.</li>
+<li><svg class="ill" aria-hidden="true"><use href="#stir"/></svg><strong>Schalotten anschwitzen, mittlere Hitze.</strong> Olivenöl in einer Sauteuse, Schalotten glasig dünsten. Reis dazu, <button type="button" class="timer" data-min="1" data-name="Reis andünsten" aria-label="Timer Reis andünsten, 1–2 Min.">1–2 Min.</button> mitdünsten, bis die Körner glänzen.</li>
 <li><svg class="ill" aria-hidden="true"><use href="#pour"/></svg><strong>Mit Wermut ablöschen.</strong> Rühren, bis er ganz verkocht ist.</li>
-<li><svg class="ill" aria-hidden="true"><use href="#simmer"/></svg><strong>Fond nach und nach angießen, mittlere Hitze.</strong> Reis immer knapp bedeckt halten, unter Rühren <button type="button" class="timer" data-min="16" aria-label="Timer 16–18 Min. starten">16–18 Min.</button> garen, bis er cremig ist und innen noch leichten Biss hat.</li>
+<li><svg class="ill" aria-hidden="true"><use href="#simmer"/></svg><strong>Fond nach und nach angießen, mittlere Hitze.</strong> Reis immer knapp bedeckt halten, unter Rühren <button type="button" class="timer" data-min="16" data-name="Risotto rühren" aria-label="Timer Risotto rühren, 16–18 Min.">16–18 Min.</button> garen, bis er cremig ist und innen noch leichten Biss hat.</li>
 <li><svg class="ill" aria-hidden="true"><use href="#cut"/></svg><strong>Limette vorbereiten.</strong> Währenddessen Schale fein abreiben, Saft auspressen.</li>
 <li><svg class="ill" aria-hidden="true"><use href="#stir"/></svg><strong>Spinat unterrühren.</strong> Nach ca. 14 Min. Garzeit Spinat dazu, bis er zusammenfällt. Mit Salz, Pfeffer und 1 Prise Zucker würzen.</li>
 <li><svg class="ill" aria-hidden="true"><use href="#mix"/></svg><strong>Vom Herd nehmen, fertig rühren.</strong> Butter, Käse und Mascarpone unterrühren. Mit 1–2 TL Limettenschale und 2–3 EL Saft abschmecken.</li>
-<li><svg class="ill" aria-hidden="true"><use href="#serve"/></svg><strong>Kurz ruhen, sofort servieren.</strong> <button type="button" class="timer" data-min="2" aria-label="Timer 2–3 Min. starten">2–3 Min.</button> ziehen lassen, mit Dill anrichten. Es soll noch leicht vom Löffel fließen.</li>
+<li><svg class="ill" aria-hidden="true"><use href="#serve"/></svg><strong>Kurz ruhen, sofort servieren.</strong> <button type="button" class="timer" data-min="2" data-name="Risotto ruhen" aria-label="Timer Risotto ruhen, 2–3 Min.">2–3 Min.</button> ziehen lassen, mit Dill anrichten. Es soll noch leicht vom Löffel fließen.</li>
 </ol>
 </section>
 </div>
@@ -176,7 +176,8 @@
 
 <p class="source">Angepasst nach <a href="https://www.chefkoch.de/rezepte/3049301457534661/Limetten-Risotto-mit-Spinat.html">Limetten-Risotto mit Spinat von Chefkoch-Video auf Chefkoch</a> (Original für 4 Portionen).</p>
 </main>
-<div class="timerbar" id="timerbar" hidden role="status" aria-live="polite"></div>
-<script src="../assets/app.js?v=45153686"></script>
+<div class="timerbar" id="timerbar" hidden role="region" aria-label="Laufende Timer"></div>
+<p class="visually-hidden no-print" id="timersay" role="status"></p>
+<script src="../assets/app.js?v=ec75f934"></script>
 </body>
 </html>

@@ -200,12 +200,12 @@
     {
       "icon": "sear",
       "title": "Hack und Salsiccia anbraten, mittlere bis hohe Hitze.",
-      "text": "Reichlich Olivenöl im schweren Bräter. Hack und Salsiccia-Brät (aus der Pelle) [10–15 Min.] krümelig braun braten, bis sich Röststoffe am Boden bilden."
+      "text": "Reichlich Olivenöl im schweren Bräter. Hack und Salsiccia-Brät (aus der Pelle) [10–15 Min.|Hack anbraten] krümelig braun braten, bis sich Röststoffe am Boden bilden."
     },
     {
       "icon": "stir",
       "title": "Gemüse im Bratfett anschwitzen.",
-      "text": "Gemüse dazu, leicht salzen, [ca. 8 Min.] bis glasig. Knoblauch und Tomatenmark [2–3 Min.] mitrösten."
+      "text": "Gemüse dazu, leicht salzen, [ca. 8 Min.|Gemüse anschwitzen] bis glasig. Knoblauch und Tomatenmark [2–3 Min.|Tomatenmark rösten] mitrösten."
     },
     {
       "icon": "pour",
@@ -215,12 +215,12 @@
     {
       "icon": "simmer",
       "title": "Zugedeckt schmoren, kleine Hitze.",
-      "text": "[2 Std.] sanft simmern, bis weich und sämig. Lorbeer raus, Milch und Parmesan einrühren, kräftig abschmecken."
+      "text": "[2 Std.|Bolognese schmoren] sanft simmern, bis weich und sämig. Lorbeer raus, Milch und Parmesan einrühren, kräftig abschmecken."
     },
     {
       "icon": "stir",
       "title": "Bechamel, mittlere bis kleine Hitze.",
-      "text": "Butter schmelzen, Mehl blond anschwitzen, kalte Milch nach und nach einrühren. Zwiebel mit Lorbeer und Nelken spicken, mit Pfefferkörnern [15 Min.] leise köcheln, rühren."
+      "text": "Butter schmelzen, Mehl blond anschwitzen, kalte Milch nach und nach einrühren. Zwiebel mit Lorbeer und Nelken spicken, mit Pfefferkörnern [15 Min.|Bechamel köcheln] leise köcheln, rühren."
     },
     {
       "icon": "taste",
@@ -235,12 +235,12 @@
     {
       "icon": "oven",
       "title": "Backen, 180 °C.",
-      "text": "[25–30 Min.], bis der Käse goldbraun gefleckt ist und ein Messer ohne Widerstand durch die Schichten geht."
+      "text": "[25–30 Min.|Lasagne backen], bis der Käse goldbraun gefleckt ist und ein Messer ohne Widerstand durch die Schichten geht."
     },
     {
       "icon": "serve",
       "title": "Ruhen lassen, dann anschneiden.",
-      "text": "Mind. [15 Min.], besser bis 1 Std., dann halten die Schichten."
+      "text": "Mind. [15 Min.|Lasagne ruhen], besser bis 1 Std., dann halten die Schichten."
     }
   ],
   "side": "Grüner Salat mit Zitronen-Vinaigrette.",

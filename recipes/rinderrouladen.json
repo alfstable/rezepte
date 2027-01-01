@@ -180,7 +180,7 @@
     {
       "icon": "stir",
       "title": "Zwiebelstreifen anschwitzen, mittlere Hitze.",
-      "text": "1 EL Öl, 1 EL Butter, Zwiebelstreifen [ca. 10 Min.] bis glasig. Abkühlen lassen."
+      "text": "1 EL Öl, 1 EL Butter, Zwiebelstreifen [ca. 10 Min.|Zwiebeln anschwitzen] bis glasig. Abkühlen lassen."
     },
     {
       "icon": "spread",
@@ -195,12 +195,12 @@
     {
       "icon": "sear",
       "title": "Rouladen anbraten, hohe Hitze.",
-      "text": "1 EL Öl im Schmortopf, Rouladen rundum kräftig braun anbraten, [ca. 8 Min.] Herausnehmen."
+      "text": "1 EL Öl im Schmortopf, Rouladen rundum kräftig braun anbraten, [ca. 8 Min.|Rouladen anbraten] Herausnehmen."
     },
     {
       "icon": "stir",
       "title": "Gemüse rösten, mittlere Hitze.",
-      "text": "2 EL Öl, Gemüsewürfel [ca. 5 Min.] rösten. Tomatenmark [2 Min.] mit, Mehl darüber, kurz anschwitzen."
+      "text": "2 EL Öl, Gemüsewürfel [ca. 5 Min.|Gemüse rösten] rösten. Tomatenmark [2 Min.|Tomatenmark rösten] mit, Mehl darüber, kurz anschwitzen."
     },
     {
       "icon": "pour",
@@ -210,12 +210,12 @@
     {
       "icon": "simmer",
       "title": "Zugedeckt schmoren, kleine Hitze.",
-      "text": "Leise köcheln, [ca. 2 Std.], nach der Hälfte wenden. Fertig, wenn eine Gabel ohne Widerstand hineingleitet."
+      "text": "Leise köcheln, [ca. 2 Std.|Rouladen schmoren], nach der Hälfte wenden. Fertig, wenn eine Gabel ohne Widerstand hineingleitet."
     },
     {
       "icon": "mix",
       "title": "Knödelmasse ansetzen.",
-      "text": "Zwiebel und Knoblauch reiben, in Butter glasig dünsten. Milch und Sahne dazu, mit Salz, Pfeffer, Muskat würzen, aufkochen. Über das Brot gießen, Eier, Käse, Petersilie unterheben, [20 Min.] ziehen lassen."
+      "text": "Zwiebel und Knoblauch reiben, in Butter glasig dünsten. Milch und Sahne dazu, mit Salz, Pfeffer, Muskat würzen, aufkochen. Über das Brot gießen, Eier, Käse, Petersilie unterheben, [20 Min.|Knödelmasse ziehen] ziehen lassen."
     },
     {
       "icon": "taste",
@@ -225,7 +225,7 @@
     {
       "icon": "simmer",
       "title": "Knödel garen, Wasser nur sieden.",
-      "text": "Mit nassen Händen golfballgroße Knödel formen, in siedendem Salzwasser [10–15 Min.] ziehen lassen, bis sie oben schwimmen."
+      "text": "Mit nassen Händen golfballgroße Knödel formen, in siedendem Salzwasser [10–15 Min.|Knödel garen] ziehen lassen, bis sie oben schwimmen."
     },
     {
       "icon": "serve",

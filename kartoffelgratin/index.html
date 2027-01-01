@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=c40014e7">
+<link rel="stylesheet" href="../assets/style.css?v=34dd92ec">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -145,9 +145,9 @@
 <li><svg class="ill" aria-hidden="true"><use href="#mix"/></svg><strong>Knoblauchsahne anrühren.</strong> Sahne mit Knoblauch, 1 gestrichenen TL Salz, Pfeffer und ein paar Abrieben Muskat verrühren. Kräftig würzen, die Kartoffeln nehmen viel Salz.</li>
 <li><svg class="ill" aria-hidden="true"><use href="#cut"/></svg><strong>Kartoffeln in 2–3 mm Scheiben hobeln.</strong> Schälen, gleichmäßig dünn hobeln, nicht waschen: die Stärke bindet die Sahne.</li>
 <li><svg class="ill" aria-hidden="true"><use href="#spread"/></svg><strong>Schichten.</strong> Scheiben dachziegelartig in die Form legen, nach jeder Lage Sahne darüber schöpfen. Die Sahne soll die Kartoffeln gerade bedecken. Käse obenauf.</li>
-<li><svg class="ill" aria-hidden="true"><use href="#oven"/></svg><strong>Zugedeckt backen, 120 °C.</strong> Mit der gebutterten Folie abdecken, <button type="button" class="timer" data-min="60" aria-label="Timer 60 Min. starten">60 Min.</button> backen.</li>
-<li><svg class="ill" aria-hidden="true"><use href="#oven"/></svg><strong>Offen fertig backen.</strong> Folie ab, <button type="button" class="timer" data-min="20" aria-label="Timer 20 Min. starten">20 Min.</button> weiterbacken. Fertig, wenn ein Messer ohne Widerstand durchgleitet und die Sahne am Rand dick blubbert. Wenig Farbe: zum Schluss <button type="button" class="timer" data-min="3" aria-label="Timer 3–5 Min. starten">3–5 Min.</button> unter den Grill.</li>
-<li><svg class="ill" aria-hidden="true"><use href="#serve"/></svg><strong>Ruhen lassen.</strong> <button type="button" class="timer" data-min="10" aria-label="Timer 10 Min. starten">10 Min.</button> stehen lassen, dann bindet die Sahne und das Gratin lässt sich sauber schneiden.</li>
+<li><svg class="ill" aria-hidden="true"><use href="#oven"/></svg><strong>Zugedeckt backen, 120 °C.</strong> Mit der gebutterten Folie abdecken, <button type="button" class="timer" data-min="60" data-name="Gratin zugedeckt" aria-label="Timer Gratin zugedeckt, 60 Min.">60 Min.</button> backen.</li>
+<li><svg class="ill" aria-hidden="true"><use href="#oven"/></svg><strong>Offen fertig backen.</strong> Folie ab, <button type="button" class="timer" data-min="20" data-name="Gratin offen" aria-label="Timer Gratin offen, 20 Min.">20 Min.</button> weiterbacken. Fertig, wenn ein Messer ohne Widerstand durchgleitet und die Sahne am Rand dick blubbert. Wenig Farbe: zum Schluss <button type="button" class="timer" data-min="3" data-name="Gratin grillen" aria-label="Timer Gratin grillen, 3–5 Min.">3–5 Min.</button> unter den Grill.</li>
+<li><svg class="ill" aria-hidden="true"><use href="#serve"/></svg><strong>Ruhen lassen.</strong> <button type="button" class="timer" data-min="10" data-name="Gratin ruhen" aria-label="Timer Gratin ruhen, 10 Min.">10 Min.</button> stehen lassen, dann bindet die Sahne und das Gratin lässt sich sauber schneiden.</li>
 </ol>
 </section>
 </div>
@@ -163,7 +163,8 @@
 </details>
 <p class="source">Angepasst nach <a href="https://www.youtube.com/watch?v=JtJJPIY3-l8">Gratin Dauphinois von Marco Pierre White (BBC Maestro)</a>.</p>
 </main>
-<div class="timerbar" id="timerbar" hidden role="status" aria-live="polite"></div>
-<script src="../assets/app.js?v=45153686"></script>
+<div class="timerbar" id="timerbar" hidden role="region" aria-label="Laufende Timer"></div>
+<p class="visually-hidden no-print" id="timersay" role="status"></p>
+<script src="../assets/app.js?v=ec75f934"></script>
 </body>
 </html>

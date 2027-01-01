@@ -89,17 +89,17 @@
     {
       "icon": "oven",
       "title": "Zugedeckt backen, 120 °C.",
-      "text": "Mit der gebutterten Folie abdecken, [60 Min.] backen."
+      "text": "Mit der gebutterten Folie abdecken, [60 Min.|Gratin zugedeckt] backen."
     },
     {
       "icon": "oven",
       "title": "Offen fertig backen.",
-      "text": "Folie ab, [20 Min.] weiterbacken. Fertig, wenn ein Messer ohne Widerstand durchgleitet und die Sahne am Rand dick blubbert. Wenig Farbe: zum Schluss [3–5 Min.] unter den Grill."
+      "text": "Folie ab, [20 Min.|Gratin offen] weiterbacken. Fertig, wenn ein Messer ohne Widerstand durchgleitet und die Sahne am Rand dick blubbert. Wenig Farbe: zum Schluss [3–5 Min.|Gratin grillen] unter den Grill."
     },
     {
       "icon": "serve",
       "title": "Ruhen lassen.",
-      "text": "[10 Min.] stehen lassen, dann bindet die Sahne und das Gratin lässt sich sauber schneiden."
+      "text": "[10 Min.|Gratin ruhen] stehen lassen, dann bindet die Sahne und das Gratin lässt sich sauber schneiden."
     }
   ],
   "side": "Zu Steak au poivre, Braten oder Lamm.",

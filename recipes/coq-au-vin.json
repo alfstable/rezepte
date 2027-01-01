@@ -140,22 +140,22 @@
     {
       "icon": "simmer",
       "title": "Wein auf die Hälfte einkochen.",
-      "text": "Sprudelnd kochen, [10–15 Min.], Schaum abschöpfen. Parallel: Ofen auf 180 °C Ober-/Unterhitze (160 °C Umluft), Hähnchen salzen und pfeffern."
+      "text": "Sprudelnd kochen, [10–15 Min.|Wein einkochen], Schaum abschöpfen. Parallel: Ofen auf 180 °C Ober-/Unterhitze (160 °C Umluft), Hähnchen salzen und pfeffern."
     },
     {
       "icon": "sear",
       "title": "Hähnchen anbraten, mittelhohe Hitze.",
-      "text": "Im ofenfesten Bräter (ca. 26 cm) in Öl: Oberkeulen auf der Hautseite [2–3 Min.] bis tief goldbraun, [1 Min.] Rückseite. Unterkeulen rundum [ca. 5 Min.] Herausnehmen."
+      "text": "Im ofenfesten Bräter (ca. 26 cm) in Öl: Oberkeulen auf der Hautseite [2–3 Min.|Keulen Hautseite] bis tief goldbraun, [1 Min.|Keulen Rückseite] Rückseite. Unterkeulen rundum [ca. 5 Min.|Unterkeulen] Herausnehmen."
     },
     {
       "icon": "sear",
       "title": "Speck, Pilze, Schalotten getrennt bräunen.",
-      "text": "Nacheinander: Speck [3 Min.], Champignons [5 Min.], Schalotten [5 Min.], jeweils bis goldbraun. Verbranntes am Boden abkratzen, das macht die Soße bitter."
+      "text": "Nacheinander: Speck [3 Min.|Speck bräunen], Champignons [5 Min.|Champignons bräunen], Schalotten [5 Min.|Schalotten bräunen], jeweils bis goldbraun. Verbranntes am Boden abkratzen, das macht die Soße bitter."
     },
     {
       "icon": "stir",
       "title": "Mehlschwitze anschwitzen.",
-      "text": "Butter schmelzen. Knoblauch [1 Min.], Tomatenmark [2 Min.], Mehl [2 Min.], dabei rühren."
+      "text": "Butter schmelzen. Knoblauch [1 Min.|Knoblauch anschwitzen], Tomatenmark [2 Min.|Tomatenmark rösten], Mehl [2 Min.|Mehl anschwitzen], dabei rühren."
     },
     {
       "icon": "pour",
@@ -165,7 +165,7 @@
     {
       "icon": "oven",
       "title": "Im Ofen schmoren.",
-      "text": "Alles zurück in den Topf, Kräuter dazu, aufkochen. Zugedeckt [45 Min.] in den Ofen. Fertig, wenn das Fleisch sehr zart ist und sich leicht vom Knochen löst (Keule mind. 85 °C Kerntemperatur)."
+      "text": "Alles zurück in den Topf, Kräuter dazu, aufkochen. Zugedeckt [45 Min.|Coq au Vin im Ofen] in den Ofen. Fertig, wenn das Fleisch sehr zart ist und sich leicht vom Knochen löst (Keule mind. 85 °C Kerntemperatur)."
     },
     {
       "icon": "taste",

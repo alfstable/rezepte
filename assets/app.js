@@ -4,7 +4,7 @@
   var key = 'rezepte:' + location.pathname;
   function load() { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
   function save() { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {} }
-  var st = load(); st.i = st.i || []; st.s = st.s || [];
+  var st = load(); st.i = st.i || []; st.s = st.s || []; st.t = st.t || [];
   var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
 
   // --- hold to confirm: for taps that would lose something (running timer, all ticks) ---
@@ -21,6 +21,8 @@
     }
     function end() { clearTimeout(timer); timer = null; btn.classList.remove('holding'); }
     btn.addEventListener('pointerdown', function (e) { swallow = false; if (e.button === 0) start(); });
+    // forget a finished hold shortly after release, in case the browser sends no click for it
+    btn.addEventListener('pointerup', function () { setTimeout(function () { swallow = false; }, 400); });
     ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(function (n) { btn.addEventListener(n, end); });
     btn.addEventListener('contextmenu', function (e) { if (timer || swallow) e.preventDefault(); });
     btn.addEventListener('keydown', function (e) {
@@ -160,55 +162,100 @@
   }
   function fmt(s) { s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
     return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); }
-  // One pill per timer, updated in place so a button can be held while the clock ticks.
-  function pill(t) {
-    var el = document.createElement('div'); el.className = 't';
-    el.innerHTML = '<span></span><small></small><button type="button" aria-label="Eine Minute mehr">+1</button><button type="button"></button>';
-    t.el = el; t.time = el.children[0]; t.label = el.children[1]; t.plus = el.children[2]; t.x = el.children[3];
-    t.label.textContent = 'Schritt ' + t.step;
-    t.plus.onclick = function () { t.end += 60000; t.total += 60000; draw(); };
-    hold(t.x, function () { return t.end > Date.now(); }, function () { stop(t); }, function () { holdHint(t); });
-    bar.appendChild(el);
+  // One row per timer: step number, name, time, +1, stop. Rows are updated in place and every column has a
+  // fixed width, so the buttons never move. New rows go on top: the bar grows upwards, older rows stay put.
+  var say = document.getElementById('timersay'), COLORS = 4;
+  var chipsAll = [].slice.call(document.querySelectorAll('button.timer'));
+  function running(t) { return t.end > Date.now(); }
+  function keep() {
+    st.t = timers.map(function (t) { return { b: chipsAll.indexOf(t.btn), name: t.name, end: t.end, total: t.total, c: t.c }; });
+    save();
+  }
+  function row(t) {
+    var el = document.createElement('div');
+    el.innerHTML = '<button type="button" class="go"><b></b><span></span></button><time></time>' +
+      '<button type="button" class="plus">+1</button><button type="button" class="x"></button>';
+    t.el = el; t.go = el.children[0]; t.time = el.children[1]; t.plus = el.children[2]; t.x = el.children[3];
+    t.label = t.go.children[1];
+    el.className = 't tc' + t.c;
+    t.go.children[0].textContent = t.step; t.label.textContent = t.name;
+    t.go.setAttribute('aria-label', t.name + ', zu Schritt ' + t.step);
+    t.plus.setAttribute('aria-label', t.name + ': eine Minute mehr');
+    t.go.onclick = function () { t.btn.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); };
+    t.plus.onclick = function () {
+      if (running(t)) { t.end += 60000; t.total += 60000; } else { t.end = Date.now() + 60000; t.total = 60000; }
+      t.next = 0; keep(); draw();
+    };
+    hold(t.x, function () { return running(t); }, function () { stop(t); }, function () { holdHint(t); });
+    bar.insertBefore(el, bar.firstChild);
   }
   function holdHint(t) {
-    t.label.textContent = 'gedrückt halten'; clearTimeout(t.hint);
-    t.hint = setTimeout(function () { t.label.textContent = 'Schritt ' + t.step; }, 2000);
+    if (!t) return;
+    t.label.textContent = 'Gedrückt halten'; clearTimeout(t.hint);
+    t.hint = setTimeout(function () { t.label.textContent = t.name; }, 1800);
   }
+  function add(t) {
+    t.name = t.btn.dataset.name;
+    t.step = Array.prototype.indexOf.call(steps, t.btn.closest('li')) + 1;
+    timers.push(t); t.btn.classList.add('running', 'tc' + t.c); row(t); fit();
+  }
+  function fit() {
+    bar.hidden = !timers.length;
+    document.documentElement.style.setProperty('--timerbar', bar.offsetHeight + 'px');
+  }
+  window.addEventListener('resize', fit);
   function draw() {
-    bar.hidden = !timers.length; document.body.classList.toggle('has-timers', !!timers.length);
     timers.forEach(function (t) {
-      if (!t.el) pill(t);
-      var left = (t.end - Date.now()) / 1000, on = left > 0;
+      var left = Math.max(0, Math.ceil((t.end - Date.now()) / 1000)), on = left > 0;
+      if (t.shown === left + '/' + t.total) return;
+      t.shown = left + '/' + t.total;
       t.el.classList.toggle('ring', !on);
-      t.time.textContent = on ? fmt(left) : 'Fertig!';
-      t.plus.hidden = !on;
+      t.time.textContent = on ? fmt(left) : 'Fertig';
       t.x.textContent = on ? '✕' : 'OK';
-      t.x.setAttribute('aria-label', on ? 'Timer beenden, gedrückt halten' : 'Timer beenden');
-      t.btn.style.setProperty('--p', Math.min(100, Math.max(0, 100 - left * 100000 / t.total)).toFixed(2) + '%');
+      t.x.setAttribute('aria-label', t.name + (on ? ': stoppen, gedrückt halten' : ': fertig, schließen'));
+      var p = Math.min(100, Math.max(0, 100 - left * 100000 / t.total)).toFixed(2) + '%';
+      t.btn.style.setProperty('--p', p); t.el.style.setProperty('--p', p);
     });
   }
   function stop(t) {
     var i = timers.indexOf(t); if (i < 0) return;
     timers.splice(i, 1); clearTimeout(t.hint); t.el.remove();
-    t.btn.classList.remove('running'); t.btn.style.removeProperty('--p'); draw();
+    t.btn.classList.remove('running', 'tc' + t.c); t.btn.style.removeProperty('--p'); fit(); keep();
   }
-  setInterval(function () {
-    if (!timers.length) return;
-    timers.forEach(function (t) { if (!t.rang && t.end <= Date.now()) { t.rang = true; beep(); } else if (t.rang && (Date.now() - t.end) % 10000 < 1000) beep(); });
+  function tick() {
+    var now = Date.now(), ring = false;
+    timers.forEach(function (t) {
+      if (t.end > now) return;
+      if (!t.next) say.textContent = 'Timer fertig: ' + t.name;
+      if (!t.next || now >= t.next) { t.next = now + 10000; ring = true; }
+    });
+    if (ring) beep();
     draw();
-  }, 1000);
-  document.querySelectorAll('button.timer').forEach(function (btn) {
+  }
+  setInterval(tick, 250);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') tick(); });
+  function wakeAudio() { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state !== 'running') audio.resume(); } catch (e) {} }
+  document.addEventListener('pointerdown', function () { if (timers.length) wakeAudio(); });
+
+  chipsAll.forEach(function (btn) {
     function mine() { return timers.filter(function (t) { return t.btn === btn; })[0]; }
     // tap starts; while it runs, stopping needs a hold; once it rings, a tap is enough
-    hold(btn, function () { var t = mine(); return !!t && t.end > Date.now(); }, function () {
-      var running = mine();
-      if (running) { stop(running); return; }
-      try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (er) {}
-      var li = btn.closest('li'), step = Array.prototype.indexOf.call(steps, li) + 1, ms = btn.dataset.min * 60000;
-      timers.push({ btn: btn, step: step, end: Date.now() + ms, total: ms });
-      btn.classList.add('running'); draw();
+    hold(btn, function () { var t = mine(); return !!t && running(t); }, function () {
+      var t = mine();
+      if (t) { stop(t); return; }
+      wakeAudio();
+      var ms = Math.round(btn.dataset.min * 60) * 1000, used = timers.map(function (x) { return x.c; }), c = 0;
+      while (c < COLORS && used.indexOf(c) > -1) c++;
+      if (c === COLORS) c = timers.length % COLORS;
+      add({ btn: btn, end: Date.now() + ms, total: ms, c: c }); keep(); draw();
     }, function () { holdHint(mine()); });
   });
+  // timers survive a reload or a visit to another recipe; ones that ended over an hour ago are dropped
+  st.t.forEach(function (o) {
+    var btn = chipsAll[o.b];
+    if (btn && btn.dataset.name === o.name && o.end > Date.now() - 3600000) add({ btn: btn, end: o.end, total: o.total, c: o.c });
+  });
+  keep(); tick();
 
   // --- keep screen on ---
   var w = document.getElementById('wake'), lock = null;

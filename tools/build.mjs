@@ -39,18 +39,19 @@ function parseQ(q) {
   return { pre: m[1] || '', a: n(m[2]), b: n(m[3]), unit: m[4] || '' };
 }
 
-// Step text: [10–15 Min.] marks a timer. Short times become tappable timers.
+// Step text: [10–15 Min.|Hack anbraten] marks a time and names its timer. Times up to 6 hours become tappable timers.
+const MARK = /\[([^\]|]+)(?:\|([^\]]+))?\]/g;
 function timerMinutes(label) {
-  const m = /(\d+(?:,\d+)?)(?:\s*[–-]\s*\d+(?:,\d+)?)?\s*(Min|Std)/.exec(label);
+  const m = /(\d+(?:,\d+)?)(?:\s*[–-]\s*\d+(?:,\d+)?)?\s*(Sek|Min|Std)/.exec(label);
   if (!m) return null;
-  const v = parseFloat(m[1].replace(',', '.')) * (m[2] === 'Std' ? 60 : 1);
+  const v = parseFloat(m[1].replace(',', '.')) * { Sek: 1 / 60, Min: 1, Std: 60 }[m[2]];
   return v <= 6 * 60 ? v : null;
 }
-const stepHtml = t => esc(t).replace(/\[([^\]]+)\]/g, (_, l) => {
+const stepHtml = t => esc(t).replace(MARK, (_, l, name) => {
   const min = timerMinutes(l);
-  return min ? `<button type="button" class="timer" data-min="${min}" aria-label="Timer ${esc(l)} starten">${l}</button>` : `<span class="timer">${l}</span>`;
+  return min ? `<button type="button" class="timer" data-min="${min}" data-name="${name}" aria-label="Timer ${name}, ${l}">${l}</button>` : `<span class="timer">${l}</span>`;
 });
-const stepPlain = t => t.replace(/\[([^\]]+)\]/g, '$1');
+const stepPlain = t => t.replace(MARK, '$1');
 
 function bringLines(it) {
   if (it.bring === false) return [];
@@ -78,6 +79,9 @@ function check(slug, r) {
   for (const g of r.ingredients) for (const it of g.items) {
     if (it.q && !parseQ(it.q)) problems.push(`${slug}: Menge "${it.q}" nicht lesbar (Format: "350 g", "ca. 1 l", "3–4 Zweige")`);
   }
+  r.steps.forEach((s, i) => { for (const [, l, name] of (s.title + s.text).matchAll(MARK)) {
+    if (timerMinutes(l) && (!name || name.length > 22)) problems.push(`${slug}: Schritt ${i + 1}, [${l}] braucht einen Timer-Namen mit höchstens 22 Zeichen: [${l}|Hack anbraten]`);
+  } });
   if (!r.source.url && !r.source.own) problems.push(`${slug}: Quelle braucht eine url`);
 }
 
@@ -205,7 +209,8 @@ ${r.video ? `<details class="video-wrap no-print">
 </details>` : ''}
 <p class="source">${credit}</p>
 </main>
-<div class="timerbar" id="timerbar" hidden role="status" aria-live="polite"></div>
+<div class="timerbar" id="timerbar" hidden role="region" aria-label="Laufende Timer"></div>
+<p class="visually-hidden no-print" id="timersay" role="status"></p>
 <script src="../assets/app.js?v=${V.js}"></script>
 </body>
 </html>
