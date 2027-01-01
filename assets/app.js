@@ -180,12 +180,12 @@
     el.className = 't tc' + t.c;
     t.go.children[0].textContent = t.step; t.label.textContent = t.name;
     t.go.setAttribute('aria-label', t.name + ', zu Schritt ' + t.step);
-    t.plus.setAttribute('aria-label', t.name + ': eine Minute mehr');
     t.go.onclick = function () { t.btn.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); };
-    t.plus.onclick = function () {
+    // like stop: hold while the timer runs, a tap is enough once it rings
+    hold(t.plus, function () { return running(t); }, function () {
       if (running(t)) { t.end += 60000; t.total += 60000; } else { t.end = Date.now() + 60000; t.total = 60000; }
       t.next = 0; keep(); draw();
-    };
+    }, function () { holdHint(t); });
     hold(t.x, function () { return running(t); }, function () { stop(t); }, function () { holdHint(t); });
     bar.insertBefore(el, bar.firstChild);
   }
@@ -212,6 +212,7 @@
       t.el.classList.toggle('ring', !on);
       t.time.textContent = on ? fmt(left) : 'Fertig';
       t.x.textContent = on ? '✕' : 'OK';
+      t.plus.setAttribute('aria-label', t.name + ': eine Minute mehr' + (on ? ', gedrückt halten' : ''));
       t.x.setAttribute('aria-label', t.name + (on ? ': stoppen, gedrückt halten' : ': fertig, schließen'));
       var p = Math.min(100, Math.max(0, 100 - left * 100000 / t.total)).toFixed(2) + '%';
       t.btn.style.setProperty('--p', p); t.el.style.setProperty('--p', p);
