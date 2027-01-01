@@ -153,42 +153,42 @@
     {
       "icon": "sear",
       "title": "Fond ansetzen, mittlere Hitze.",
-      "text": "Karkasse in einem Topf mit etwas Öl rundum tief goldbraun rösten, [ca. 10 Min.] Schalottenschalen und Pilzstiele kurz mitrösten, [2 Min.]"
+      "text": "Karkasse in einem Topf mit etwas Öl rundum tief goldbraun rösten, [ca. 10 Min.|Karkasse rösten] Schalottenschalen und Pilzstiele kurz mitrösten, [2 Min.|Schalen mitrösten]"
     },
     {
       "icon": "simmer",
       "title": "Fond ziehen lassen.",
-      "text": "Hühnerfond, Steinpilze, Lorbeer, Thymian und Knoblauch dazu, sanft köcheln, [10–15 Min.] Abseihen. Parallel: Schalotten fein schneiden, Pilzköpfe sechsteln oder achteln."
+      "text": "Hühnerfond, Steinpilze, Lorbeer, Thymian und Knoblauch dazu, sanft köcheln, [10–15 Min.|Fond köcheln] Abseihen. Parallel: Schalotten fein schneiden, Pilzköpfe sechsteln oder achteln."
     },
     {
       "icon": "sear",
       "title": "Hähnchen anbraten, mittelhohe Hitze.",
-      "text": "2 EL Öl in eine breite Schmorpfanne, Haut salzen, Hautseite nach unten einlegen und mit einem schweren Topf beschweren. [ca. 5 Min.] bis tief goldbraun, dann [1 Min.] auf der Fleischseite. In zwei Runden, herausnehmen."
+      "text": "2 EL Öl in eine breite Schmorpfanne, Haut salzen, Hautseite nach unten einlegen und mit einem schweren Topf beschweren. [ca. 5 Min.|Hähnchen Hautseite] bis tief goldbraun, dann [1 Min.|Hähnchen Fleischseite] auf der Fleischseite. In zwei Runden, herausnehmen."
     },
     {
       "icon": "stir",
       "title": "Schalotten und Pilze, mittlere Hitze.",
-      "text": "25 g Butter und Schalotten in die Pfanne, weich dünsten und dabei den Bratsatz loskratzen, [5 Min.] Hitze hoch, Pilze braten, bis ihr Wasser verdampft ist und sie hellgolden sind, [5 Min.]"
+      "text": "25 g Butter und Schalotten in die Pfanne, weich dünsten und dabei den Bratsatz loskratzen, [5 Min.|Schalotten dünsten] Hitze hoch, Pilze braten, bis ihr Wasser verdampft ist und sie hellgolden sind, [5 Min.|Pilze braten]"
     },
     {
       "icon": "pour",
       "title": "Mit Wein ablöschen.",
-      "text": "Wein angießen, Bratsatz lösen und auf ein Drittel einkochen, [3 Min.]"
+      "text": "Wein angießen, Bratsatz lösen und auf ein Drittel einkochen, [3 Min.|Wein einkochen]"
     },
     {
       "icon": "simmer",
       "title": "Sanft schmoren, mittelniedrige Hitze.",
-      "text": "Hähnchen Haut nach oben in einer Lage einlegen, Fond bis knapp unter die Haut, Backpapier als Deckel. Leise köcheln, [ca. 20 Min.] bis die Brust innen 74 °C hat. Parallel: Sahne bei kleiner Hitze um ein Drittel einkochen, [ca. 10 Min.]"
+      "text": "Hähnchen Haut nach oben in einer Lage einlegen, Fond bis knapp unter die Haut, Backpapier als Deckel. Leise köcheln, [ca. 20 Min.|Hähnchen schmoren] bis die Brust innen 74 °C hat. Parallel: Sahne bei kleiner Hitze um ein Drittel einkochen, [ca. 10 Min.|Sahne einkochen]"
     },
     {
       "icon": "oven",
       "title": "Haut knusprig grillen.",
-      "text": "Hähnchen auf ein Blech, Ofengrill auf höchste Stufe. 100 g Butter aufschäumen, bis sie haselnussbraun ist und nussig riecht. Haut damit bepinseln, auf oberer Schiene grillen, [3–5 Min.] bis knusprig."
+      "text": "Hähnchen auf ein Blech, Ofengrill auf höchste Stufe. 100 g Butter aufschäumen, bis sie haselnussbraun ist und nussig riecht. Haut damit bepinseln, auf oberer Schiene grillen, [3–5 Min.|Haut grillen] bis knusprig."
     },
     {
       "icon": "stir",
       "title": "Soße einkochen.",
-      "text": "Eingekochte Sahne in die Pfanne, kräftig köcheln, bis die Soße den Löffelrücken überzieht, [ca. 5 Min.] Vom Herd nehmen, kurz abkühlen lassen."
+      "text": "Eingekochte Sahne in die Pfanne, kräftig köcheln, bis die Soße den Löffelrücken überzieht, [ca. 5 Min.|Soße einkochen] Vom Herd nehmen, kurz abkühlen lassen."
     },
     {
       "icon": "mix",

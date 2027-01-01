@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=c40014e7">
+<link rel="stylesheet" href="../assets/style.css?v=34dd92ec">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -168,10 +168,10 @@
 <p class="hint">Schritt antippen, wenn erledigt. Zeit antippen startet einen Timer, gedrückt halten stoppt ihn.</p>
 <ol class="steps">
 <li><svg class="ill" aria-hidden="true"><use href="#cut"/></svg><strong>Süßkartoffeln würfeln und würzen.</strong> Schälen, in 2 cm Würfel schneiden, mit Öl, Salz, Pfeffer und den Gewürzpulvern mischen.</li>
-<li><svg class="ill" aria-hidden="true"><use href="#oven"/></svg><strong>Garen, bis weich und leicht golden.</strong> Heißluftfritteuse 190 °C, <button type="button" class="timer" data-min="13" aria-label="Timer ca. 13 Min. starten">ca. 13 Min.</button>, nach der Hälfte schwenken. Backofen: 200 °C Ober-/Unterhitze, <button type="button" class="timer" data-min="25" aria-label="Timer ca. 25 Min. starten">ca. 25 Min.</button> Parallel weiter mit dem Mais.</li>
-<li><svg class="ill" aria-hidden="true"><use href="#sear"/></svg><strong>Mais rösten, mittelhohe Hitze.</strong> Aufgetauten Mais trocken tupfen, in etwas Öl <button type="button" class="timer" data-min="5" aria-label="Timer ca. 5 Min. starten">ca. 5 Min.</button> braten und selten rühren, bis braune Röststellen entstehen. Ersetzt den feuergerösteten Mais aus dem Original.</li>
+<li><svg class="ill" aria-hidden="true"><use href="#oven"/></svg><strong>Garen, bis weich und leicht golden.</strong> Heißluftfritteuse 190 °C, <button type="button" class="timer" data-min="13" data-name="Kartoffeln Airfryer" aria-label="Timer Kartoffeln Airfryer, ca. 13 Min.">ca. 13 Min.</button>, nach der Hälfte schwenken. Backofen: 200 °C Ober-/Unterhitze, <button type="button" class="timer" data-min="25" data-name="Kartoffeln Ofen" aria-label="Timer Kartoffeln Ofen, ca. 25 Min.">ca. 25 Min.</button> Parallel weiter mit dem Mais.</li>
+<li><svg class="ill" aria-hidden="true"><use href="#sear"/></svg><strong>Mais rösten, mittelhohe Hitze.</strong> Aufgetauten Mais trocken tupfen, in etwas Öl <button type="button" class="timer" data-min="5" data-name="Mais rösten" aria-label="Timer Mais rösten, ca. 5 Min.">ca. 5 Min.</button> braten und selten rühren, bis braune Röststellen entstehen. Ersetzt den feuergerösteten Mais aus dem Original.</li>
 <li><svg class="ill" aria-hidden="true"><use href="#mix"/></svg><strong>Street-Corn anrühren.</strong> Mais mit Frühlingszwiebeln, Limette, Parmesan und Chiliflocken mischen. Crème fraîche und Joghurt zuletzt nach Gefühl unterrühren, abschmecken.</li>
-<li><svg class="ill" aria-hidden="true"><use href="#sear"/></svg><strong>Hack zuletzt braten, mittelhohe Hitze.</strong> 1 EL Öl in die Pfanne, Hack in groben Stücken einlegen und ungestört braun werden lassen, <button type="button" class="timer" data-min="3" aria-label="Timer 3–4 Min. starten">3–4 Min.</button> Dann zerkrümeln und durchbraten. Taco-Gewürz und 2–3 EL Wasser einrühren, <button type="button" class="timer" data-min="1" aria-label="Timer 1–2 Min. starten">1–2 Min.</button> bis es saftig glänzt.</li>
+<li><svg class="ill" aria-hidden="true"><use href="#sear"/></svg><strong>Hack zuletzt braten, mittelhohe Hitze.</strong> 1 EL Öl in die Pfanne, Hack in groben Stücken einlegen und ungestört braun werden lassen, <button type="button" class="timer" data-min="3" data-name="Hack anbraten" aria-label="Timer Hack anbraten, 3–4 Min.">3–4 Min.</button> Dann zerkrümeln und durchbraten. Taco-Gewürz und 2–3 EL Wasser einrühren, <button type="button" class="timer" data-min="1" data-name="Hack fertig braten" aria-label="Timer Hack fertig braten, 1–2 Min.">1–2 Min.</button> bis es saftig glänzt.</li>
 <li><svg class="ill" aria-hidden="true"><use href="#serve"/></svg><strong>Anrichten.</strong> Süßkartoffeln und heißes Hack in die Schalen, Street-Corn darauf, mit Avocado, Koriander und Chiliflocken toppen.</li>
 </ol>
 </section>
@@ -185,7 +185,8 @@
 
 <p class="source">Angepasst nach <a href="https://pinchofyum.com/street-corn-beef-and-sweet-potato-bowls">Street Corn Beef and Sweet Potato Bowls von Pinch of Yum</a> (zuerst als Instagram-Reel gesehen).</p>
 </main>
-<div class="timerbar" id="timerbar" hidden role="status" aria-live="polite"></div>
-<script src="../assets/app.js?v=45153686"></script>
+<div class="timerbar" id="timerbar" hidden role="region" aria-label="Laufende Timer"></div>
+<p class="visually-hidden no-print" id="timersay" role="status"></p>
+<script src="../assets/app.js?v=ec75f934"></script>
 </body>
 </html>

@@ -107,7 +107,7 @@
     {
       "icon": "dry",
       "title": "Steaks temperieren.",
-      "text": "[30–45 Min.] vor dem Braten aus dem Kühlschrank, gut trocken tupfen. Gratin jetzt schon im Ofen."
+      "text": "[30–45 Min.|Steaks temperieren] vor dem Braten aus dem Kühlschrank, gut trocken tupfen. Gratin jetzt schon im Ofen."
     },
     {
       "icon": "cut",
@@ -117,27 +117,27 @@
     {
       "icon": "sear",
       "title": "Steaks braten, hohe Hitze.",
-      "text": "Pfanne sehr heiß, Butterschmalz. Steaks salzen, je Seite [2–3 Min.] bis tief braun. Butter dazu, schäumend über die Steaks löffeln. Kern 52–54 °C für medium-rare, 57 °C für medium."
+      "text": "Pfanne sehr heiß, Butterschmalz. Steaks salzen, je Seite [2–3 Min.|Steaks je Seite] bis tief braun. Butter dazu, schäumend über die Steaks löffeln. Kern 52–54 °C für medium-rare, 57 °C für medium."
     },
     {
       "icon": "serve",
       "title": "Steaks ruhen lassen.",
-      "text": "Auf ein warmes Brett, grob pfeffern, locker mit Alufolie abdecken, [5 Min.] ruhen lassen. Saft auffangen."
+      "text": "Auf ein warmes Brett, grob pfeffern, locker mit Alufolie abdecken, [5 Min.|Steaks ruhen] ruhen lassen. Saft auffangen."
     },
     {
       "icon": "stir",
       "title": "Zwiebel anschwitzen, mittlere Hitze.",
-      "text": "Im Bratfett [2–3 Min.] bis glasig. Knoblauch und Pfeffer [30 Sek.] mitrühren, nicht bräunen."
+      "text": "Im Bratfett [2–3 Min.|Zwiebel anschwitzen] bis glasig. Knoblauch und Pfeffer [30 Sek.|Knoblauch & Pfeffer] mitrühren, nicht bräunen."
     },
     {
       "icon": "pour",
       "title": "Mit Cognac und Wein ablöschen.",
-      "text": "Pfanne kurz vom Herd, Cognac angießen (wer flambiert: Dunstabzug aus, Abstand). Bratsatz loskratzen, fast ganz einkochen. Wein dazu, [2 Min.] auf die Hälfte einkochen."
+      "text": "Pfanne kurz vom Herd, Cognac angießen (wer flambiert: Dunstabzug aus, Abstand). Bratsatz loskratzen, fast ganz einkochen. Wein dazu, [2 Min.|Wein einkochen] auf die Hälfte einkochen."
     },
     {
       "icon": "simmer",
       "title": "Demi-Glace, Sahne und Senf, köcheln.",
-      "text": "Demi-Glace, Sahne und Senf einrühren, [3–4 Min.] köcheln, bis die Soße einen Löffel überzieht. Fleischsaft vom Brett dazu, mit Salz abschmecken."
+      "text": "Demi-Glace, Sahne und Senf einrühren, [3–4 Min.|Soße köcheln] köcheln, bis die Soße einen Löffel überzieht. Fleischsaft vom Brett dazu, mit Salz abschmecken."
     },
     {
       "icon": "taste",

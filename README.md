@@ -6,7 +6,7 @@ Live: https://alfstable.github.io/rezepte/
 
 ## What the site does
 - **Home page**: photo grid (the drawn dish icon when a recipe has no photo), search by dish or ingredient (`tomat` finds everything with tomatoes), filter by category or tag. Search and filters end up in the URL, so a filtered list can be shared.
-- **Recipe page**: tick off ingredients and steps (remembered on the device), change the number of servings (quantities and the Bring link follow), tap a time like `10–15 Min.` to start a timer that rings, keep the screen on while cooking, print. A running timer fills up as time passes. Stopping it or clearing all ticks needs a short hold, so a stray tap loses nothing. Motion is off when the phone asks for reduced motion.
+- **Recipe page**: tick off ingredients and steps (remembered on the device), change the number of servings (quantities and the Bring link follow), tap a time like `10–15 Min.` to start a timer that rings, keep the screen on while cooking, print. A running timer fills up as time passes and has a name, its step number and a colour of its own. Timers survive a reload. Stopping it or clearing all ticks needs a short hold, so a stray tap loses nothing. Motion is off when the phone asks for reduced motion.
 - **Bring import**: every page carries schema.org `Recipe` data. Bring's server reads it from the page URL:
 
       https://api.getbring.com/rest/bringrecipes/deeplink?url=<URL-encoded page>&source=web&baseQuantity=<servings>&requestedQuantity=<servings>
@@ -60,7 +60,7 @@ The generated `index.html` files are committed, because GitHub Pages serves `mai
     ]}
   ],
   "steps": [
-    { "icon": "sear", "title": "Hähnchen anbraten, mittelhohe Hitze.", "text": "Hautseite [2–3 Min.] bis tief goldbraun." }
+    { "icon": "sear", "title": "Hähnchen anbraten, mittelhohe Hitze.", "text": "Hautseite [2–3 Min.|Hähnchen anbraten] bis tief goldbraun." }
   ],
   "side": "Kartoffelpüree.",             // optional
   "sideRecipe": "naan",                  // optional: slug of a recipe on the site, linked after the side
@@ -76,7 +76,7 @@ Rules:
 - **Quantities** (`q`): number first, then unit: `350 g`, `2 EL`, `1 Bund`, `ca. 1 l`, `3–4 Zweige`, `je 1 TL`, `½ Bund`. They scale with the servings.
 - **Bring line**: by default `q + name` (e.g. `800 g Süßkartoffeln`), German supermarket names. Use `"bring"` when the shopping item differs (a string, a list, or `false` to leave it out).
 - **Optional**: `"optional": true` on a group or an item adds ` (optional)` to its Bring lines, so it can be spotted and unticked in Bring's import screen (Bring has no ingredient sections). Name the group e.g. `"Toppings (optional)"` so the page says it too.
-- **Steps**: start with the action and the heat or doneness cue. `[ … ]` marks a time; times up to 6 hours become tappable timers.
+- **Steps**: start with the action and the heat or doneness cue. `[10–15 Min.|Hack anbraten]` marks a time and names its timer: what is cooking plus what happens, at most 22 characters, unique enough to tell two running timers apart. Times up to 6 hours become tappable timers and need a name; longer ones don't.
 - **Link preview** (WhatsApp etc.): a recipe with a `photo` shares that photo (`og:image` with size); without one the site card `assets/share.png` is used. WhatsApp caches previews per URL.
 - **Illustrations**: drawn SVGs only. A hero `photo` is optional and only when we chose it on purpose; always credit it. Step icons: `cut marinate fridge dry simmer oven sear stir pour serve mix taste roll spread`. Dish icons: `pasta bowl pot tray steak gratin`. New ones go into `assets/icons.svg` (64×64, classes `i-o` line, `i-s` fill, `i-a` accent).
 - **Source**: always credit with a link.

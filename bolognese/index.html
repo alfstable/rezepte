@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=c40014e7">
+<link rel="stylesheet" href="../assets/style.css?v=34dd92ec">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -162,11 +162,11 @@
 <p class="hint">Schritt antippen, wenn erledigt. Zeit antippen startet einen Timer, gedrückt halten stoppt ihn.</p>
 <ol class="steps">
 <li><svg class="ill" aria-hidden="true"><use href="#cut"/></svg><strong>Gemüse sehr fein hacken.</strong> Zwiebeln, Karotten und Sellerie putzen bzw. schälen und so fein wie möglich hacken.</li>
-<li><svg class="ill" aria-hidden="true"><use href="#stir"/></svg><strong>Soffritto dünsten, kleinste Stufe.</strong> Butter und Öl in einer Pfanne schmelzen, Gemüse rein. Mind. <button type="button" class="timer" data-min="30" aria-label="Timer 30 Min. starten">30 Min.</button>, bis glasig und weich. Nur dünsten, nicht braten oder bräunen.</li>
+<li><svg class="ill" aria-hidden="true"><use href="#stir"/></svg><strong>Soffritto dünsten, kleinste Stufe.</strong> Butter und Öl in einer Pfanne schmelzen, Gemüse rein. Mind. <button type="button" class="timer" data-min="30" data-name="Soffritto dünsten" aria-label="Timer Soffritto dünsten, 30 Min.">30 Min.</button>, bis glasig und weich. Nur dünsten, nicht braten oder bräunen.</li>
 <li><svg class="ill" aria-hidden="true"><use href="#sear"/></svg><strong>Parallel Hack scharf anbraten.</strong> Im großen Topf bei hoher Hitze, bis es krümelig und kräftig braun ist. Die Röstaromen machen den Geschmack.</li>
 <li><svg class="ill" aria-hidden="true"><use href="#pour"/></svg><strong>Wein, dann Milch.</strong> Mit Weißwein ablöschen, Bratensatz vom Boden lösen. Milch angießen und aufkochen.</li>
 <li><svg class="ill" aria-hidden="true"><use href="#mix"/></svg><strong>Tomaten, dann Soffritto.</strong> Tomaten dazu, zerdrücken, aufkochen. Soffritto, Knoblauch und Chili einrühren, mit Meersalz und Pfeffer abschmecken.</li>
-<li><svg class="ill" aria-hidden="true"><use href="#simmer"/></svg><strong>Lange leise köcheln, kleine Hitze.</strong> Mind. <button type="button" class="timer" data-min="120" aria-label="Timer 2 Std. starten">2 Std.</button>, ideal bis zu 5 Std. Setzt sie an: Schluck Wasser oder Brühe nach. Fertig, wenn sie dunkelrot, sämig und gleichmäßig gebunden ist.</li>
+<li><svg class="ill" aria-hidden="true"><use href="#simmer"/></svg><strong>Lange leise köcheln, kleine Hitze.</strong> Mind. <button type="button" class="timer" data-min="120" data-name="Bolognese köcheln" aria-label="Timer Bolognese köcheln, 2 Std.">2 Std.</button>, ideal bis zu 5 Std. Setzt sie an: Schluck Wasser oder Brühe nach. Fertig, wenn sie dunkelrot, sämig und gleichmäßig gebunden ist.</li>
 <li><svg class="ill" aria-hidden="true"><use href="#serve"/></svg><strong>Nudeln kochen, servieren.</strong> Spaghetti nach Packung bissfest kochen, abgießen, auf Teller geben, Soße darüber.</li>
 </ol>
 </section>
@@ -184,7 +184,8 @@
 </details>
 <p class="source">Angepasst nach <a href="https://www.chefkoch.de/rezepte/772011180069862/Die-echte-Sauce-Bolognese.html">Die echte Sauce Bolognese von tillek auf Chefkoch</a> (Original für 6 Portionen).</p>
 </main>
-<div class="timerbar" id="timerbar" hidden role="status" aria-live="polite"></div>
-<script src="../assets/app.js?v=45153686"></script>
+<div class="timerbar" id="timerbar" hidden role="region" aria-label="Laufende Timer"></div>
+<p class="visually-hidden no-print" id="timersay" role="status"></p>
+<script src="../assets/app.js?v=ec75f934"></script>
 </body>
 </html>
