@@ -22,7 +22,7 @@ Every recipe is one JSON file in `recipes/`. `tools/build.mjs` turns them into t
     assets/style.css      all styles (phone first, dark mode, print)
     assets/app.js         recipe page: tick-off, servings, timers, screen on, print
     assets/home.js        home page: search and tags
-    assets/icons.svg      step and dish symbols, from Hugeicons (MIT) plus a few drawn to match (only the used ones are inlined per page)
+    assets/icons.svg      step and dish symbols, made by tools/icons.mjs (only the used ones are inlined per page)
 
 The generated `index.html` files are committed, because GitHub Pages serves `main` as it is. Never edit them by hand; edit the JSON and rebuild.
 
@@ -80,7 +80,12 @@ Rules:
 - **Amounts in steps**: never type them, point to the ingredient: `{Passata|passierte Tomaten}` shows "600 g Passata", `{1/2 Butter|Soße/Butter}` half the butter of the group Soße, `{|Gewürzpulver}` only the amount, `{=2–3 EL} Wasser` an amount that isn't in the list. They all follow the servings. The build stops when an ingredient isn't found, is ambiguous or is used beyond its amount, and lists ingredients no step mentions.
 - **Steps**: start with the action and the heat or doneness cue. `[10–15 Min.|Hack anbraten]` marks a time and names its timer: what is cooking plus what happens, at most 22 characters, unique enough to tell two running timers apart. Times up to 6 hours become tappable timers and need a name; longer ones don't.
 - **Link preview** (WhatsApp etc.): a recipe with a `photo` shares that photo (`og:image` with size); without one the site card `assets/share.png` is used. WhatsApp caches previews per URL.
-- **Illustrations**: line symbols in one style. A hero `photo` is optional and only when we chose it on purpose; always credit it. Step icons: `cut grate wash dry season marinate rest fridge preheat oven sear sweat flip simmer pot stir pour ladle mix whisk knead sieve taste spread layer dip roll rollup serve`. Pick the one that shows the tool or movement of the step: `sweat` is a gentle pan, `sear` a hot one, `pot` (lid on) braising, `simmer` an open pot, `pour` a bottle for deglazing, `ladle` stock, `mix` a cold bowl, `whisk` beating liquids. If none fits, add one rather than reuse a near miss; each shows a verb below it (`DO` in `tools/build.mjs`), and a step can set its own with `"do": "Kneten"` (at most 12 characters). Dish icons: `pasta bowl cold pot steak gratin naan cookie rollup`. Take new ones from [Hugeicons](https://icon-sets.iconify.design/hugeicons/) and add them to `assets/icons.svg` (24×24, line width 1.5).
+- **Illustrations**: line symbols in one style. A hero `photo` is optional and only when we chose it on purpose; always credit it. The step and dish names are listed in `tools/icons.mjs`. A verb stands below each step symbol (`DO` in `tools/build.mjs`); a step can set its own with `"do": "Bräunen"` (at most 12 characters).
+- **Symbols** all come from one parts kit in `tools/icons.mjs`; never edit `assets/icons.svg` by hand. Rules: 48×48 grid, line 3 with round ends, drawing inside 1 to 47. A step shows a vessel or surface, the food in it (tinted) and at most one sign of the action. One flame is gentle heat, three are strong heat; an arrow shows where the food moves. If no symbol fits a step, draw a new one from the parts rather than reuse a near miss:
+  1. Say in one line what you see at the stove in that step, and combine the parts.
+  2. Run `node tools/icons.mjs && node tools/build.mjs`.
+  3. Show it, mixed with others and without words at phone size, to someone who has not seen it. Redraw it if the first guess is wrong.
+  4. `node tools/check.mjs` checks size, line width and weight.
 - **Source**: always credit with a link.
 - No caraway (Kümmel); the build refuses it. Cumin (Kreuzkümmel) is fine.
 

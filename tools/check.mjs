@@ -14,6 +14,32 @@ const shots = process.argv.includes('--shots');
 const slugs = readdirSync(join(ROOT, 'recipes')).filter(f => f.endsWith('.json')).map(f => f.replace('.json', ''));
 const b = await chromium.launch();
 let bad = 0;
+// Symbols: same grid and line, inside the drawing area, similar size and weight.
+{
+  const src = readFileSync(join(ROOT, 'assets/icons.svg'), 'utf8'), p = await b.newPage();
+  const list = [...src.matchAll(/<symbol id="(\w+)" viewBox="([^"]+)">([\s\S]*?)<\/symbol>/g)].map(m => m.slice(1));
+  const wrong = await p.evaluate(async list => {
+    const N = 240, out = [];
+    for (const [id, box, s] of list) {
+      const c = Object.assign(document.createElement('canvas'), { width: N, height: N }), g = c.getContext('2d'), i = new Image();
+      // drawn with a 6 unit margin so that anything outside the grid shows up
+      i.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 60 60" width="${N}" height="${N}">${s}</svg>`);
+      await i.decode(); g.drawImage(i, 0, 0);
+      const d = g.getImageData(0, 0, N, N).data; let x0 = N, x1 = 0, y0 = N, y1 = 0, ink = 0;
+      for (let k = 0; k < N * N; k++) if (d[k * 4 + 3] > 127) { const x = k % N, y = k / N | 0; ink++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      const u = N / 60, w = (x1 - x0) / u, h = (y1 - y0) / u, part = ink / u / u / 2304 * 100;
+      const say = t => out.push(`${id}: ${t}`);
+      if (box !== '0 0 48 48' || (s.match(/stroke-width="[^"]+"/g) || []).join() !== 'stroke-width="3"') say('anderes Raster oder andere Linie');
+      if (Math.min(x0, y0) / u - 6 < .4 || Math.max(x1, y1) / u - 6 > 47.6) say('ragt aus dem Feld');
+      if (Math.max(w, h) < 38 || Math.min(w, h) < 30) say(`zu klein (${w.toFixed()}×${h.toFixed()})`);
+      if (part < 15 || part > 37) say(`zu ${part < 15 ? 'leicht' : 'schwer'} (${part.toFixed()} %)`);
+    }
+    return out;
+  }, list);
+  if (wrong.length || !list.length) bad++;
+  console.log(`${wrong.length || !list.length ? 'FAIL' : 'ok  '} ${list.length} Symbole${wrong.map(w => '\n       ' + w).join('')}`);
+  await p.close();
+}
 if (shots) mkdirSync(join(ROOT, '.shots'), { recursive: true });
 for (const slug of ['', ...slugs]) {
   const url = pathToFileURL(join(ROOT, slug, 'index.html')).href;

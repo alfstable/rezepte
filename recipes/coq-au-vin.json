@@ -138,7 +138,7 @@
       "text": "Wein und Kräuter aufheben, Hähnchen und Schalotten trennen. Hähnchen sehr gut trocken tupfen, sonst bräunt es nicht."
     },
     {
-      "icon": "simmer", "do": "Einkochen",
+      "icon": "reduce",
       "title": "Wein auf die Hälfte einkochen.",
       "text": "Sprudelnd kochen, [10–15 Min.|Wein einkochen], Schaum abschöpfen. Parallel: Ofen auf 180 °C Ober-/Unterhitze (160 °C Umluft), Hähnchen mit {Salz} und etwas Pfeffer würzen."
     },
@@ -148,7 +148,7 @@
       "text": "Im ofenfesten Bräter (ca. 26 cm) in {Öl}: Oberkeulen auf der Hautseite [2–3 Min.|Keulen Hautseite] bis tief goldbraun, [1 Min.|Keulen Rückseite] Rückseite. Unterkeulen rundum [ca. 5 Min.|Unterkeulen] Herausnehmen."
     },
     {
-      "icon": "sear",
+      "icon": "roast", "do": "Bräunen",
       "title": "Speck, Pilze, Schalotten getrennt bräunen.",
       "text": "Nacheinander: {Speck} [3 Min.|Speck bräunen], {Champignons} [5 Min.|Champignons bräunen], Schalotten [5 Min.|Schalotten bräunen], jeweils bis goldbraun. Verbranntes am Boden abkratzen, das macht die Soße bitter."
     },
@@ -163,7 +163,7 @@
       "text": "{Fond} langsam unter ständigem Rühren angießen, bis alles glatt ist. Dann den eingekochten Wein einrühren."
     },
     {
-      "icon": "oven", "do": "Schmoren",
+      "icon": "ovenpot",
       "title": "Im Ofen schmoren.",
       "text": "Alles zurück in den Topf, Kräuter dazu, aufkochen. Zugedeckt [45 Min.|Coq au Vin im Ofen] in den Ofen. Fertig, wenn das Fleisch sehr zart ist und sich leicht vom Knochen löst (Keule mind. 85 °C Kerntemperatur)."
     },

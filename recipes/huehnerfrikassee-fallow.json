@@ -149,7 +149,7 @@
       "text": "{Hähnchen} in 8 Teile, Karkasse und Flügelspitzen grob hacken. Haut mit Küchenpapier ganz trocken tupfen."
     },
     {
-      "icon": "sear", "do": "Rösten",
+      "icon": "roast",
       "title": "Fond ansetzen, mittlere Hitze.",
       "text": "Karkasse in einem Topf mit {1/3 Öl} rundum tief goldbraun rösten, [ca. 10 Min.|Karkasse rösten] Schalottenschalen und Pilzstiele kurz mitrösten, [2 Min.|Schalen mitrösten]"
     },
@@ -179,12 +179,12 @@
       "text": "Hähnchen Haut nach oben in einer Lage einlegen, Fond bis knapp unter die Haut, Backpapier als Deckel. Leise köcheln, [ca. 20 Min.|Hähnchen schmoren] bis die Brust innen 74 °C hat. Parallel: {Sahne} bei kleiner Hitze um ein Drittel einkochen, [ca. 10 Min.|Sahne einkochen]"
     },
     {
-      "icon": "oven", "do": "Grillen",
+      "icon": "grill",
       "title": "Haut knusprig grillen.",
       "text": "Hähnchen auf ein Blech, Ofengrill auf höchste Stufe. {Butter|Schluss/Butter} aufschäumen, bis sie haselnussbraun ist und nussig riecht. Haut damit bepinseln, auf oberer Schiene grillen, [3–5 Min.|Haut grillen] bis knusprig."
     },
     {
-      "icon": "simmer", "do": "Einkochen",
+      "icon": "reduce",
       "title": "Soße einkochen.",
       "text": "Eingekochte Sahne in die Pfanne, kräftig köcheln, bis die Soße den Löffelrücken überzieht, [ca. 5 Min.|Soße einkochen] Vom Herd nehmen, kurz abkühlen lassen."
     },

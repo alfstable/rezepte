@@ -212,17 +212,17 @@
   ],
   "steps": [
     {
-      "icon": "simmer", "do": "Schmelzen",
+      "icon": "melt",
       "title": "Niter Kebbeh: Butter langsam schmelzen, mittlere Hitze.",
       "text": "{Butter|Gewürzbutter/Butter} nicht bräunen. Dann aufkochen, bis die Oberfläche ganz voll Schaum ist. {Zwiebel|Gewürzbutter/Zwiebel}, {Knoblauchzehen|Gewürzbutter/Knoblauch}, {Ingwer|Gewürzbutter/Ingwer}, {Kurkuma}, {Zimtstange}, {|Kardamomkapsel} Kardamomkapsel und Nelke einrühren. Kleinste Hitze, offen und ohne Rühren [45 Min.|Butter klären], bis der Bodensatz goldbraun und die Butter klar ist. Leicht abkühlen, komplett ins Glas."
     },
     {
-      "icon": "sear", "do": "Rösten",
+      "icon": "toast",
       "title": "Berbere: Gewürze rösten, niedrige Hitze, ca. 2 Min.",
       "text": "{Ingwerpulver}, {|Kardamom, Koriander} Kardamom und Koriander, {|Bockshornklee} Bockshornklee und Muskat, {|Zimt, Piment} Zimt und Piment in beschichteter Pfanne unter Rühren [2 Min.|Gewürze rösten] erwärmen, [5 Min.|Gewürze abkühlen] abkühlen. Mit {Knoblauchzehen|Gewürzpaste/Knoblauch}, {Zwiebel|Gewürzpaste/große Zwiebel}, {1/2 Salz} und {Wein|Gewürzpaste/Rotwein} im Mixer glatt pürieren."
     },
     {
-      "icon": "sear", "do": "Rösten",
+      "icon": "toast",
       "title": "Berbere fertig: Paprika rösten, niedrige Hitze, bis es duftet.",
       "text": "{Paprika|Paprika edelsüß}, {Cayenne}, {=¼ TL} Pfeffer und {1/2 Salz} in derselben Pfanne [2 Min.|Paprika rösten] rösten, ständig rühren. {Wasser} in 60-ml-Portionen einrühren, Gewürzpüree dazu, kräftig rühren, kleinste Hitze [10–15 Min.|Berbere köcheln] Abgekühlt ins Glas, mit Öl abdecken."
     },

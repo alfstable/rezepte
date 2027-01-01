@@ -4,7 +4,7 @@
   "lead": "Rouladen wie bei Oma: Senf, Speck, Gewürzgurke und Zwiebeln eingerollt, scharf angebraten und zwei Stunden in Rotwein und Gemüse geschmort.",
   "description": "Rinderrouladen mit Senf, Bauchspeck, Gewürzgurke, Möhre und Sellerie, in Rotwein-Gemüsesoße geschmort. Nach Steffen Henssler (Hensslers Schnelle Nummer), angepasst.",
   "added": "2026-12-05",
-  "icon": "rollup",
+  "icon": "roulade",
   "photo": {
     "src": "assets/photos/rinderrouladen.jpg",
     "alt": "Zwei angeschnittene Rinderrouladen mit Gurken-Zwiebel-Füllung in glänzender brauner Soße, dahinter eine ganze Roulade",
@@ -182,7 +182,7 @@
       "text": "{1/4 Öl}, {1/2 Butter|Braten/Butter}, {Zwiebeln|Füllung/Zwiebeln} in Streifen [ca. 10 Min.|Zwiebeln anschwitzen] bis glasig. Abkühlen lassen."
     },
     {
-      "icon": "spread", "do": "Belegen",
+      "icon": "top",
       "title": "Fleisch bestreichen und belegen.",
       "text": "{Gewürzgurken} in Streifen schneiden, von {Möhre} und {Sellerie} je 2 Streifen abnehmen, Rest würfeln. {Rinderrouladen} salzen, pfeffern, Paprika. Untere zwei Drittel mit {Senf} bestreichen, {Speck} darauf verteilen (je 2). Die Hälfte der Rouladen nur mit Gurke, die andere mit Möhre, Sellerie und Gurke belegen, Zwiebeln darüber."
     },
@@ -197,7 +197,7 @@
       "text": "{1/4 Öl} im Schmortopf, Rouladen rundum kräftig braun anbraten, [ca. 8 Min.|Rouladen anbraten] Herausnehmen."
     },
     {
-      "icon": "sear", "do": "Rösten",
+      "icon": "roast",
       "title": "Gemüse rösten, mittlere Hitze.",
       "text": "{2/4 Öl}, {Zwiebeln|Schmorsoße/Zwiebeln} und Gemüse in Würfeln [ca. 5 Min.|Gemüse rösten] rösten. {Tomatenmark} [2 Min.|Tomatenmark rösten] mit, {Mehl} darüber, kurz anschwitzen."
     },
@@ -222,7 +222,7 @@
       "text": "Rouladen herausnehmen. Soße durch ein Sieb drücken, aufkochen, {1/2 kalte Butter|Braten/Butter} einrühren, abschmecken."
     },
     {
-      "icon": "simmer", "do": "Garziehen",
+      "icon": "poach",
       "title": "Knödel garen, Wasser nur sieden.",
       "text": "Mit nassen Händen golfballgroße Knödel formen, in siedendem Salzwasser [10–15 Min.|Knödel garen] ziehen lassen, bis sie oben schwimmen."
     },
