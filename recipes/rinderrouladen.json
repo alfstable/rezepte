@@ -178,17 +178,17 @@
   ],
   "steps": [
     {
-      "icon": "stir",
+      "icon": "stir", "do": "Dünsten",
       "title": "Zwiebelstreifen anschwitzen, mittlere Hitze.",
       "text": "1 EL Öl, 1 EL Butter, Zwiebelstreifen [ca. 10 Min.|Zwiebeln anschwitzen] bis glasig. Abkühlen lassen."
     },
     {
-      "icon": "spread",
+      "icon": "spread", "do": "Belegen",
       "title": "Fleisch bestreichen und belegen.",
       "text": "Salzen, pfeffern, Paprika. Untere zwei Drittel mit Senf bestreichen, je 2 Scheiben Speck. 2 Rouladen mit je 2 Gurkenstreifen, 2 mit Möhre, Sellerie und 1 Gurke belegen, Zwiebeln darüber."
     },
     {
-      "icon": "roll",
+      "icon": "roll", "do": "Aufrollen",
       "title": "Aufrollen und binden.",
       "text": "Seiten einschlagen, straff aufrollen, mit Küchengarn längs und quer fest binden. Außen salzen, pfeffern."
     },
@@ -198,17 +198,17 @@
       "text": "1 EL Öl im Schmortopf, Rouladen rundum kräftig braun anbraten, [ca. 8 Min.|Rouladen anbraten] Herausnehmen."
     },
     {
-      "icon": "stir",
+      "icon": "stir", "do": "Rösten",
       "title": "Gemüse rösten, mittlere Hitze.",
       "text": "2 EL Öl, Gemüsewürfel [ca. 5 Min.|Gemüse rösten] rösten. Tomatenmark [2 Min.|Tomatenmark rösten] mit, Mehl darüber, kurz anschwitzen."
     },
     {
-      "icon": "pour",
+      "icon": "pour", "do": "Ablöschen",
       "title": "Mit Rotwein ablöschen.",
       "text": "Wein angießen, Bratsatz loskratzen. Rouladen zurück, heiße Brühe dazu."
     },
     {
-      "icon": "simmer",
+      "icon": "simmer", "do": "Schmoren",
       "title": "Zugedeckt schmoren, kleine Hitze.",
       "text": "Leise köcheln, [ca. 2 Std.|Rouladen schmoren], nach der Hälfte wenden. Fertig, wenn eine Gabel ohne Widerstand hineingleitet."
     },
@@ -223,7 +223,7 @@
       "text": "Rouladen herausnehmen. Soße durch ein Sieb drücken, aufkochen, 1 EL kalte Butter einrühren, abschmecken."
     },
     {
-      "icon": "simmer",
+      "icon": "simmer", "do": "Garziehen",
       "title": "Knödel garen, Wasser nur sieden.",
       "text": "Mit nassen Händen golfballgroße Knödel formen, in siedendem Salzwasser [10–15 Min.|Knödel garen] ziehen lassen, bis sie oben schwimmen."
     },

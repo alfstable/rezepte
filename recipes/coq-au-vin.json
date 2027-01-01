@@ -128,7 +128,7 @@
   ],
   "steps": [
     {
-      "icon": "marinate",
+      "icon": "marinate", "do": "Marinieren",
       "title": "Am Vortag marinieren.",
       "text": "Hähnchen, Schalotten, Lorbeer und Thymian in einer Glas- oder Keramikschüssel mit Wein bedecken. [12–24 Std.] in den Kühlschrank."
     },
@@ -138,7 +138,7 @@
       "text": "Wein und Kräuter aufheben, Hähnchen und Schalotten trennen. Hähnchen sehr gut trocken tupfen, sonst bräunt es nicht."
     },
     {
-      "icon": "simmer",
+      "icon": "simmer", "do": "Einkochen",
       "title": "Wein auf die Hälfte einkochen.",
       "text": "Sprudelnd kochen, [10–15 Min.|Wein einkochen], Schaum abschöpfen. Parallel: Ofen auf 180 °C Ober-/Unterhitze (160 °C Umluft), Hähnchen salzen und pfeffern."
     },
@@ -158,12 +158,12 @@
       "text": "Butter schmelzen. Knoblauch [1 Min.|Knoblauch anschwitzen], Tomatenmark [2 Min.|Tomatenmark rösten], Mehl [2 Min.|Mehl anschwitzen], dabei rühren."
     },
     {
-      "icon": "pour",
+      "icon": "pour", "do": "Ablöschen",
       "title": "Ablöschen.",
       "text": "Fond langsam unter ständigem Rühren angießen, bis alles glatt ist. Dann den eingekochten Wein einrühren."
     },
     {
-      "icon": "oven",
+      "icon": "oven", "do": "Schmoren",
       "title": "Im Ofen schmoren.",
       "text": "Alles zurück in den Topf, Kräuter dazu, aufkochen. Zugedeckt [45 Min.|Coq au Vin im Ofen] in den Ofen. Fertig, wenn das Fleisch sehr zart ist und sich leicht vom Knochen löst (Keule mind. 85 °C Kerntemperatur)."
     },

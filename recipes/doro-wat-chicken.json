@@ -214,17 +214,17 @@
   ],
   "steps": [
     {
-      "icon": "simmer",
+      "icon": "simmer", "do": "Schmelzen",
       "title": "Niter Kebbeh: Butter langsam schmelzen, mittlere Hitze.",
       "text": "Ohne zu bräunen. Dann aufkochen, bis die Oberfläche ganz voll Schaum ist, alle übrigen Zutaten einrühren. Kleinste Hitze, offen und ohne Rühren [45 Min.|Butter klären], bis der Bodensatz goldbraun und die Butter klar ist. Leicht abkühlen, komplett ins Glas."
     },
     {
-      "icon": "mix",
+      "icon": "sear", "do": "Rösten",
       "title": "Berbere: Gewürze rösten, niedrige Hitze, ca. 2 Min.",
       "text": "Ingwer, Kardamom, Koriander, Bockshornklee, Muskat, Zimt und Piment in beschichteter Pfanne unter Rühren [2 Min.|Gewürze rösten] erwärmen, [5 Min.|Gewürze abkühlen] abkühlen. Mit Knoblauch, Zwiebel, ½ EL Salz und Wein im Mixer glatt pürieren."
     },
     {
-      "icon": "stir",
+      "icon": "sear", "do": "Rösten",
       "title": "Berbere fertig: Paprika rösten, niedrige Hitze, bis es duftet.",
       "text": "Paprika, Cayenne, Pfeffer und ½ EL Salz in derselben Pfanne [2 Min.|Paprika rösten] rösten, ständig rühren. Wasser in 60-ml-Portionen einrühren, Gewürzpüree dazu, kräftig rühren, kleinste Hitze [10–15 Min.|Berbere köcheln]. Abgekühlt ins Glas, mit Öl abdecken."
     },
@@ -234,17 +234,17 @@
       "text": "Abgedeckt [30 Min.|Hähnchen ruhen] ruhen lassen."
     },
     {
-      "icon": "stir",
+      "icon": "stir", "do": "Dünsten",
       "title": "Zwiebeln ohne Fett anschwitzen, niedrige Hitze, ca. 10 Min.",
       "text": "Im Schmortopf, bis sie weich und trocken sind, ohne Farbe. Niter Kebbeh einrühren; sobald es spritzt, Knoblauch, Ingwer, Kardamom und Muskat nacheinander einrühren."
     },
     {
-      "icon": "pour",
+      "icon": "stir",
       "title": "Berbere und Paprika einrühren, 2 Min. köcheln.",
       "text": "Nach [2 Min.|Berbere in die Soße] Wein und Wasser angießen, aufkochen und bei mittlerer Hitze einkochen, bis eine dicke Soße entsteht (ca. [10 Min.|Soße einkochen])."
     },
     {
-      "icon": "simmer",
+      "icon": "simmer", "do": "Schmoren",
       "title": "Hähnchen schmoren, Deckel drauf, mittlere Hitze.",
       "text": "Ca. [40–45 Min.|Hähnchen schmoren], ab und zu wenden, bis das Fleisch zart ist und sich vom Knochen löst (Keulen 80–85 °C Kerntemperatur). Wird die Soße zu dick, einen Schluck Wasser dazu."
     },

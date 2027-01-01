@@ -67,7 +67,7 @@
   ],
   "steps": [
     {
-      "icon": "oven",
+      "icon": "preheat",
       "title": "Ofen auf 120 °C Ober-/Unterhitze.",
       "text": "Auflaufform (ca. 20 × 25 cm) und ein Stück Alufolie buttern."
     },
@@ -77,12 +77,12 @@
       "text": "Sahne mit Knoblauch, 1 gestrichenen TL Salz, Pfeffer und ein paar Abrieben Muskat verrühren. Kräftig würzen, die Kartoffeln nehmen viel Salz."
     },
     {
-      "icon": "cut",
+      "icon": "cut", "do": "Hobeln",
       "title": "Kartoffeln in 2–3 mm Scheiben hobeln.",
       "text": "Schälen, gleichmäßig dünn hobeln, nicht waschen: die Stärke bindet die Sahne."
     },
     {
-      "icon": "spread",
+      "icon": "spread", "do": "Schichten",
       "title": "Schichten.",
       "text": "Scheiben dachziegelartig in die Form legen, nach jeder Lage Sahne darüber schöpfen. Die Sahne soll die Kartoffeln gerade bedecken. Käse obenauf."
     },
@@ -97,7 +97,7 @@
       "text": "Folie ab, [20 Min.|Gratin offen] weiterbacken. Fertig, wenn ein Messer ohne Widerstand durchgleitet und die Sahne am Rand dick blubbert. Wenig Farbe: zum Schluss [3–5 Min.|Gratin grillen] unter den Grill."
     },
     {
-      "icon": "serve",
+      "icon": "rest",
       "title": "Ruhen lassen.",
       "text": "[10 Min.|Gratin ruhen] stehen lassen, dann bindet die Sahne und das Gratin lässt sich sauber schneiden."
     }

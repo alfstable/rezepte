@@ -36,12 +36,12 @@
   ],
   "steps": [
     { "icon": "cut", "title": "Vorbereiten.", "text": "Spinat grob schneiden, Schalotten fein würfeln. Fond in einem Topf erhitzen und heiß halten." },
-    { "icon": "stir", "title": "Schalotten anschwitzen, mittlere Hitze.", "text": "Olivenöl in einer Sauteuse, Schalotten glasig dünsten. Reis dazu, [1–2 Min.|Reis andünsten] mitdünsten, bis die Körner glänzen." },
-    { "icon": "pour", "title": "Mit Wermut ablöschen.", "text": "Rühren, bis er ganz verkocht ist." },
-    { "icon": "simmer", "title": "Fond nach und nach angießen, mittlere Hitze.", "text": "Reis immer knapp bedeckt halten, unter Rühren [16–18 Min.|Risotto rühren] garen, bis er cremig ist und innen noch leichten Biss hat." },
-    { "icon": "cut", "title": "Limette vorbereiten.", "text": "Währenddessen Schale fein abreiben, Saft auspressen." },
+    { "icon": "stir", "do": "Dünsten", "title": "Schalotten anschwitzen, mittlere Hitze.", "text": "Olivenöl in einer Sauteuse, Schalotten glasig dünsten. Reis dazu, [1–2 Min.|Reis andünsten] mitdünsten, bis die Körner glänzen." },
+    { "icon": "pour", "do": "Ablöschen", "title": "Mit Wermut ablöschen.", "text": "Rühren, bis er ganz verkocht ist." },
+    { "icon": "pour", "title": "Fond nach und nach angießen, mittlere Hitze.", "text": "Reis immer knapp bedeckt halten, unter Rühren [16–18 Min.|Risotto rühren] garen, bis er cremig ist und innen noch leichten Biss hat." },
+    { "icon": "cut", "do": "Reiben", "title": "Limette vorbereiten.", "text": "Währenddessen Schale fein abreiben, Saft auspressen." },
     { "icon": "stir", "title": "Spinat unterrühren.", "text": "Nach ca. 14 Min. Garzeit Spinat dazu, bis er zusammenfällt. Mit Salz, Pfeffer und 1 Prise Zucker würzen." },
-    { "icon": "mix", "title": "Vom Herd nehmen, fertig rühren.", "text": "Butter, Käse und Mascarpone unterrühren. Mit 1–2 TL Limettenschale und 2–3 EL Saft abschmecken." },
+    { "icon": "stir", "title": "Vom Herd nehmen, fertig rühren.", "text": "Butter, Käse und Mascarpone unterrühren. Mit 1–2 TL Limettenschale und 2–3 EL Saft abschmecken." },
     { "icon": "serve", "title": "Kurz ruhen, sofort servieren.", "text": "[2–3 Min.|Risotto ruhen] ziehen lassen, mit Dill anrichten. Es soll noch leicht vom Löffel fließen." }
   ],
   "side": "Grüner Salat. Wer mag: gebratene Hähnchenstreifen oder Garnelen obendrauf, wie auf dem Foto.",

@@ -30,6 +30,11 @@ const symbols = Object.fromEntries([...icons.matchAll(/<symbol id="([\w-]+)"[\s\
 const sprite = ids => `<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${[...new Set(ids)].map(i => symbols[i]).join('')}</svg>`;
 const ill = (id, cls = 'ill') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
+// What a step symbol says under it. A step can use its own word: "do": "Kneten".
+const DO = { cut: 'Schneiden', wash: 'Waschen', dry: 'Trocknen', marinate: 'Würzen', rest: 'Ruhen', fridge: 'Kühlen', preheat: 'Vorheizen', oven: 'Backen', sear: 'Anbraten',
+  stir: 'Rühren', simmer: 'Köcheln', pour: 'Angießen', mix: 'Mischen', taste: 'Abschmecken', spread: 'Verteilen', roll: 'Ausrollen', serve: 'Servieren' };
+const act = s => `<span class="act" aria-hidden="true">${ill(s.icon)}<span>${esc(s.do || DO[s.icon])}</span></span>`;
+
 // Quantity "350 g", "ca. 1 l", "3–4 Zweige", "je 1 TL", "½ Bund" -> parts the page script can scale.
 const FR = { '½': .5, '¼': .25, '¾': .75, '⅓': 1 / 3, '⅔': 2 / 3 };
 function parseQ(q) {
@@ -74,6 +79,7 @@ function check(slug, r) {
   for (const k of need) if (r[k] == null) problems.push(`${slug}: "${k}" fehlt`);
   if (!/^[a-z0-9-]+$/.test(slug)) problems.push(`${slug}: Dateiname nur a-z, 0-9 und Bindestriche`);
   for (const id of [r.icon, ...r.steps.map(s => s.icon)]) if (!symbols[id]) problems.push(`${slug}: Icon "${id}" gibt es nicht in assets/icons.svg`);
+  r.steps.forEach((s, i) => { if ((s.do || DO[s.icon] || '').length > 12 || !(s.do || DO[s.icon])) problems.push(`${slug}: Schritt ${i + 1}, "do" fehlt oder ist länger als 12 Zeichen`); });
   const all = JSON.stringify(r).toLowerCase();
   if (/(^|[^z])kümmel/.test(all.replace(/kreuzkümmel/g, ''))) problems.push(`${slug}: enthält Kümmel`);
   for (const g of r.ingredients) for (const it of g.items) {
@@ -193,7 +199,7 @@ ${r.ingredients.map(g => `${g.group ? `<h3>${esc(g.group)}</h3>\n` : ''}<ul clas
 <h2 id="h-steps">Zubereitung <button id="reset" class="reset no-print" type="button">Häkchen zurücksetzen</button></h2>
 <p class="hint">Schritt antippen, wenn erledigt. Zeit antippen startet einen Timer, gedrückt halten stoppt ihn.</p>
 <ol class="steps">
-${r.steps.map(s => `<li>${ill(s.icon)}<strong>${esc(s.title)}</strong> ${stepHtml(s.text)}</li>`).join('\n')}
+${r.steps.map(s => `<li>${act(s)}<strong>${esc(s.title)}</strong> ${stepHtml(s.text)}</li>`).join('\n')}
 </ol>
 </section>
 </div>
@@ -259,7 +265,10 @@ ${cards}
 </ul>
 <p class="empty" id="empty" hidden>Nichts gefunden. Anderen Suchbegriff probieren oder <button type="button" class="link" id="clear">Filter löschen</button>.</p>
 </main>
+<div class="timerbar" id="timerbar" hidden role="region" aria-label="Laufende Timer"></div>
+<p class="visually-hidden" id="timersay" role="status"></p>
 <script src="assets/home.js?v=${V.home}"></script>
+<script src="assets/app.js?v=${V.js}"></script>
 </body>
 </html>
 `;

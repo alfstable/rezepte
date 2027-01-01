@@ -1,9 +1,11 @@
 // Recipe page behaviour: tick-off lists, servings scaling (+ Bring link), cooking timers, keep-screen-on, print.
+// The home page loads it too, for the timers: a timer shows and rings on every page, whichever recipe started it.
 (function () {
   'use strict';
   var key = 'rezepte:' + location.pathname;
   function load() { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
-  function save() { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {} }
+  var stored = true;  // false when the browser cannot store: then timers live on this page only
+  function save() { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) { stored = false; } }
   var st = load(); st.i = st.i || []; st.s = st.s || []; st.t = st.t || [];
   var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
 
@@ -201,15 +203,18 @@
 
   var timers = [];
   // --- keep screen on: by button, and by itself while a timer runs, so the phone does not lock and the alarm rings ---
-  var w = document.getElementById('wake'), lock = null, asking = false, manual = false, off = false;
+  var w = document.getElementById('wake'), lock = null, asking = false, manual = false;
+  // switched off by hand: holds on the next page too, until all timers are gone
+  var off = false; try { off = !!sessionStorage.getItem('rezepte-wach-aus'); } catch (e) {}
+  function setOff(v) { off = v; try { if (v) sessionStorage.setItem('rezepte-wach-aus', '1'); else sessionStorage.removeItem('rezepte-wach-aus'); } catch (e) {} }
   function wantAwake() {
     // a timer nobody answers stops counting 10 minutes after it rang, to save the battery
     return !off && (manual || timers.some(function (t) { return t.end > Date.now() - 600000; }));
   }
-  function showAwake() { w.setAttribute('aria-pressed', String(!!lock)); }
+  function showAwake() { if (w) w.setAttribute('aria-pressed', String(!!lock)); }
   function syncAwake() {
-    if (!w || w.hidden) return;
-    if (!timers.length && !manual) off = false;
+    if (!('wakeLock' in navigator)) return;
+    if (!timers.length && !manual && off) setOff(false);
     if (!wantAwake()) { if (lock) { var l = lock; lock = null; l.release(); showAwake(); } return; }
     if (lock || asking || document.visibilityState !== 'visible') return;
     asking = true;
@@ -219,16 +224,27 @@
       if (!wantAwake()) syncAwake();
     }, function () { asking = false; });  // refused, e.g. low battery: the next tap tries again
   }
-  if (w && 'wakeLock' in navigator) {
-    w.hidden = false;
-    w.addEventListener('click', function () { if (lock) { manual = false; off = true; } else { manual = true; off = false; } syncAwake(); });
+  if ('wakeLock' in navigator) {
+    if (w) {
+      w.hidden = false;
+      w.addEventListener('click', function () { if (lock) { manual = false; setOff(true); } else { manual = true; setOff(false); } syncAwake(); });
+    }
     document.addEventListener('visibilitychange', syncAwake);
-    document.addEventListener('pointerdown', function (e) { if (!w.contains(e.target)) syncAwake(); });
+    document.addEventListener('pointerdown', function (e) { if (!w || !w.contains(e.target)) syncAwake(); });
   }
 
   // --- timers ---
   var bar = document.getElementById('timerbar'), audio;
+  // several tabs know the same timer: only one of them beeps
+  function myTurn() {
+    try {
+      if (Date.now() - localStorage.getItem('rezepte-piep') < 3000) return false;
+      if (audio && audio.state === 'running') localStorage.setItem('rezepte-piep', Date.now());
+    } catch (e) {}
+    return true;
+  }
   function beep() {
+    if (!myTurn()) return;
     try {
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
       [0, .35, .7].forEach(function (t) {
@@ -249,9 +265,17 @@
   var say = document.getElementById('timersay'), COLORS = 4;
   var chipsAll = [].slice.call(document.querySelectorAll('button.timer'));
   function running(t) { return t.end > Date.now(); }
-  function keep() {
-    st.t = timers.map(function (t) { return { b: chipsAll.indexOf(t.btn), name: t.name, end: t.end, total: t.total, c: t.c }; });
-    save(); syncAwake();
+  // Each recipe keeps its timers in its own entry. t.key says which; a timer of another recipe has no t.btn here.
+  function pack(k) {
+    return timers.filter(function (t) { return t.key === k; }).map(function (t) {
+      return { b: t.b, name: t.name, end: t.end, total: t.total, c: t.c, step: t.step, min: t.min, from: t.from, at: t.at };
+    });
+  }
+  function keep(k) {
+    if (k && k !== key) {
+      try { var o = JSON.parse(localStorage.getItem(k)) || {}; o.t = pack(k); localStorage.setItem(k, JSON.stringify(o)); } catch (e) {}
+    } else { st.t = pack(key); save(); }
+    syncAwake();
   }
   // Extra time that makes sense for the length of the timer in the recipe. "extra" shows only where there is room.
   function plusSteps(min) {
@@ -262,21 +286,27 @@
   function row(t) {
     var el = document.createElement('div');
     el.innerHTML = '<button type="button" class="go"><b></b><span></span></button><time></time>' +
-      plusSteps(+t.btn.dataset.min).map(function (p) {
+      plusSteps(t.min).map(function (p) {
         return '<button type="button" class="plus' + (p.extra ? ' extra' : '') + '" data-m="' + p.m + '">+' + p.m + '<small>Min.</small></button>';
       }).join('') + '<button type="button" class="x"></button>';
     t.el = el; t.go = el.children[0]; t.time = el.children[1]; t.x = el.lastChild; t.plus = [].slice.call(el.querySelectorAll('.plus'));
-    t.label = t.go.children[1];
+    t.label = t.go.children[1]; t.el.dataset.b = t.b;
     el.className = 't tc' + t.c;
     t.go.children[0].textContent = t.step; t.label.textContent = t.name;
-    t.go.setAttribute('aria-label', t.name + ', zu Schritt ' + t.step);
-    t.go.onclick = function () { t.btn.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); };
+    if (!t.btn) {
+      var f = document.createElement('small'); f.textContent = t.from; t.label.insertBefore(f, t.label.firstChild); el.classList.add('far');
+    }
+    t.go.setAttribute('aria-label', t.name + ', zu Schritt ' + t.step + (t.btn ? '' : ' von ' + t.from));
+    t.go.onclick = function () {
+      if (!t.btn) { location.href = t.key.slice(8) + '#zeit-' + t.b; return; }
+      t.btn.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+    };
     // like stop: hold while the timer runs, a tap is enough once it rings
     t.plus.forEach(function (b) {
       var m = +b.dataset.m;
       hold(b, function () { return running(t); }, function () {
         if (running(t)) { t.end += m * 60000; t.total += m * 60000; } else { t.end = Date.now() + m * 60000; t.total = m * 60000; }
-        t.next = 0; keep(); draw();
+        t.next = 0; keep(t.key); draw();
         say.textContent = t.name + ': ' + plusText(m);
         t.el.classList.remove('more'); void t.el.offsetWidth; t.el.classList.add('more');
       }, ['+' + m + ' Min.', '+' + m + ' Min.']);
@@ -285,9 +315,13 @@
     bar.insertBefore(el, bar.firstChild);
   }
   function add(t) {
-    t.name = t.btn.dataset.name;
-    t.step = Array.prototype.indexOf.call(steps, t.btn.closest('li')) + 1;
-    timers.push(t); t.btn.classList.add('running', 'tc' + t.c); row(t); fit();
+    if (t.btn) {
+      t.key = key; t.b = chipsAll.indexOf(t.btn); t.name = t.btn.dataset.name; t.min = +t.btn.dataset.min;
+      t.from = document.querySelector('h1').textContent;
+      t.step = Array.prototype.indexOf.call(steps, t.btn.closest('li')) + 1;
+      t.btn.classList.add('running', 'tc' + t.c);
+    }
+    timers.push(t); row(t); fit();
   }
   function fit() {
     bar.hidden = !bar.children.length;
@@ -305,11 +339,13 @@
       t.plus.forEach(function (b) { b.setAttribute('aria-label', t.name + ': ' + plusText(+b.dataset.m) + (on ? ', gedrückt halten' : '')); });
       t.x.setAttribute('aria-label', t.name + (on ? ': stoppen, gedrückt halten' : ': fertig, schließen'));
       var p = Math.min(100, Math.max(0, 100 - left * 100000 / t.total)).toFixed(2) + '%';
-      t.btn.style.setProperty('--p', p); t.el.style.setProperty('--p', p);
+      if (t.btn) t.btn.style.setProperty('--p', p);
+      t.el.style.setProperty('--p', p);
     });
   }
+  // gone: it was stopped on another page, so nothing is left to store
   // held: the row says "Gestoppt" for a moment, then folds away
-  function stop(t, held) {
+  function stop(t, held, gone) {
     var i = timers.indexOf(t); if (i < 0) return;
     timers.splice(i, 1);
     if (held) {
@@ -319,7 +355,8 @@
         setTimeout(function () { t.el.remove(); fit(); }, calm.matches ? 0 : 200);
       }, DONE);
     } else t.el.remove();
-    t.btn.classList.remove('running', 'tc' + t.c); t.btn.style.removeProperty('--p'); fit(); keep();
+    if (t.btn) { t.btn.classList.remove('running', 'tc' + t.c); t.btn.style.removeProperty('--p'); }
+    fit(); if (!gone) keep(t.key);
   }
   function tick() {
     var now = Date.now(), ring = false;
@@ -333,9 +370,9 @@
     draw();
   }
   setInterval(tick, 250);
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') tick(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { sync(); tick(); } });
   function wakeAudio() { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state !== 'running') audio.resume(); } catch (e) {} }
-  document.addEventListener('pointerdown', function () { if (timers.length) wakeAudio(); });
+  ['pointerdown', 'click'].forEach(function (n) { document.addEventListener(n, function () { if (timers.length) wakeAudio(); }); });
 
   chipsAll.forEach(function (btn) {
     function mine() { return timers.filter(function (t) { return t.btn === btn; })[0]; }
@@ -347,15 +384,43 @@
       var ms = Math.round(btn.dataset.min * 60) * 1000, used = timers.map(function (x) { return x.c; }), c = 0;
       while (c < COLORS && used.indexOf(c) > -1) c++;
       if (c === COLORS) c = timers.length % COLORS;
-      add({ btn: btn, end: Date.now() + ms, total: ms, c: c }); keep(); draw();
+      add({ btn: btn, at: Date.now(), end: Date.now() + ms, total: ms, c: c }); keep(); draw();
     }, ['Stoppen', 'Gestoppt']);
   });
-  // timers survive a reload or a visit to another recipe; ones that ended over an hour ago are dropped
-  st.t.forEach(function (o) {
-    var btn = chipsAll[o.b];
-    if (btn && btn.dataset.name === o.name && o.end > Date.now() - 3600000) add({ btn: btn, end: o.end, total: o.total, c: o.c });
-  });
-  keep(); tick();
+  // Bring this page in line with what is stored: timers of all recipes, also after one was changed in another tab or
+  // before coming back here. Ones that ended over an hour ago are dropped.
+  function sync() {
+    if (!stored) return;
+    var want = {}, list = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i); if (k.indexOf('rezepte:/') !== 0) continue;
+        var o; try { o = JSON.parse(localStorage.getItem(k)); } catch (e) { continue; }
+        (o && o.t || []).forEach(function (t) {
+          if (!(t.end > Date.now() - 3600000)) return;
+          var btn = k === key ? chipsAll[t.b] : null;
+          if (k === key && !(btn && btn.dataset.name === t.name)) return;
+          want[k + '#' + t.b] = t; list.push({ k: k, t: t, btn: btn });
+        });
+      }
+    } catch (e) { return; }
+    timers.slice().forEach(function (t) { if (!want[t.key + '#' + t.b]) stop(t, false, true); });
+    list.sort(function (a, b) { return (a.t.at || 0) - (b.t.at || 0); }).forEach(function (x) {
+      var o = x.t, t = timers.filter(function (t) { return t.key === x.k && t.b === o.b; })[0];
+      if (t) { if (t.end !== o.end) { t.end = o.end; t.total = o.total; t.next = 0; } return; }
+      add({ btn: x.btn, key: x.k, b: o.b, name: o.name, at: o.at, end: o.end, total: o.total, c: o.c, step: o.step || '•', min: o.min || o.total / 60000, from: o.from || 'Anderes Rezept' });
+    });
+    st.t = pack(key); syncAwake(); draw();
+  }
+  window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('rezepte:/') === 0) sync(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { sync(); tick(); } });
+  sync(); tick();
+  // came from a timer row on another page: show its step
+  var at = /^#zeit-(\d+)$/.exec(location.hash);
+  if (at && chipsAll[+at[1]]) {
+    chipsAll[+at[1]].scrollIntoView({ block: 'center' });
+    history.replaceState(null, '', location.pathname + location.search);
+  }
 
   // --- print, video (load YouTube only when opened) ---
   var p = document.getElementById('print'); if (p) p.addEventListener('click', function () { window.print(); });
