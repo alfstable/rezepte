@@ -12,38 +12,58 @@
   var HOLD = 600, DONE = 750;
   var tip, tipTimer;
   function hideTip() { clearTimeout(tipTimer); if (tip) tip.hidden = true; }
-  function hint(btn) {
+  // The one bubble for all hold buttons. finger = {x, y} of a touch: then it is bigger and sits above the finger,
+  // because everything on the button itself is covered. ms = how long it stays (none: until the next change).
+  function showTip(btn, text, state, finger, ms) {
     if (!tip) {
-      tip = document.createElement('div'); tip.className = 'holdtip'; tip.setAttribute('aria-hidden', 'true');
-      tip.textContent = 'Gedrückt halten'; document.body.appendChild(tip);
+      tip = document.createElement('div'); tip.setAttribute('aria-hidden', 'true');
+      tip.style.setProperty('--hold', HOLD + 'ms'); document.body.appendChild(tip);
     }
-    tip.hidden = false;
-    var r = btn.getBoundingClientRect(), w = tip.offsetWidth, mid = r.left + r.width / 2;
-    var left = Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, mid - w / 2));
-    tip.style.left = left + 'px'; tip.style.top = r.top - tip.offsetHeight - 9 + 'px';
-    tip.style.setProperty('--arrow', mid - left + 'px');
-    clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 1800);
+    clearTimeout(tipTimer);
+    if (tip.hidden || !tip.className) { tip.className = 'holdtip'; tip.hidden = false; }
+    tip.textContent = text;
+    tip.classList.toggle('big', !!finger);
+    tip.classList.toggle('done', state === 'done');
+    var r = btn.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
+    if (state !== 'done') {  // a finished one stays where it was, even when the button is already gone
+      var mid = finger ? Math.max(r.left, Math.min(r.right, finger.x)) : r.left + r.width / 2;
+      var top = finger ? Math.min(r.top - 14, finger.y - 56) - h : r.top - h - 9, side = false;
+      if (finger && top < 8) {  // no room above: beside the finger, on the roomier side
+        side = true; top = Math.max(8, finger.y - h / 2); mid = finger.x > vw / 2 ? finger.x - 48 - w / 2 : finger.x + 48 + w / 2;
+      }
+      tip._mid = mid; tip.style.top = top + 'px'; tip.classList.toggle('side', side);
+    }
+    var left = Math.max(8, Math.min(vw - w - 8, tip._mid - w / 2));
+    tip.style.left = left + 'px';
+    tip.style.setProperty('--arrow', Math.max(14, Math.min(w - 14, tip._mid - left)) + 'px');
+    void tip.offsetWidth; tip.classList.toggle('press', state === 'press');
+    if (ms) tipTimer = setTimeout(hideTip, ms);
   }
+  function hint(btn, finger) { showTip(btn, 'Gedrückt halten', '', finger, 1800); }
   document.addEventListener('pointerdown', hideTip, true);
-  window.addEventListener('scroll', hideTip, { passive: true });
-  function hold(btn, needed, act) {
-    var timer = null, swallow = false, firedTimer;
+  window.addEventListener('scroll', function () { if (tip && !tip.classList.contains('done')) hideTip(); }, { passive: true });
+  // says: [while holding, when it worked]
+  function hold(btn, needed, act, says) {
+    var timer = null, swallow = false, firedTimer, finger = null;
     btn.classList.add('hold');
     btn.style.setProperty('--hold', HOLD + 'ms');
     function start() {
       if (timer || !needed()) return;
-      btn.classList.add('holding');
+      btn.classList.add('holding'); btn.classList.toggle('touch', !!finger);
+      if (finger) showTip(btn, says[0], 'press', finger);
       timer = setTimeout(function () { end(); swallow = true; fired(); act(true); }, HOLD);
     }
     // it worked: a green tick covers the button for a moment, plus a short buzz where the browser can (not on iPhones)
     function fired() {
       if (navigator.vibrate) navigator.vibrate(60);
+      if (finger) showTip(btn, says[1], 'done', finger, 1500);
       btn.classList.remove('fired'); void btn.offsetWidth; btn.classList.add('fired');
       clearTimeout(firedTimer); firedTimer = setTimeout(function () { btn.classList.remove('fired'); }, DONE);
     }
     function end() { clearTimeout(timer); timer = null; btn.classList.remove('holding'); }
     btn.addEventListener('pointerdown', function (e) {
       swallow = false; if (e.button !== 0) return;
+      finger = e.pointerType === 'touch' ? { x: e.clientX, y: e.clientY } : null;
       start();
       if (timer) try { btn.setPointerCapture(e.pointerId); } catch (er) {}
     });
@@ -51,16 +71,21 @@
     btn.addEventListener('pointermove', function (e) {
       if (!timer) return;
       var r = btn.getBoundingClientRect(), x = e.clientX, y = e.clientY, d = 24;
-      if (x < r.left - d || x > r.right + d || y < r.top - d || y > r.bottom + d) { end(); hint(btn); }
+      if (x < r.left - d || x > r.right + d || y < r.top - d || y > r.bottom + d) { end(); hint(btn, finger); }
     });
     // forget a finished hold shortly after release, in case the browser sends no click for it
-    btn.addEventListener('pointerup', function () { setTimeout(function () { swallow = false; }, 400); });
+    btn.addEventListener('pointerup', function () {
+      if (finger && timer) hint(btn, finger);
+      else if (finger && swallow) { clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 1000); }  // time to see it once the finger is gone
+      setTimeout(function () { swallow = false; }, 400);
+    });
+    btn.addEventListener('pointercancel', function () { if (timer) hideTip(); });
     ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { btn.addEventListener(n, end); });
     btn.addEventListener('contextmenu', function (e) { if (timer || swallow) e.preventDefault(); });
     btn.addEventListener('keydown', function (e) {
       if (e.key !== ' ' && e.key !== 'Enter') return;
       if (e.repeat) { e.preventDefault(); return; }
-      swallow = false;
+      swallow = false; finger = null;
       if (needed()) { e.preventDefault(); start(); }
     });
     btn.addEventListener('keyup', function (e) {
@@ -71,7 +96,7 @@
       e.stopPropagation();
       if (swallow) { swallow = false; return; }
       // detail 0 = click from a screen reader or voice control, which cannot hold
-      if (!needed() || e.detail === 0) act(); else hint(btn);
+      if (!needed() || e.detail === 0) act(); else hint(btn, finger);
     });
   }
 
@@ -110,7 +135,7 @@
   if (reset) {
     hold(reset, function () { return st.i.length + st.s.length > 0; }, function () {
       st.i = []; st.s = []; save(); boxes.forEach(function (b) { b.checked = false; }); mark();
-    });
+    }, ['Zurücksetzen', 'Zurückgesetzt']);
   }
 
   // --- servings ---
@@ -254,9 +279,9 @@
         t.next = 0; keep(); draw();
         say.textContent = t.name + ': ' + plusText(m);
         t.el.classList.remove('more'); void t.el.offsetWidth; t.el.classList.add('more');
-      });
+      }, ['+' + m + ' Min.', '+' + m + ' Min.']);
     });
-    hold(t.x, function () { return running(t); }, function (held) { hideTip(); stop(t, held); });
+    hold(t.x, function () { return running(t); }, function (held) { stop(t, held); }, ['Stoppen', 'Gestoppt']);
     bar.insertBefore(el, bar.firstChild);
   }
   function add(t) {
@@ -323,7 +348,7 @@
       while (c < COLORS && used.indexOf(c) > -1) c++;
       if (c === COLORS) c = timers.length % COLORS;
       add({ btn: btn, end: Date.now() + ms, total: ms, c: c }); keep(); draw();
-    });
+    }, ['Stoppen', 'Gestoppt']);
   });
   // timers survive a reload or a visit to another recipe; ones that ended over an hour ago are dropped
   st.t.forEach(function (o) {

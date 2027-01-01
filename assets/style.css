@@ -64,9 +64,19 @@ button{font:inherit;color:inherit}
 @keyframes fired{0%{transform:scale(.9)}18%{transform:scale(1.08)}35%,75%{transform:none;opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.hold.fired::after{animation:none}}
 .holdtip{position:fixed;z-index:30;pointer-events:none;background:#18202f;color:#fff;border:1.5px solid #fff;border-radius:9px;padding:5px 11px;font-size:.88rem;font-weight:600;line-height:1.35;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:tip .15s ease-out}
-.holdtip::after{content:"";position:absolute;left:var(--arrow);bottom:-7px;width:10px;height:10px;margin-left:-5px;background:inherit;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.holdtip::after{content:"";position:absolute;left:var(--arrow);bottom:-7px;width:10px;height:10px;margin-left:-5px;background:#18202f;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 @keyframes tip{from{opacity:0;transform:translateY(4px)}}
-@media (prefers-reduced-motion:reduce){.holdtip{animation:none}}
+/* touch: bigger, above the finger, and it does the filling and the green tick instead of the covered button */
+.holdtip.big{min-width:8.6rem;text-align:center;padding:11px 18px;border-radius:14px;font-size:1.12rem;background:linear-gradient(90deg,#3f63c9 var(--h),#18202f 0);transition:--h .2s ease-out}
+.holdtip.big.press{--h:100%;transition:--h var(--hold) linear}
+.holdtip.big.done{background:#1f7a45;--h:0%;transition:none;animation:pop .25s ease-out}
+.holdtip.big.done::before{content:"";display:inline-block;width:1.1em;height:1.1em;margin-right:.45em;vertical-align:-.18em;background:var(--tick-w) center/contain no-repeat}
+.holdtip.big.done::after{background:#1f7a45}
+.holdtip.side::after{display:none}
+@keyframes pop{40%{transform:scale(1.1)}}
+.hold.touch.holding{--h:0%;transition:none}
+.hold.touch.fired::after{content:none}
+@media (prefers-reduced-motion:reduce){.holdtip,.holdtip.big.done{animation:none}.holdtip.big,.holdtip.big.press{transition:none}}
 
 /* illustration strokes/fills (symbols live in assets/icons.svg) */
 .i-o{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
