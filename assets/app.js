@@ -5,12 +5,48 @@
   function load() { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
   function save() { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {} }
   var st = load(); st.i = st.i || []; st.s = st.s || [];
+  var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
+
+  // --- hold to confirm: for taps that would lose something (running timer, all ticks) ---
+  // needed() false = a normal tap is enough; otherwise hold for HOLD ms. A short tap calls hint().
+  var HOLD = 600;
+  function hold(btn, needed, act, hint) {
+    var timer = null, swallow = false;
+    btn.classList.add('hold');
+    btn.style.setProperty('--hold', HOLD + 'ms');
+    function start() {
+      if (timer || !needed()) return;
+      btn.classList.add('holding');
+      timer = setTimeout(function () { end(); swallow = true; if (navigator.vibrate) navigator.vibrate(30); act(); }, HOLD);
+    }
+    function end() { clearTimeout(timer); timer = null; btn.classList.remove('holding'); }
+    btn.addEventListener('pointerdown', function (e) { swallow = false; if (e.button === 0) start(); });
+    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(function (n) { btn.addEventListener(n, end); });
+    btn.addEventListener('contextmenu', function (e) { if (timer || swallow) e.preventDefault(); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      if (e.repeat) { e.preventDefault(); return; }
+      swallow = false;
+      if (needed()) { e.preventDefault(); start(); }
+    });
+    btn.addEventListener('keyup', function (e) {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      if (timer) { e.preventDefault(); end(); hint(); } else if (swallow) { e.preventDefault(); swallow = false; }
+    });
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (swallow) { swallow = false; return; }
+      // detail 0 = click from a screen reader or voice control, which cannot hold
+      if (!needed() || e.detail === 0) act(); else hint();
+    });
+  }
 
   // --- ingredients tick-off ---
   var boxes = document.querySelectorAll('ul.check input');
   boxes.forEach(function (b, i) {
     b.checked = st.i.indexOf(i) > -1;
     b.addEventListener('change', function () {
+      b.classList.toggle('just', b.checked);
       st.i = []; boxes.forEach(function (x, j) { if (x.checked) st.i.push(j); }); save();
     });
   });
@@ -29,15 +65,21 @@
   }
   steps.forEach(function (li, i) {
     li.setAttribute('role', 'checkbox'); li.tabIndex = 0;
-    function t() { var k = st.s.indexOf(i); if (k > -1) st.s.splice(k, 1); else st.s.push(i); save(); mark(); }
+    function t() { var k = st.s.indexOf(i); if (k > -1) st.s.splice(k, 1); else st.s.push(i); li.classList.toggle('just', k < 0); save(); mark(); }
     li.addEventListener('click', function (e) { if (e.target.closest('a,button')) return; t(); });
     li.addEventListener('keydown', function (e) { if (e.target !== li) return; if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); t(); } });
   });
   mark();
   var reset = document.getElementById('reset');
-  if (reset) reset.addEventListener('click', function () {
-    st.i = []; st.s = []; save(); boxes.forEach(function (b) { b.checked = false; }); mark();
-  });
+  if (reset) {
+    var resetText = reset.textContent, resetHint;
+    hold(reset, function () { return st.i.length + st.s.length > 0; }, function () {
+      st.i = []; st.s = []; save(); boxes.forEach(function (b) { b.checked = false; }); mark();
+    }, function () {
+      reset.textContent = 'Zum Löschen gedrückt halten'; clearTimeout(resetHint);
+      resetHint = setTimeout(function () { reset.textContent = resetText; }, 2000);
+    });
+  }
 
   // --- servings ---
   var out = document.getElementById('servings');
@@ -63,22 +105,40 @@
       if (!w && !fr) return '¼';
       return (w ? String(w) : '') + fr;
     };
-    function render() {
-      out.textContent = n;
+    // Changed digits roll to the new value; the element ends up as plain text again.
+    var roll = function (el, to, up, animate) {
+      var from = el._v == null ? el.textContent : el._v;
+      el._v = to; clearTimeout(el._t);
+      el.textContent = to;
+      if (!animate || from === to || calm.matches) return;
+      el.textContent = '';
+      var shift = from.length - to.length;
+      to.split('').forEach(function (c, i) {
+        var old = from[i + shift] || '';
+        if (c === old || !/[\d¼½¾]/.test(c)) { el.appendChild(document.createTextNode(c)); return; }
+        var r = document.createElement('span'), a = document.createElement('span');
+        r.className = 'roll' + (up ? '' : ' down'); a.textContent = c; r.appendChild(a);
+        if (/[\d¼½¾]/.test(old)) { var o = document.createElement('i'); o.textContent = old; o.setAttribute('aria-hidden', 'true'); r.appendChild(o); }
+        el.appendChild(r);
+      });
+      el._t = setTimeout(function () { el.textContent = to; }, 400);
+    };
+    function render(dir) {
+      roll(out, String(n), dir > 0, !!dir);
       var k = n / base;
       qtys.forEach(function (q) {
         if (!q.dataset.o) q.dataset.o = q.textContent;
-        if (k === 1) { q.textContent = q.dataset.o; return; }
+        if (k === 1) { roll(q, q.dataset.o, dir > 0, !!dir); return; }
         var d = q.dataset, a = +d.a * k, s = d.pre + num(a, d.unit);
         if (d.b) s += '–' + num(+d.b * k, d.unit);
-        q.textContent = s + (d.unit ? ' ' + d.unit : '');
+        roll(q, s + (d.unit ? ' ' + d.unit : ''), dir > 0, !!dir);
       });
       if (bring) bring.href = 'https://api.getbring.com/rest/bringrecipes/deeplink?url=' + encodeURIComponent(bring.dataset.page) +
         '&source=web&baseQuantity=' + base + '&requestedQuantity=' + n;
       if (note) { note.hidden = n === base; note.querySelector('.sn').textContent = n; }
     }
-    document.querySelector('.stepper .dec').addEventListener('click', function () { if (n > 1) { n--; st.n = n; save(); render(); } });
-    document.querySelector('.stepper .inc').addEventListener('click', function () { if (n < 24) { n++; st.n = n; save(); render(); } });
+    document.querySelector('.stepper .dec').addEventListener('click', function () { if (n > 1) { n--; st.n = n; save(); render(-1); } });
+    document.querySelector('.stepper .inc').addEventListener('click', function () { if (n < 24) { n++; st.n = n; save(); render(1); } });
     render();
   }
 
@@ -100,37 +160,54 @@
   }
   function fmt(s) { s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
     return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); }
+  // One pill per timer, updated in place so a button can be held while the clock ticks.
+  function pill(t) {
+    var el = document.createElement('div'); el.className = 't';
+    el.innerHTML = '<span></span><small></small><button type="button" aria-label="Eine Minute mehr">+1</button><button type="button"></button>';
+    t.el = el; t.time = el.children[0]; t.label = el.children[1]; t.plus = el.children[2]; t.x = el.children[3];
+    t.label.textContent = 'Schritt ' + t.step;
+    t.plus.onclick = function () { t.end += 60000; t.total += 60000; draw(); };
+    hold(t.x, function () { return t.end > Date.now(); }, function () { stop(t); }, function () { holdHint(t); });
+    bar.appendChild(el);
+  }
+  function holdHint(t) {
+    t.label.textContent = 'gedrückt halten'; clearTimeout(t.hint);
+    t.hint = setTimeout(function () { t.label.textContent = 'Schritt ' + t.step; }, 2000);
+  }
   function draw() {
     bar.hidden = !timers.length; document.body.classList.toggle('has-timers', !!timers.length);
-    bar.innerHTML = '';
     timers.forEach(function (t) {
-      var left = (t.end - Date.now()) / 1000, el = document.createElement('div');
-      el.className = 't' + (left <= 0 ? ' ring' : '');
-      el.innerHTML = '<span>' + (left > 0 ? fmt(left) : 'Fertig!') + '</span><small></small>';
-      el.querySelector('small').textContent = 'Schritt ' + t.step;
-      if (left > 0) { var p = document.createElement('button'); p.textContent = '+1'; p.setAttribute('aria-label', 'Eine Minute mehr');
-        p.onclick = function () { t.end += 60000; draw(); }; el.appendChild(p); }
-      var x = document.createElement('button'); x.textContent = left > 0 ? '✕' : 'OK'; x.setAttribute('aria-label', 'Timer beenden');
-      x.onclick = function () { stop(t); }; el.appendChild(x);
-      bar.appendChild(el);
+      if (!t.el) pill(t);
+      var left = (t.end - Date.now()) / 1000, on = left > 0;
+      t.el.classList.toggle('ring', !on);
+      t.time.textContent = on ? fmt(left) : 'Fertig!';
+      t.plus.hidden = !on;
+      t.x.textContent = on ? '✕' : 'OK';
+      t.x.setAttribute('aria-label', on ? 'Timer beenden, gedrückt halten' : 'Timer beenden');
+      t.btn.style.setProperty('--p', Math.min(100, Math.max(0, 100 - left * 100000 / t.total)).toFixed(2) + '%');
     });
   }
-  function stop(t) { timers.splice(timers.indexOf(t), 1); t.btn.classList.remove('running'); draw(); }
+  function stop(t) {
+    var i = timers.indexOf(t); if (i < 0) return;
+    timers.splice(i, 1); clearTimeout(t.hint); t.el.remove();
+    t.btn.classList.remove('running'); t.btn.style.removeProperty('--p'); draw();
+  }
   setInterval(function () {
     if (!timers.length) return;
     timers.forEach(function (t) { if (!t.rang && t.end <= Date.now()) { t.rang = true; beep(); } else if (t.rang && (Date.now() - t.end) % 10000 < 1000) beep(); });
     draw();
   }, 1000);
   document.querySelectorAll('button.timer').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var running = timers.filter(function (t) { return t.btn === btn; })[0];
+    function mine() { return timers.filter(function (t) { return t.btn === btn; })[0]; }
+    // tap starts; while it runs, stopping needs a hold; once it rings, a tap is enough
+    hold(btn, function () { var t = mine(); return !!t && t.end > Date.now(); }, function () {
+      var running = mine();
       if (running) { stop(running); return; }
       try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (er) {}
-      var li = btn.closest('li'), step = Array.prototype.indexOf.call(steps, li) + 1;
-      timers.push({ btn: btn, step: step, end: Date.now() + btn.dataset.min * 60000 });
+      var li = btn.closest('li'), step = Array.prototype.indexOf.call(steps, li) + 1, ms = btn.dataset.min * 60000;
+      timers.push({ btn: btn, step: step, end: Date.now() + ms, total: ms });
       btn.classList.add('running'); draw();
-    });
+    }, function () { holdHint(mine()); });
   });
 
   // --- keep screen on ---
