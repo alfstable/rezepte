@@ -15,14 +15,14 @@
   "early": "Teig muss 30 Min. kühlen. Danach braucht das Blech 1–2 Std. zum Auskühlen und die Schokolade noch einmal ca. 1 Std. zum Festwerden. Am besten am Vortag oder vormittags backen.",
   "ingredients": [
     { "group": "Mürbeteig", "items": [
-      { "q": "200 g", "name": "kalte Butter", "note": "in Würfeln", "bring": "275 g Butter" },
+      { "q": "200 g", "name": "kalte Butter", "note": "in Würfeln" },
       { "q": "100 g", "name": "Puderzucker" },
       { "q": "400 g", "name": "Mehl", "note": "Type 405" },
       { "q": "2", "name": "Eigelb", "bring": "2 Eier" },
       { "q": "1 Prise", "name": "Salz", "bring": "Salz" }
     ]},
     { "group": "Mandel-Karamell", "items": [
-      { "q": "75 g", "name": "Butter", "bring": false },
+      { "q": "75 g", "name": "Butter" },
       { "q": "200 g", "name": "Zucker" },
       { "q": "80 g", "name": "Honig", "note": "flüssig, mild" },
       { "q": "125 ml", "name": "Sahne", "bring": "200 g Schlagsahne" },

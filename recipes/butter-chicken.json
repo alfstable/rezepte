@@ -34,7 +34,7 @@
       { "q": "1", "name": "Zwiebel", "note": "fein gehackt" },
       { "q": "500 g", "name": "passierte Tomaten" },
       { "q": "1 TL", "name": "Zimt" },
-      { "q": "2 TL", "name": "Cayennepfeffer", "note": "scharf, siehe Hinweis", "bring": false },
+      { "q": "2 TL", "name": "Cayennepfeffer", "note": "scharf, siehe Hinweis" },
       { "q": "1 TL", "name": "Salz", "bring": false },
       { "q": "1 Stück", "name": "Ingwer", "note": "daumengroß, gerieben", "bring": false },
       { "q": "1", "name": "Knoblauchzehe", "note": "gepresst", "bring": false },

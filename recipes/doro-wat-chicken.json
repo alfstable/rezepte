@@ -33,8 +33,7 @@
         {
           "q": "½",
           "name": "Zwiebel",
-          "note": "grob gehackt",
-          "bring": false
+          "note": "grob gehackt"
         },
         {
           "q": "2",
@@ -113,7 +112,7 @@
           "q": "½",
           "name": "große Zwiebel",
           "note": "gehackt",
-          "bring": false
+          "bring": "½ Zwiebel"
         },
         {
           "q": "1 EL",
@@ -165,8 +164,7 @@
         {
           "q": "3",
           "name": "Zwiebeln",
-          "note": "fein gehackt",
-          "bring": "4 Zwiebeln"
+          "note": "fein gehackt"
         },
         {
           "q": "4 EL",

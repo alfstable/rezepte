@@ -97,6 +97,35 @@ function bringLines(it) {
   if (typeof it.bring === 'string') return [it.bring];
   return [[(it.q || '').replace(/^ca\.\s*/, ''), it.name].filter(Boolean).join(' ')];
 }
+// The shopping list names each product once, with the total: 50 g + 75 g Butter -> 125 g Butter.
+// Lines are added up when product and kind of unit match; optional extras stay apart from what the dish needs.
+const UNIT = { g: ['g', 1], kg: ['g', 1000], ml: ['ml', 1], cl: ['ml', 10], l: ['ml', 1000], TL: ['TL', 1], EL: ['TL', 3] };
+const PACK = 'Stück|Stange|Stangen|Scheibe|Scheiben|Zweig|Zweige|Bund|Becher|Päckchen|Beutel|Glas|Dose|Dosen|Flasche|Packung|Knolle|Prise|Prisen';
+const LINE = new RegExp(`^(?:ca\\.\\s*)?(\\d+(?:[.,]\\d+)?|[½¼¾⅓⅔])(?:\\s*[–-]\\s*(\\d+(?:[.,]\\d+)?))?\\s+(?:(kg|g|ml|cl|l|TL|EL|${PACK})\\s+)?(.+)$`);
+const SINGLE = { Zwiebel: 'Zwiebeln', Knoblauchzehe: 'Knoblauchzehen', Ei: 'Eier', Karotte: 'Karotten', Möhre: 'Möhren', Zitrone: 'Zitronen', Limette: 'Limetten', Schalotte: 'Schalotten', Tomate: 'Tomaten', Kartoffel: 'Kartoffeln', Lorbeerblatt: 'Lorbeerblätter' };
+function readLine(text) {
+  const m = LINE.exec(text), num = s => s == null ? null : (FR[s] ?? parseFloat(s.replace(',', '.')));
+  const name = (m ? m[4] : text).replace(/^(?:kalte|lauwarme|warme|heiße|weiche|flüssige)[rsn]?\s+/i, '');
+  const [unit, f] = m?.[3] ? UNIT[m[3]] || [m[3], 1] : ['', 1];
+  return { text, name: SINGLE[name] || name, unit, a: m ? num(m[1]) * f : null, b: m ? (num(m[2]) ?? num(m[1])) * f : null };
+}
+function sumText({ name, unit, a, b }) {
+  if (unit === 'TL' && a % 3 === 0 && b % 3 === 0) { unit = 'EL'; a /= 3; b /= 3; }
+  const n = v => nice(v, '');
+  return `${n(a)}${b !== a ? '–' + n(b) : ''} ${unit ? unit + ' ' : ''}${name}`;
+}
+function shoppingList(r) {
+  const out = [];
+  for (const g of r.ingredients) for (const it of g.items) for (const text of bringLines(it)) {
+    const l = { ...readLine(text), optional: !!(g.optional || it.optional) };
+    const same = out.filter(o => o.optional === l.optional && low(o.name) === low(l.name));
+    const hit = same.find(o => o.a == null || l.a == null || o.unit === l.unit);
+    if (!hit) { out.push(l); continue; }
+    if (l.a == null) continue;  // "Butter" next to "50 g Butter" adds nothing
+    if (hit.a == null) Object.assign(hit, l); else { hit.a += l.a; hit.b += l.b; hit.text = sumText(hit); }
+  }
+  return out;
+}
 const bringUrl = (url, n) => `https://api.getbring.com/rest/bringrecipes/deeplink?url=${encodeURIComponent(url)}&source=web&baseQuantity=${n}&requestedQuantity=${n}`;
 
 function autoTags(r) {
@@ -121,6 +150,8 @@ function check(slug, r) {
   r.steps.forEach((s, i) => { for (const [, l, name] of (s.title + s.text).matchAll(MARK)) {
     if (timerMinutes(l) && (!name || name.length > 22)) problems.push(`${slug}: Schritt ${i + 1}, [${l}] braucht einen Timer-Namen mit höchstens 22 Zeichen: [${l}|Hack anbraten]`);
   } });
+  const buy = shoppingList(r).filter(l => !l.optional).map(l => low(l.name));
+  for (const n of new Set(buy.filter((n, i) => buy.indexOf(n) !== i))) hints.push(`${slug}: "${n}" steht mehrmals auf der Bring-Liste, die Einheiten passen nicht zusammen`);
   const used = new Map();
   r.steps.forEach((s, i) => {
     if (/[{}]/.test(s.title)) problems.push(`${slug}: Schritt ${i + 1}, {…} geht nur im Text, nicht im Titel`);
@@ -191,7 +222,7 @@ function recipePage(slug, r) {
     isBasedOn: r.source.url,
     recipeYield: r.yield ? `${r.servings} ${r.servings === 1 ? y.one : y.many}${r.yield.note ? ` (${r.yield.note})` : ''}` : String(r.servings), prepTime: iso(r.time.prep), cookTime: iso(r.time.cook), totalTime: iso(total),
     recipeCategory: r.category, recipeCuisine: r.cuisine, keywords: tags.join(', '),
-    recipeIngredient: r.ingredients.flatMap(g => g.items.flatMap(it => bringLines(it).map(l => (g.optional || it.optional) ? `${l} (optional)` : l))),
+    recipeIngredient: shoppingList(r).map(l => l.optional ? `${l.text} (optional)` : l.text),
     recipeInstructions: r.steps.map(s => ({ '@type': 'HowToStep', text: `${s.title} ${stepPlain(r, s.text)}` })),
   };
   if (r.nutrition) ld.nutrition = { '@type': 'NutritionInformation', calories: `${r.nutrition.calories} kcal`, ...(r.nutrition.protein && { proteinContent: `${r.nutrition.protein} g` }) };

@@ -21,8 +21,8 @@
     { "group": "Risotto", "items": [
       { "q": "1", "name": "Zwiebel", "note": "(ca. 60 g)" },
       { "q": "650–700 ml", "name": "Geflügelfond", "note": "(aus dem Glas)" },
-      { "q": "1 EL", "name": "Butter", "note": "(10 g)", "bring": "Butter" },
-      { "q": "1 EL", "name": "Olivenöl", "bring": "Olivenöl" },
+      { "q": "1 EL", "name": "Butter", "note": "(10 g)" },
+      { "q": "1 EL", "name": "Olivenöl" },
       { "q": "200 g", "name": "Risotto-Reis", "note": "z. B. Arborio oder Carnaroli" },
       { "q": "100 ml", "name": "trockener Weißwein", "bring": "Weißwein (trocken)" },
       { "q": "1", "name": "Lorbeerblatt", "bring": "Lorbeerblätter" },
@@ -30,12 +30,12 @@
       { "name": "Salz, Pfeffer", "bring": ["Salz", "Pfeffer"] }
     ]},
     { "group": "Zum Fertigstellen", "items": [
-      { "q": "1 EL", "name": "kalte Butter", "note": "(10 g)", "bring": false },
+      { "q": "1 EL", "name": "kalte Butter", "note": "(10 g)" },
       { "q": "50 g", "name": "Parmesan", "note": "oder anderer ital. Hartkäse, fein gerieben" }
     ]},
     { "group": "Topping", "items": [
       { "q": "60 g", "name": "durchwachsener Speck", "note": "(Bauchspeck am Stück)" },
-      { "q": "1 EL", "name": "Olivenöl", "bring": false },
+      { "q": "1 EL", "name": "Olivenöl" },
       { "q": "1", "name": "Radicchio di Treviso", "note": "(ca. 120 g; ersatzweise runder Radicchio)", "bring": "1 Radicchio" },
       { "q": "2–4", "name": "Anchovisfilets", "note": "(Sardellenfilets)", "bring": "1 Glas Sardellenfilets" },
       { "q": "1 EL", "name": "Pinienkerne", "note": "geröstet", "bring": "Pinienkerne" }
