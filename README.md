@@ -6,7 +6,7 @@ Live: https://alfstable.github.io/rezepte/
 
 ## What the site does
 - **Home page**: photo grid (the drawn dish icon when a recipe has no photo), search by dish or ingredient (`tomat` finds everything with tomatoes), filter by category or tag. Search and filters end up in the URL, so a filtered list can be shared.
-- **Recipe page**: tick off ingredients and steps (remembered on the device), change the number of servings (quantities and the Bring link follow), tap a time like `10–15 Min.` to start a timer that rings, keep the screen on while cooking, print. A running timer fills up as time passes and has a name, its step number and a colour of its own. Timers survive a reload. Stopping it or clearing all ticks needs a short hold, so a stray tap loses nothing. Motion is off when the phone asks for reduced motion.
+- **Recipe page**: tick off ingredients and steps (remembered on the device), change the number of servings (quantities and the Bring link follow), tap a time like `10–15 Min.` to start a timer that rings, keep the screen on while cooking, print. A running timer fills up as time passes and has a name, its step number and a colour of its own. Timers survive a reload. Stopping it, adding a minute or clearing all ticks needs a short hold, so a stray tap loses nothing. Motion is off when the phone asks for reduced motion.
 - **Bring import**: every page carries schema.org `Recipe` data. Bring's server reads it from the page URL:
 
       https://api.getbring.com/rest/bringrecipes/deeplink?url=<URL-encoded page>&source=web&baseQuantity=<servings>&requestedQuantity=<servings>
