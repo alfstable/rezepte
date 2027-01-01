@@ -8,9 +8,25 @@
   var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
 
   // --- hold to confirm: for taps that would lose something (running timer, all ticks) ---
-  // needed() false = a normal tap is enough; otherwise hold for HOLD ms. A short tap calls hint().
+  // needed() false = a normal tap is enough; otherwise hold for HOLD ms. A short tap shows a bubble above the button.
   var HOLD = 600;
-  function hold(btn, needed, act, hint) {
+  var tip, tipTimer;
+  function hideTip() { clearTimeout(tipTimer); if (tip) tip.hidden = true; }
+  function hint(btn) {
+    if (!tip) {
+      tip = document.createElement('div'); tip.className = 'holdtip'; tip.setAttribute('aria-hidden', 'true');
+      tip.textContent = 'Gedrückt halten'; document.body.appendChild(tip);
+    }
+    tip.hidden = false;
+    var r = btn.getBoundingClientRect(), w = tip.offsetWidth, mid = r.left + r.width / 2;
+    var left = Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, mid - w / 2));
+    tip.style.left = left + 'px'; tip.style.top = r.top - tip.offsetHeight - 9 + 'px';
+    tip.style.setProperty('--arrow', mid - left + 'px');
+    clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 1800);
+  }
+  document.addEventListener('pointerdown', hideTip, true);
+  window.addEventListener('scroll', hideTip, { passive: true });
+  function hold(btn, needed, act) {
     var timer = null, swallow = false;
     btn.classList.add('hold');
     btn.style.setProperty('--hold', HOLD + 'ms');
@@ -33,13 +49,13 @@
     });
     btn.addEventListener('keyup', function (e) {
       if (e.key !== ' ' && e.key !== 'Enter') return;
-      if (timer) { e.preventDefault(); end(); hint(); } else if (swallow) { e.preventDefault(); swallow = false; }
+      if (timer) { e.preventDefault(); end(); hint(btn); } else if (swallow) { e.preventDefault(); swallow = false; }
     });
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       if (swallow) { swallow = false; return; }
       // detail 0 = click from a screen reader or voice control, which cannot hold
-      if (!needed() || e.detail === 0) act(); else hint();
+      if (!needed() || e.detail === 0) act(); else hint(btn);
     });
   }
 
@@ -74,12 +90,8 @@
   mark();
   var reset = document.getElementById('reset');
   if (reset) {
-    var resetText = reset.textContent, resetHint;
     hold(reset, function () { return st.i.length + st.s.length > 0; }, function () {
       st.i = []; st.s = []; save(); boxes.forEach(function (b) { b.checked = false; }); mark();
-    }, function () {
-      reset.textContent = 'Zum Löschen gedrückt halten'; clearTimeout(resetHint);
-      resetHint = setTimeout(function () { reset.textContent = resetText; }, 2000);
     });
   }
 
@@ -185,14 +197,9 @@
     hold(t.plus, function () { return running(t); }, function () {
       if (running(t)) { t.end += 60000; t.total += 60000; } else { t.end = Date.now() + 60000; t.total = 60000; }
       t.next = 0; keep(); draw();
-    }, function () { holdHint(t); });
-    hold(t.x, function () { return running(t); }, function () { stop(t); }, function () { holdHint(t); });
+    });
+    hold(t.x, function () { return running(t); }, function () { hideTip(); stop(t); });
     bar.insertBefore(el, bar.firstChild);
-  }
-  function holdHint(t) {
-    if (!t) return;
-    t.label.textContent = 'Gedrückt halten'; clearTimeout(t.hint);
-    t.hint = setTimeout(function () { t.label.textContent = t.name; }, 1800);
   }
   function add(t) {
     t.name = t.btn.dataset.name;
@@ -220,7 +227,7 @@
   }
   function stop(t) {
     var i = timers.indexOf(t); if (i < 0) return;
-    timers.splice(i, 1); clearTimeout(t.hint); t.el.remove();
+    timers.splice(i, 1); t.el.remove();
     t.btn.classList.remove('running', 'tc' + t.c); t.btn.style.removeProperty('--p'); fit(); keep();
   }
   function tick() {
@@ -249,7 +256,7 @@
       while (c < COLORS && used.indexOf(c) > -1) c++;
       if (c === COLORS) c = timers.length % COLORS;
       add({ btn: btn, end: Date.now() + ms, total: ms, c: c }); keep(); draw();
-    }, function () { holdHint(mine()); });
+    });
   });
   // timers survive a reload or a visit to another recipe; ones that ended over an hour ago are dropped
   st.t.forEach(function (o) {
