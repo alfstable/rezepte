@@ -43,7 +43,7 @@
     { "icon": "spread", "title": "Zwetschge und Mandeln verteilen.", "text": "{Marmelade} dünn auf den heißen Boden streichen. Mandelmasse in Klecksen darauf geben und mit einem nassen Löffelrücken gleichmäßig bis an die Ränder verteilen." },
     { "icon": "oven", "title": "Fertig backen, 180 °C.", "text": "[17–20 Min.|Florentiner backen] bis die Mandeln tief goldbraun sind und das Karamell überall gleichmäßig blubbert. Ab Min. 15 dabeibleiben: Die Ränder werden schnell zu dunkel und bitter." },
     { "icon": "cut", "title": "Lauwarm schneiden, dann auskühlen.", "text": "[10–15 Min.|Lauwarm abkühlen] abkühlen lassen, mit dem Backpapier aufs Brett ziehen. Mit großem, scharfem Messer in ca. 4 × 4 cm Stücke drücken, nicht sägen. Dann vollständig auskühlen, [1–2 Std.|Ganz auskühlen]" },
-    { "icon": "simmer", "do": "Schmelzen", "title": "Schokolade schmelzen, Wasserbad.", "text": "{2/3 Schokolade} bei kleiner Hitze schmelzen (max. 45 °C), restliche {1/3 Schokolade} fein gehackt einrühren, bis alles glatt und lippenwarm ist (31–32 °C). So glänzt sie und wird nicht grau." },
+    { "icon": "melt", "title": "Schokolade schmelzen, Wasserbad.", "text": "{2/3 Schokolade} bei kleiner Hitze schmelzen (max. 45 °C), restliche {1/3 Schokolade} fein gehackt einrühren, bis alles glatt und lippenwarm ist (31–32 °C). So glänzt sie und wird nicht grau." },
     { "icon": "dip", "title": "Eintauchen und fest werden lassen.", "text": "Jedes Stück zur Hälfte eintauchen oder Schokolade in Streifen darüberziehen. Auf Backpapier fest werden lassen, [ca. 1 Std.|Schokolade fest] kühl, aber nicht im Kühlschrank." }
   ],
   "drink": "Ein Espresso oder ein trockener Amontillado-Sherry, beides fängt das Karamell gut ab. Zur Feier ein Winzersekt brut nature.",
