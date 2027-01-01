@@ -21,8 +21,8 @@
     { "group": "Risotto", "items": [
       { "q": "1", "name": "Zwiebel", "note": "(ca. 60 g)" },
       { "q": "650–700 ml", "name": "Geflügelfond", "note": "(aus dem Glas)" },
-      { "q": "1 EL", "name": "Butter", "note": "(10 g)", "bring": "Butter" },
-      { "q": "1 EL", "name": "Olivenöl", "bring": "Olivenöl" },
+      { "q": "1 EL", "name": "Butter", "note": "(10 g)" },
+      { "q": "1 EL", "name": "Olivenöl" },
       { "q": "200 g", "name": "Risotto-Reis", "note": "z. B. Arborio oder Carnaroli" },
       { "q": "100 ml", "name": "trockener Weißwein", "bring": "Weißwein (trocken)" },
       { "q": "1", "name": "Lorbeerblatt", "bring": "Lorbeerblätter" },
@@ -30,12 +30,12 @@
       { "name": "Salz, Pfeffer", "bring": ["Salz", "Pfeffer"] }
     ]},
     { "group": "Zum Fertigstellen", "items": [
-      { "q": "1 EL", "name": "kalte Butter", "note": "(10 g)", "bring": false },
+      { "q": "1 EL", "name": "kalte Butter", "note": "(10 g)" },
       { "q": "50 g", "name": "Parmesan", "note": "oder anderer ital. Hartkäse, fein gerieben" }
     ]},
     { "group": "Topping", "items": [
       { "q": "60 g", "name": "durchwachsener Speck", "note": "(Bauchspeck am Stück)" },
-      { "q": "1 EL", "name": "Olivenöl", "bring": false },
+      { "q": "1 EL", "name": "Olivenöl" },
       { "q": "1", "name": "Radicchio di Treviso", "note": "(ca. 120 g; ersatzweise runder Radicchio)", "bring": "1 Radicchio" },
       { "q": "2–4", "name": "Anchovisfilets", "note": "(Sardellenfilets)", "bring": "1 Glas Sardellenfilets" },
       { "q": "1 EL", "name": "Pinienkerne", "note": "geröstet", "bring": "Pinienkerne" }
@@ -43,9 +43,9 @@
   ],
   "steps": [
     { "icon": "cut", "title": "Alles vorbereiten.", "text": "{Zwiebel} fein würfeln, {Speck} in feine Streifen, {Radicchio} waschen, gut abtropfen, grob schneiden. {Käse|Parmesan} fein reiben. {Fond} aufkochen und auf kleiner Stufe heiß halten. {Pinienkerne} ohne Fett [2–3 Min.|Pinienkerne rösten] goldbraun rösten." },
-    { "icon": "stir", "do": "Dünsten", "title": "Zwiebel und Reis andünsten, mittlere Hitze.", "text": "{Butter|Risotto/Butter} und {Öl|Risotto/Olivenöl} im Topf, Zwiebel [2–3 Min.|Zwiebel andünsten] glasig, nicht braun. {Reis} dazu, rühren, bis die Körner am Rand glasig sind und leise knistern." },
+    { "icon": "sweat", "title": "Zwiebel und Reis andünsten, mittlere Hitze.", "text": "{Butter|Risotto/Butter} und {Öl|Risotto/Olivenöl} im Topf, Zwiebel [2–3 Min.|Zwiebel andünsten] glasig, nicht braun. {Reis} dazu, rühren, bis die Körner am Rand glasig sind und leise knistern." },
     { "icon": "pour", "do": "Ablöschen", "title": "Mit Wein ablöschen, ganz einkochen.", "text": "{Wein} angießen und rühren, bis der Wein verdampft ist und es nicht mehr nach Wein riecht. {Lorbeerblatt} dazu." },
-    { "icon": "pour", "title": "Fond nach und nach, offen, mittlere Hitze.", "text": "So viel Fond, dass der Reis gerade bedeckt ist. Oft rühren, nachgießen, sobald er fast aufgesogen ist. Timer auf [18–20 Min.|Risotto rühren] stellen." },
+    { "icon": "ladle", "title": "Fond nach und nach, offen, mittlere Hitze.", "text": "So viel Fond, dass der Reis gerade bedeckt ist. Oft rühren, nachgießen, sobald er fast aufgesogen ist. Timer auf [18–20 Min.|Risotto rühren] stellen." },
     { "icon": "sear", "title": "Nach 15 Min.: Speck knusprig braten.", "text": "Breite Pfanne, {Öl|Topping/Olivenöl}, mittlere Hitze, [3–4 Min.|Speck braten] bis goldbraun und kross. Auf Küchenpapier. Radicchio im Speckfett nur 30 Sek. schwenken, bis er zusammenfällt." },
     { "icon": "taste", "title": "Garprobe und abschmecken.", "text": "Fertig, wenn das Korn außen weich ist und innen noch leichten Biss hat (kein kreidiger Kern). Risotto soll „all’onda“ sein: fließt beim Rütteln wie eine Welle. Zu fest: Schluck Fond. Mit {Zitronensaft}, Pfeffer und vorsichtig Salz würzen (Speck, Anchovis, Käse sind salzig). Lorbeer raus." },
     { "icon": "stir", "title": "Vom Herd, Butter und Käse einrühren.", "text": "{kalte Butter} und die Hälfte vom Käse kräftig unterrühren, bis es glänzt. [2–3 Min.|Risotto ruhen] ruhen lassen." },

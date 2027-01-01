@@ -95,8 +95,7 @@
         },
         {
           "q": "25 g",
-          "name": "Butter",
-          "bring": "Butter"
+          "name": "Butter"
         },
         {
           "q": "120 ml",
@@ -111,7 +110,7 @@
         {
           "q": "2",
           "name": "Eigelb",
-          "bring": "Eier"
+          "bring": "2 Eier"
         },
         {
           "q": "2 TL",
@@ -132,8 +131,7 @@
         {
           "q": "100 g",
           "name": "Butter",
-          "note": "für braune Butter",
-          "bring": false
+          "note": "für braune Butter"
         },
         {
           "q": "1 Handvoll",
@@ -146,7 +144,7 @@
   ],
   "steps": [
     {
-      "icon": "cut",
+      "icon": "cut", "do": "Zerlegen",
       "title": "Zerlegen und trocknen.",
       "text": "{Hähnchen} in 8 Teile, Karkasse und Flügelspitzen grob hacken. Haut mit Küchenpapier ganz trocken tupfen."
     },
@@ -166,7 +164,7 @@
       "text": "{2/3 Öl} in eine breite Schmorpfanne, Haut salzen, Hautseite nach unten einlegen und mit einem schweren Topf beschweren. [ca. 5 Min.|Hähnchen Hautseite] bis tief goldbraun, dann [1 Min.|Hähnchen Fleischseite] auf der Fleischseite. In zwei Runden, herausnehmen."
     },
     {
-      "icon": "stir", "do": "Dünsten",
+      "icon": "sweat",
       "title": "Schalotten und Pilze, mittlere Hitze.",
       "text": "{Butter|Soße/Butter} und die Schalotten in die Pfanne, weich dünsten und dabei den Bratsatz loskratzen, [5 Min.|Schalotten dünsten] Hitze hoch, Pilze braten, bis ihr Wasser verdampft ist und sie hellgolden sind, [5 Min.|Pilze braten]"
     },
@@ -176,7 +174,7 @@
       "text": "{Wein} angießen, Bratsatz lösen und auf ein Drittel einkochen, [3 Min.|Wein einkochen]"
     },
     {
-      "icon": "simmer", "do": "Schmoren",
+      "icon": "pot",
       "title": "Sanft schmoren, mittelniedrige Hitze.",
       "text": "Hähnchen Haut nach oben in einer Lage einlegen, Fond bis knapp unter die Haut, Backpapier als Deckel. Leise köcheln, [ca. 20 Min.|Hähnchen schmoren] bis die Brust innen 74 °C hat. Parallel: {Sahne} bei kleiner Hitze um ein Drittel einkochen, [ca. 10 Min.|Sahne einkochen]"
     },
@@ -191,7 +189,7 @@
       "text": "Eingekochte Sahne in die Pfanne, kräftig köcheln, bis die Soße den Löffelrücken überzieht, [ca. 5 Min.|Soße einkochen] Vom Herd nehmen, kurz abkühlen lassen."
     },
     {
-      "icon": "mix", "do": "Binden",
+      "icon": "whisk", "do": "Binden",
       "title": "Mit Eigelb binden.",
       "text": "{Eigelb}, {Senf} und den Saft von {Zitrone} verquirlen, ein paar Löffel heiße Soße einrühren, dann zurück in die Pfanne. Bei kleiner Hitze rühren, bis die Soße dampft, aber nie kocht (max. 75 °C), sonst gerinnt sie."
     },

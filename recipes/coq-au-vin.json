@@ -128,7 +128,7 @@
   ],
   "steps": [
     {
-      "icon": "marinate", "do": "Marinieren",
+      "icon": "marinate",
       "title": "Am Vortag marinieren.",
       "text": "{Oberkeulen}, {Unterkeulen}, {Schalotten}, {Lorbeerblatt} und {Thymian} in einer Glas- oder Keramikschüssel mit {Rotwein} bedecken. [12–24 Std.] in den Kühlschrank."
     },
@@ -153,12 +153,12 @@
       "text": "Nacheinander: {Speck} [3 Min.|Speck bräunen], {Champignons} [5 Min.|Champignons bräunen], Schalotten [5 Min.|Schalotten bräunen], jeweils bis goldbraun. Verbranntes am Boden abkratzen, das macht die Soße bitter."
     },
     {
-      "icon": "stir",
+      "icon": "sweat", "do": "Anschwitzen",
       "title": "Mehlschwitze anschwitzen.",
       "text": "{Butter} schmelzen. {Knoblauchzehen} [1 Min.|Knoblauch anschwitzen], {Tomatenmark} [2 Min.|Tomatenmark rösten], {Mehl} [2 Min.|Mehl anschwitzen], dabei rühren."
     },
     {
-      "icon": "pour", "do": "Ablöschen",
+      "icon": "ladle",
       "title": "Ablöschen.",
       "text": "{Fond} langsam unter ständigem Rühren angießen, bis alles glatt ist. Dann den eingekochten Wein einrühren."
     },
