@@ -9,7 +9,7 @@
 
   // --- hold to confirm: for taps that would lose something (running timer, all ticks) ---
   // needed() false = a normal tap is enough; otherwise hold for HOLD ms. A short tap shows a bubble above the button.
-  var HOLD = 600;
+  var HOLD = 600, DONE = 750;
   var tip, tipTimer;
   function hideTip() { clearTimeout(tipTimer); if (tip) tip.hidden = true; }
   function hint(btn) {
@@ -27,13 +27,19 @@
   document.addEventListener('pointerdown', hideTip, true);
   window.addEventListener('scroll', hideTip, { passive: true });
   function hold(btn, needed, act) {
-    var timer = null, swallow = false;
+    var timer = null, swallow = false, firedTimer;
     btn.classList.add('hold');
     btn.style.setProperty('--hold', HOLD + 'ms');
     function start() {
       if (timer || !needed()) return;
       btn.classList.add('holding');
-      timer = setTimeout(function () { end(); swallow = true; if (navigator.vibrate) navigator.vibrate(30); act(); }, HOLD);
+      timer = setTimeout(function () { end(); swallow = true; fired(); act(true); }, HOLD);
+    }
+    // it worked: a green tick covers the button for a moment, plus a short buzz where the browser can (not on iPhones)
+    function fired() {
+      if (navigator.vibrate) navigator.vibrate(60);
+      btn.classList.remove('fired'); void btn.offsetWidth; btn.classList.add('fired');
+      clearTimeout(firedTimer); firedTimer = setTimeout(function () { btn.classList.remove('fired'); }, DONE);
     }
     function end() { clearTimeout(timer); timer = null; btn.classList.remove('holding'); }
     btn.addEventListener('pointerdown', function (e) { swallow = false; if (e.button === 0) start(); });
@@ -197,8 +203,10 @@
     hold(t.plus, function () { return running(t); }, function () {
       if (running(t)) { t.end += 60000; t.total += 60000; } else { t.end = Date.now() + 60000; t.total = 60000; }
       t.next = 0; keep(); draw();
+      say.textContent = t.name + ': eine Minute mehr';
+      t.el.classList.remove('more'); void t.el.offsetWidth; t.el.classList.add('more');
     });
-    hold(t.x, function () { return running(t); }, function () { hideTip(); stop(t); });
+    hold(t.x, function () { return running(t); }, function (held) { hideTip(); stop(t, held); });
     bar.insertBefore(el, bar.firstChild);
   }
   function add(t) {
@@ -207,7 +215,7 @@
     timers.push(t); t.btn.classList.add('running', 'tc' + t.c); row(t); fit();
   }
   function fit() {
-    bar.hidden = !timers.length;
+    bar.hidden = !bar.children.length;
     document.documentElement.style.setProperty('--timerbar', bar.offsetHeight + 'px');
   }
   window.addEventListener('resize', fit);
@@ -225,9 +233,17 @@
       t.btn.style.setProperty('--p', p); t.el.style.setProperty('--p', p);
     });
   }
-  function stop(t) {
+  // held: the row says "Gestoppt" for a moment, then folds away
+  function stop(t, held) {
     var i = timers.indexOf(t); if (i < 0) return;
-    timers.splice(i, 1); t.el.remove();
+    timers.splice(i, 1);
+    if (held) {
+      t.el.classList.add('gone'); t.time.textContent = 'Gestoppt'; say.textContent = t.name + ': gestoppt';
+      setTimeout(function () {
+        t.el.style.height = t.el.offsetHeight + 'px'; void t.el.offsetWidth; t.el.classList.add('fold');
+        setTimeout(function () { t.el.remove(); fit(); }, calm.matches ? 0 : 200);
+      }, DONE);
+    } else t.el.remove();
     t.btn.classList.remove('running', 'tc' + t.c); t.btn.style.removeProperty('--p'); fit(); keep();
   }
   function tick() {
@@ -248,9 +264,9 @@
   chipsAll.forEach(function (btn) {
     function mine() { return timers.filter(function (t) { return t.btn === btn; })[0]; }
     // tap starts; while it runs, stopping needs a hold; once it rings, a tap is enough
-    hold(btn, function () { var t = mine(); return !!t && running(t); }, function () {
+    hold(btn, function () { var t = mine(); return !!t && running(t); }, function (held) {
       var t = mine();
-      if (t) { stop(t); return; }
+      if (t) { stop(t, held); return; }
       wakeAudio();
       var ms = Math.round(btn.dataset.min * 60) * 1000, used = timers.map(function (x) { return x.c; }), c = 0;
       while (c < COLORS && used.indexOf(c) > -1) c++;
