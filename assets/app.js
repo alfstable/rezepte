@@ -174,8 +174,35 @@
     render();
   }
 
+  var timers = [];
+  // --- keep screen on: by button, and by itself while a timer runs, so the phone does not lock and the alarm rings ---
+  var w = document.getElementById('wake'), lock = null, asking = false, manual = false, off = false;
+  function wantAwake() {
+    // a timer nobody answers stops counting 10 minutes after it rang, to save the battery
+    return !off && (manual || timers.some(function (t) { return t.end > Date.now() - 600000; }));
+  }
+  function showAwake() { w.setAttribute('aria-pressed', String(!!lock)); }
+  function syncAwake() {
+    if (!w || w.hidden) return;
+    if (!timers.length && !manual) off = false;
+    if (!wantAwake()) { if (lock) { var l = lock; lock = null; l.release(); showAwake(); } return; }
+    if (lock || asking || document.visibilityState !== 'visible') return;
+    asking = true;
+    navigator.wakeLock.request('screen').then(function (l) {
+      asking = false; lock = l; showAwake();
+      l.addEventListener('release', function () { if (lock === l) { lock = null; showAwake(); } });
+      if (!wantAwake()) syncAwake();
+    }, function () { asking = false; });  // refused, e.g. low battery: the next tap tries again
+  }
+  if (w && 'wakeLock' in navigator) {
+    w.hidden = false;
+    w.addEventListener('click', function () { if (lock) { manual = false; off = true; } else { manual = true; off = false; } syncAwake(); });
+    document.addEventListener('visibilitychange', syncAwake);
+    document.addEventListener('pointerdown', function (e) { if (!w.contains(e.target)) syncAwake(); });
+  }
+
   // --- timers ---
-  var bar = document.getElementById('timerbar'), timers = [], audio;
+  var bar = document.getElementById('timerbar'), audio;
   function beep() {
     try {
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
@@ -199,7 +226,7 @@
   function running(t) { return t.end > Date.now(); }
   function keep() {
     st.t = timers.map(function (t) { return { b: chipsAll.indexOf(t.btn), name: t.name, end: t.end, total: t.total, c: t.c }; });
-    save();
+    save(); syncAwake();
   }
   // Extra time that makes sense for the length of the timer in the recipe. "extra" shows only where there is room.
   function plusSteps(min) {
@@ -277,6 +304,7 @@
       if (!t.next || now >= t.next) { t.next = now + 10000; ring = true; }
     });
     if (ring) beep();
+    if (lock && !wantAwake()) syncAwake();
     draw();
   }
   setInterval(tick, 250);
@@ -303,18 +331,6 @@
     if (btn && btn.dataset.name === o.name && o.end > Date.now() - 3600000) add({ btn: btn, end: o.end, total: o.total, c: o.c });
   });
   keep(); tick();
-
-  // --- keep screen on ---
-  var w = document.getElementById('wake'), lock = null;
-  async function grab() { try { lock = await navigator.wakeLock.request('screen'); w.setAttribute('aria-pressed', 'true');
-    lock.addEventListener('release', function () { lock = null; if (document.visibilityState === 'visible') w.setAttribute('aria-pressed', 'false'); }); } catch (e) {} }
-  if (w && 'wakeLock' in navigator) {
-    w.hidden = false;
-    w.addEventListener('click', function () { if (lock) { lock.release(); lock = null; w.setAttribute('aria-pressed', 'false'); } else grab(); });
-    document.addEventListener('visibilitychange', function () {
-      if (w.getAttribute('aria-pressed') === 'true' && !lock && document.visibilityState === 'visible') grab();
-    });
-  }
 
   // --- print, video (load YouTube only when opened) ---
   var p = document.getElementById('print'); if (p) p.addEventListener('click', function () { window.print(); });
