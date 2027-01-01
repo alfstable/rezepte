@@ -44,13 +44,13 @@
     ]}
   ],
   "steps": [
-    { "icon": "marinate", "title": "Hähnchen marinieren.", "text": "In Stücke schneiden. Joghurt, Garam Masala, Paprika, Cayenne, Limettensaft, Salz, Ingwer und Knoblauch verrühren, mit dem Fleisch in einer Auflaufform mischen." },
+    { "icon": "marinate", "do": "Marinieren", "title": "Hähnchen marinieren.", "text": "{Hähnchen|Hähnchenbrust} in Stücke schneiden. {Joghurt}, {Garam Masala}, {Paprika}, {Cayenne|Marinade/Cayenne}, {Limettensaft}, {Salz|Marinade/Salz}, {Ingwer|Marinade/Ingwer} und {Knoblauchzehe|Marinade/Knoblauch} verrühren, mit dem Fleisch in einer Auflaufform mischen." },
     { "icon": "fridge", "title": "Ziehen lassen, Kühlschrank.", "text": "Mindestens [1 Std.|Hähnchen marinieren], besser über Nacht." },
     { "icon": "oven", "title": "Ofen auf 200 °C Ober-/Unterhitze.", "text": "Fleisch in der Form [25 Min.|Hähnchen im Ofen] garen, bis es innen 74 °C hat und nicht mehr rosa ist." },
-    { "icon": "stir", "title": "Zwiebel anschwitzen, mittlere Hitze.", "text": "Parallel zum Ofen: 2 EL Butter, Zwiebel glasig dünsten." },
-    { "icon": "simmer", "title": "Soße köcheln, kleine Hitze, Deckel drauf.", "text": "Tomaten, Zimt, Salz, Cayenne, Ingwer und Knoblauch dazu, [20 Min.|Soße köcheln] köcheln, ab und zu umrühren." },
-    { "icon": "pour", "title": "Butter, Honig, Sahne dazu.", "text": "Restliche 2 EL Butter, Honig und Sahne einrühren, [3 Min.|Soße mit Sahne] köcheln, bis die Soße orange-rot und sämig ist." },
-    { "icon": "taste", "title": "Hähnchen in die Soße.", "text": "Fleisch ohne Marinade aus der Form heben, unterrühren, [2 Min.|Hähnchen in Soße] mitziehen lassen. Nicht länger, sonst wird es trocken. Abschmecken." },
+    { "icon": "stir", "do": "Dünsten", "title": "Zwiebel anschwitzen, mittlere Hitze.", "text": "Parallel zum Ofen: {1/2 Butter}, {Zwiebel} glasig dünsten." },
+    { "icon": "simmer", "title": "Soße köcheln, kleine Hitze, Deckel drauf.", "text": "{Tomaten}, {Zimt}, {Salz|Soße/Salz}, {Cayenne|Soße/Cayenne}, {Ingwer|Soße/Ingwer} und {Knoblauchzehe|Soße/Knoblauch} dazu, [20 Min.|Soße köcheln] köcheln, ab und zu umrühren." },
+    { "icon": "stir", "title": "Butter, Honig, Sahne dazu.", "text": "Restliche {1/2 Butter}, {Honig} und {Sahne} einrühren, [3 Min.|Soße mit Sahne] köcheln, bis die Soße orange-rot und sämig ist." },
+    { "icon": "stir", "title": "Hähnchen in die Soße.", "text": "Fleisch ohne Marinade aus der Form heben, unterrühren, [2 Min.|Hähnchen in Soße] mitziehen lassen. Nicht länger, sonst wird es trocken. Abschmecken." },
     { "icon": "serve", "title": "Anrichten.", "text": "Mit gehacktem Koriander bestreuen, mit Reis oder Naan servieren." }
   ],
   "side": "Basmatireis oder Naan.",

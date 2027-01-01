@@ -30,6 +30,11 @@ const symbols = Object.fromEntries([...icons.matchAll(/<symbol id="([\w-]+)"[\s\
 const sprite = ids => `<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${[...new Set(ids)].map(i => symbols[i]).join('')}</svg>`;
 const ill = (id, cls = 'ill') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
+// What a step symbol says under it. A step can use its own word: "do": "Kneten".
+const DO = { cut: 'Schneiden', wash: 'Waschen', dry: 'Trocknen', marinate: 'Würzen', rest: 'Ruhen', fridge: 'Kühlen', preheat: 'Vorheizen', oven: 'Backen', sear: 'Anbraten',
+  stir: 'Rühren', simmer: 'Köcheln', pour: 'Angießen', mix: 'Mischen', taste: 'Abschmecken', spread: 'Verteilen', roll: 'Ausrollen', serve: 'Servieren' };
+const act = s => `<span class="act" aria-hidden="true">${ill(s.icon)}<span>${esc(s.do || DO[s.icon])}</span></span>`;
+
 // Quantity "350 g", "ca. 1 l", "3–4 Zweige", "je 1 TL", "½ Bund" -> parts the page script can scale.
 const FR = { '½': .5, '¼': .25, '¾': .75, '⅓': 1 / 3, '⅔': 2 / 3 };
 function parseQ(q) {
@@ -47,11 +52,44 @@ function timerMinutes(label) {
   const v = parseFloat(m[1].replace(',', '.')) * { Sek: 1 / 60, Min: 1, Std: 60 }[m[2]];
   return v <= 6 * 60 ? v : null;
 }
-const stepHtml = t => esc(t).replace(MARK, (_, l, name) => {
+
+// Amounts in the steps come from the ingredient list, never typed twice:
+//   {Passata|passierte Tomaten}  -> "600 g Passata"   word to show | ingredient (left out: the word itself is looked up)
+//   {1/2 Butter|Soße/Butter}     -> "2 EL Butter"     a share of it; "Group/" when several groups have the ingredient
+//   {|Gewürzpulver}              -> "je 1 TL"         only the amount
+//   {=2–3 EL} Wasser             -> "2–3 EL Wasser"   not in the ingredient list, but still follows the servings
+const REF = /\{(=)?(?:(\d+)\/(\d+) )?([^{}|]*)(?:\|([^{}]+))?\}/g;
+const qtySpan = (q, p) => `<span class="qty"${p ? ` data-a="${p.a}"${p.b != null ? ` data-b="${p.b}"` : ''} data-pre="${esc(p.pre)}" data-unit="${esc(p.unit)}"` : ''}>${esc(q)}</span>`;
+const low = s => s.toLowerCase().trim();
+function findItem(r, ref) {
+  const [group, name] = ref.includes('/') ? ref.split('/').map(low) : [null, low(ref)];
+  const same = r.ingredients.filter(g => low(g.group || '') === group);
+  const all = (same.length ? same : r.ingredients.filter(g => group == null || low(g.group || '').includes(group))).flatMap(g => g.items);
+  const exact = all.filter(i => low(i.name) === name), part = all.filter(i => low(i.name).includes(name));
+  const hit = exact.length ? exact : part;
+  return { item: hit.length === 1 ? hit[0] : null, n: hit.length };
+}
+// shares read like the scaled amounts on the page: whole grams, quarters of a spoon
+const nice = (v, unit) => {
+  if (/^(g|ml)\b/.test(unit)) return String(v >= 100 ? Math.round(v / 10) * 10 : v >= 20 ? Math.round(v / 5) * 5 : Math.round(v));
+   const w = Math.floor(v + 1e-9), f = Object.entries(FR).find(([, x]) => Math.abs(v - w - x) < .01); return f ? (w || '') + f[0] : String(Math.round(v * 100) / 100).replace('.', ','); };
+// -> { q: text, p: parts to scale, word, item, share } or { error }
+function amount(r, [all, literal, top, bottom, word, ref]) {
+  if (literal) { const p = parseQ(word); return p ? { q: word.trim(), p, word: '' } : { error: `${all}: Menge nicht lesbar` }; }
+  const { item, n } = findItem(r, ref || word);
+  if (!item) return { error: `${all}: ${n ? `${n} Zutaten passen, bitte "Gruppe/Zutat" angeben` : 'keine passende Zutat'}` };
+  const p = item.q && parseQ(item.q), share = top ? top / bottom : 1;
+  if (!p) return { error: `${all}: "${item.name}" hat keine Menge` };
+  if (share === 1) return { q: item.q, p, word, item, share };
+  const s = { ...p, a: +(p.a * share).toFixed(4), b: p.b == null ? null : +(p.b * share).toFixed(4) };
+  return { q: `${s.pre}${nice(s.a, s.unit)}${s.b != null ? '–' + nice(s.b, s.unit) : ''}${s.unit ? ' ' + s.unit : ''}`, p: s, word, item, share };
+}
+const withAmounts = (r, t, show) => t.replace(REF, (...m) => { const x = amount(r, m.slice(0, 6)); return x.error ? '' : show(x) + (x.word ? ' ' + x.word : ''); });
+const stepHtml = (r, t) => withAmounts(r, esc(t), x => qtySpan(x.q, x.p)).replace(MARK, (_, l, name) => {
   const min = timerMinutes(l);
   return min ? `<button type="button" class="timer" data-min="${min}" data-name="${name}" aria-label="Timer ${name}, ${l}">${l}</button>` : `<span class="timer">${l}</span>`;
 });
-const stepPlain = t => t.replace(MARK, '$1');
+const stepPlain = (r, t) => withAmounts(r, t, x => x.q).replace(MARK, '$1');
 
 function bringLines(it) {
   if (it.bring === false) return [];
@@ -68,12 +106,13 @@ function autoTags(r) {
 }
 
 // ---------- checks ----------
-const problems = [];
+const problems = [], hints = [];  // hints do not stop the build
 function check(slug, r) {
   const need = ['name', 'short', 'lead', 'description', 'added', 'icon', 'servings', 'time', 'ingredients', 'steps', 'source'];
   for (const k of need) if (r[k] == null) problems.push(`${slug}: "${k}" fehlt`);
   if (!/^[a-z0-9-]+$/.test(slug)) problems.push(`${slug}: Dateiname nur a-z, 0-9 und Bindestriche`);
   for (const id of [r.icon, ...r.steps.map(s => s.icon)]) if (!symbols[id]) problems.push(`${slug}: Icon "${id}" gibt es nicht in assets/icons.svg`);
+  r.steps.forEach((s, i) => { if ((s.do || DO[s.icon] || '').length > 12 || !(s.do || DO[s.icon])) problems.push(`${slug}: Schritt ${i + 1}, "do" fehlt oder ist länger als 12 Zeichen`); });
   const all = JSON.stringify(r).toLowerCase();
   if (/(^|[^z])kümmel/.test(all.replace(/kreuzkümmel/g, ''))) problems.push(`${slug}: enthält Kümmel`);
   for (const g of r.ingredients) for (const it of g.items) {
@@ -82,6 +121,22 @@ function check(slug, r) {
   r.steps.forEach((s, i) => { for (const [, l, name] of (s.title + s.text).matchAll(MARK)) {
     if (timerMinutes(l) && (!name || name.length > 22)) problems.push(`${slug}: Schritt ${i + 1}, [${l}] braucht einen Timer-Namen mit höchstens 22 Zeichen: [${l}|Hack anbraten]`);
   } });
+  const used = new Map();
+  r.steps.forEach((s, i) => {
+    if (/[{}]/.test(s.title)) problems.push(`${slug}: Schritt ${i + 1}, {…} geht nur im Text, nicht im Titel`);
+    for (const m of s.text.matchAll(REF)) {
+      const x = amount(r, m);
+      if (x.error) problems.push(`${slug}: Schritt ${i + 1}, ${x.error}`);
+      else if (x.item) used.set(x.item, (used.get(x.item) || 0) + x.share);
+    }
+    const typed = s.text.replace(REF, '').match(/(?:\d|[½¼¾])\s*(?:EL|TL|g|kg|ml|l|cl|Prisen?)(?![\wäöü])/g);
+    if (typed) hints.push(`${slug}: Schritt ${i + 1}, Menge fest im Text: ${typed.join(', ')}`);
+  });
+  for (const g of r.ingredients) for (const it of g.items) {
+    const n = used.get(it) || 0;
+    if (n > 1.001) problems.push(`${slug}: "${it.name}" kommt in den Schritten auf ${Math.round(n * 100)} % der Menge`);
+    else if (it.q && n < .999) hints.push(`${slug}: "${it.name}" (${it.q}) ${n ? `nur zu ${Math.round(n * 100)} %` : 'nicht'} mit Menge in den Schritten`);
+  }
   if (!r.source.url && !r.source.own) problems.push(`${slug}: Quelle braucht eine url`);
 }
 
@@ -137,7 +192,7 @@ function recipePage(slug, r) {
     recipeYield: r.yield ? `${r.servings} ${r.servings === 1 ? y.one : y.many}${r.yield.note ? ` (${r.yield.note})` : ''}` : String(r.servings), prepTime: iso(r.time.prep), cookTime: iso(r.time.cook), totalTime: iso(total),
     recipeCategory: r.category, recipeCuisine: r.cuisine, keywords: tags.join(', '),
     recipeIngredient: r.ingredients.flatMap(g => g.items.flatMap(it => bringLines(it).map(l => (g.optional || it.optional) ? `${l} (optional)` : l))),
-    recipeInstructions: r.steps.map(s => ({ '@type': 'HowToStep', text: `${s.title} ${stepPlain(s.text)}` })),
+    recipeInstructions: r.steps.map(s => ({ '@type': 'HowToStep', text: `${s.title} ${stepPlain(r, s.text)}` })),
   };
   if (r.nutrition) ld.nutrition = { '@type': 'NutritionInformation', calories: `${r.nutrition.calories} kcal`, ...(r.nutrition.protein && { proteinContent: `${r.nutrition.protein} g` }) };
   if (r.video) ld.video = { '@type': 'VideoObject', name: r.video.name, description: 'Video zum Originalrezept', contentUrl: `https://www.youtube.com/watch?v=${r.video.youtube}`, embedUrl: `https://www.youtube.com/embed/${r.video.youtube}`, thumbnailUrl: `https://i.ytimg.com/vi/${r.video.youtube}/hqdefault.jpg`, uploadDate: r.video.uploadDate };
@@ -146,7 +201,7 @@ function recipePage(slug, r) {
 
   const item = it => {
     const p = it.q && parseQ(it.q);
-    const qty = it.q ? `<span class="qty"${p ? ` data-a="${p.a}"${p.b != null ? ` data-b="${p.b}"` : ''} data-pre="${esc(p.pre)}" data-unit="${esc(p.unit)}"` : ''}>${esc(it.q)}</span> ` : '';
+    const qty = it.q ? qtySpan(it.q, p) + ' ' : '';
     const note = it.note ? (it.note.startsWith('(') ? ' ' : ', ') + `<span class="note-i">${esc(it.note)}</span>` : '';
     return `<li><label><input type="checkbox"><span class="ing">${qty}${esc(it.name)}${note}</span></label></li>`;
   };
@@ -186,14 +241,14 @@ ${facts}
 ${r.early ? `<p class="early"><strong>Früh anfangen.</strong> ${esc(r.early)}</p>\n` : ''}<div class="grid">
 <section class="ingredients" aria-labelledby="h-ing">
 <h2 id="h-ing">Zutaten</h2>
-<p class="scaled-note" hidden>Mengen für <span class="sn"></span> ${esc(y.many)} umgerechnet. Angaben in den Schritten gelten für ${r.servings}.</p>
+<p class="scaled-note" hidden>Mengen für <span class="sn"></span> ${esc(y.many)} umgerechnet, auch in den Schritten. Zeiten und Formgrößen bleiben gleich.</p>
 ${r.ingredients.map(g => `${g.group ? `<h3>${esc(g.group)}</h3>\n` : ''}<ul class="check">\n${g.items.map(item).join('\n')}\n</ul>`).join('\n')}
 </section>
 <section class="method" aria-labelledby="h-steps">
 <h2 id="h-steps">Zubereitung <button id="reset" class="reset no-print" type="button">Häkchen zurücksetzen</button></h2>
 <p class="hint">Schritt antippen, wenn erledigt. Zeit antippen startet einen Timer, gedrückt halten stoppt ihn.</p>
 <ol class="steps">
-${r.steps.map(s => `<li>${ill(s.icon)}<strong>${esc(s.title)}</strong> ${stepHtml(s.text)}</li>`).join('\n')}
+${r.steps.map(s => `<li>${act(s)}<strong>${esc(s.title)}</strong> ${stepHtml(r, s.text)}</li>`).join('\n')}
 </ol>
 </section>
 </div>
@@ -259,7 +314,10 @@ ${cards}
 </ul>
 <p class="empty" id="empty" hidden>Nichts gefunden. Anderen Suchbegriff probieren oder <button type="button" class="link" id="clear">Filter löschen</button>.</p>
 </main>
+<div class="timerbar" id="timerbar" hidden role="region" aria-label="Laufende Timer"></div>
+<p class="visually-hidden" id="timersay" role="status"></p>
 <script src="assets/home.js?v=${V.home}"></script>
+<script src="assets/app.js?v=${V.js}"></script>
 </body>
 </html>
 `;
@@ -298,4 +356,5 @@ for (const { slug, r } of list) {
 writeFileSync(join(ROOT, 'index.html'), homePage(list));
 writeFileSync(join(ROOT, '404.html'), notFound());
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}</loc></url>\n${list.map(({ slug }) => `<url><loc>${SITE}${slug}/</loc></url>`).join('\n')}\n</urlset>\n`);
+if (hints.length) console.log('Hinweise:\n  ' + hints.join('\n  '));
 console.log(`Gebaut: ${list.length} Rezepte (${list.map(x => x.slug).join(', ')})`);

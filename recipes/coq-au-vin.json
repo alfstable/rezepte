@@ -128,9 +128,9 @@
   ],
   "steps": [
     {
-      "icon": "marinate",
+      "icon": "marinate", "do": "Marinieren",
       "title": "Am Vortag marinieren.",
-      "text": "Hähnchen, Schalotten, Lorbeer und Thymian in einer Glas- oder Keramikschüssel mit Wein bedecken. [12–24 Std.] in den Kühlschrank."
+      "text": "{Oberkeulen}, {Unterkeulen}, {Schalotten}, {Lorbeerblatt} und {Thymian} in einer Glas- oder Keramikschüssel mit {Rotwein} bedecken. [12–24 Std.] in den Kühlschrank."
     },
     {
       "icon": "dry",
@@ -138,32 +138,32 @@
       "text": "Wein und Kräuter aufheben, Hähnchen und Schalotten trennen. Hähnchen sehr gut trocken tupfen, sonst bräunt es nicht."
     },
     {
-      "icon": "simmer",
+      "icon": "simmer", "do": "Einkochen",
       "title": "Wein auf die Hälfte einkochen.",
-      "text": "Sprudelnd kochen, [10–15 Min.|Wein einkochen], Schaum abschöpfen. Parallel: Ofen auf 180 °C Ober-/Unterhitze (160 °C Umluft), Hähnchen salzen und pfeffern."
+      "text": "Sprudelnd kochen, [10–15 Min.|Wein einkochen], Schaum abschöpfen. Parallel: Ofen auf 180 °C Ober-/Unterhitze (160 °C Umluft), Hähnchen mit {Salz} und etwas Pfeffer würzen."
     },
     {
       "icon": "sear",
       "title": "Hähnchen anbraten, mittelhohe Hitze.",
-      "text": "Im ofenfesten Bräter (ca. 26 cm) in Öl: Oberkeulen auf der Hautseite [2–3 Min.|Keulen Hautseite] bis tief goldbraun, [1 Min.|Keulen Rückseite] Rückseite. Unterkeulen rundum [ca. 5 Min.|Unterkeulen] Herausnehmen."
+      "text": "Im ofenfesten Bräter (ca. 26 cm) in {Öl}: Oberkeulen auf der Hautseite [2–3 Min.|Keulen Hautseite] bis tief goldbraun, [1 Min.|Keulen Rückseite] Rückseite. Unterkeulen rundum [ca. 5 Min.|Unterkeulen] Herausnehmen."
     },
     {
       "icon": "sear",
       "title": "Speck, Pilze, Schalotten getrennt bräunen.",
-      "text": "Nacheinander: Speck [3 Min.|Speck bräunen], Champignons [5 Min.|Champignons bräunen], Schalotten [5 Min.|Schalotten bräunen], jeweils bis goldbraun. Verbranntes am Boden abkratzen, das macht die Soße bitter."
+      "text": "Nacheinander: {Speck} [3 Min.|Speck bräunen], {Champignons} [5 Min.|Champignons bräunen], Schalotten [5 Min.|Schalotten bräunen], jeweils bis goldbraun. Verbranntes am Boden abkratzen, das macht die Soße bitter."
     },
     {
       "icon": "stir",
       "title": "Mehlschwitze anschwitzen.",
-      "text": "Butter schmelzen. Knoblauch [1 Min.|Knoblauch anschwitzen], Tomatenmark [2 Min.|Tomatenmark rösten], Mehl [2 Min.|Mehl anschwitzen], dabei rühren."
+      "text": "{Butter} schmelzen. {Knoblauchzehen} [1 Min.|Knoblauch anschwitzen], {Tomatenmark} [2 Min.|Tomatenmark rösten], {Mehl} [2 Min.|Mehl anschwitzen], dabei rühren."
     },
     {
-      "icon": "pour",
+      "icon": "pour", "do": "Ablöschen",
       "title": "Ablöschen.",
-      "text": "Fond langsam unter ständigem Rühren angießen, bis alles glatt ist. Dann den eingekochten Wein einrühren."
+      "text": "{Fond} langsam unter ständigem Rühren angießen, bis alles glatt ist. Dann den eingekochten Wein einrühren."
     },
     {
-      "icon": "oven",
+      "icon": "oven", "do": "Schmoren",
       "title": "Im Ofen schmoren.",
       "text": "Alles zurück in den Topf, Kräuter dazu, aufkochen. Zugedeckt [45 Min.|Coq au Vin im Ofen] in den Ofen. Fertig, wenn das Fleisch sehr zart ist und sich leicht vom Knochen löst (Keule mind. 85 °C Kerntemperatur)."
     },
@@ -175,7 +175,7 @@
     {
       "icon": "serve",
       "title": "Servieren.",
-      "text": "Mit Petersilie bestreuen, mit Kartoffelpüree oder Bandnudeln servieren."
+      "text": "Mit {Petersilie} bestreuen, mit Kartoffelpüree oder Bandnudeln servieren."
     }
   ],
   "side": "Kartoffelpüree oder breite Bandnudeln, dazu Baguette zum Auftunken.",

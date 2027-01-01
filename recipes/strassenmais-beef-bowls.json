@@ -148,32 +148,32 @@
     {
       "icon": "cut",
       "title": "Süßkartoffeln würfeln und würzen.",
-      "text": "Schälen, in 2 cm Würfel schneiden, mit Öl, Salz, Pfeffer und den Gewürzpulvern mischen."
+      "text": "{Süßkartoffeln} schälen, in 2 cm Würfel schneiden, mit {Olivenöl}, Salz, Pfeffer und {|Paprikapulver} Knoblauch-, Zwiebel- und Paprikapulver mischen."
     },
     {
-      "icon": "oven",
+      "icon": "oven", "do": "Garen",
       "title": "Garen, bis weich und leicht golden.",
       "text": "Heißluftfritteuse 190 °C, [ca. 13 Min.|Kartoffeln Airfryer], nach der Hälfte schwenken. Backofen: 200 °C Ober-/Unterhitze, [ca. 25 Min.|Kartoffeln Ofen] Parallel weiter mit dem Mais."
     },
     {
-      "icon": "sear",
+      "icon": "sear", "do": "Rösten",
       "title": "Mais rösten, mittelhohe Hitze.",
-      "text": "Aufgetauten Mais trocken tupfen, in etwas Öl [ca. 5 Min.|Mais rösten] braten und selten rühren, bis braune Röststellen entstehen. Ersetzt den feuergerösteten Mais aus dem Original."
+      "text": "{Mais} auftauen, trocken tupfen, in etwas Öl [ca. 5 Min.|Mais rösten] braten und selten rühren, bis braune Röststellen entstehen. Ersetzt den feuergerösteten Mais aus dem Original."
     },
     {
       "icon": "mix",
       "title": "Street-Corn anrühren.",
-      "text": "Mais mit Frühlingszwiebeln, Limette, Parmesan und Chiliflocken mischen. Crème fraîche und Joghurt zuletzt nach Gefühl unterrühren, abschmecken."
+      "text": "Mais mit {Frühlingszwiebeln}, {Limette}, {Parmesan} und {Chiliflocken} mischen, wer mag mit {Jalapeño}. {Crème fraîche} und {Joghurt} zuletzt nach Gefühl unterrühren, abschmecken."
     },
     {
       "icon": "sear",
       "title": "Hack zuletzt braten, mittelhohe Hitze.",
-      "text": "1 EL Öl in die Pfanne, Hack in groben Stücken einlegen und ungestört braun werden lassen, [3–4 Min.|Hack anbraten] Dann zerkrümeln und durchbraten. Taco-Gewürz und 2–3 EL Wasser einrühren, [1–2 Min.|Hack fertig braten] bis es saftig glänzt."
+      "text": "{=1 EL} Öl in die Pfanne, {Hack} in groben Stücken einlegen und ungestört braun werden lassen, [3–4 Min.|Hack anbraten] Dann zerkrümeln und durchbraten. {Taco-Gewürz} und {=2–3 EL} Wasser einrühren, [1–2 Min.|Hack fertig braten] bis es saftig glänzt."
     },
     {
       "icon": "serve",
       "title": "Anrichten.",
-      "text": "Süßkartoffeln und heißes Hack in die Schalen, Street-Corn darauf, mit Avocado, Koriander und Chiliflocken toppen."
+      "text": "Süßkartoffeln und heißes Hack in die Schalen, Street-Corn darauf, mit {Avocado}, {Koriander} und Chiliflocken toppen. Wer mag: {rote Zwiebel} und {Tajín} dazu."
     }
   ],
   "drink": "Ein kühles, trockenes Pils oder Mineralwasser mit Limette.",

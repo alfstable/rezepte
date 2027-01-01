@@ -6,7 +6,7 @@ Live: https://alfstable.github.io/rezepte/
 
 ## What the site does
 - **Home page**: photo grid (the drawn dish icon when a recipe has no photo), search by dish or ingredient (`tomat` finds everything with tomatoes), filter by category or tag. Search and filters end up in the URL, so a filtered list can be shared.
-- **Recipe page**: tick off ingredients and steps (remembered on the device), change the number of servings (quantities and the Bring link follow), tap a time like `10–15 Min.` to start a timer that rings, keep the screen on while cooking, print. A running timer fills up as time passes and has a name, its step number and a colour of its own. Timers survive a reload. While one runs, the screen stays on by itself, so the phone does not lock and the alarm rings. The plus buttons fit the timer: +1 for short ones, +5 from 10 minutes, +10 from an hour, and a second step where there is room. Stopping it, adding time or clearing all ticks needs a short hold, so a stray tap loses nothing; a green tick (and a short buzz on Android) confirms it. Motion is off when the phone asks for reduced motion.
+- **Recipe page**: tick off ingredients and steps (remembered on the device), change the number of servings (quantities and the Bring link follow), tap a time like `10–15 Min.` to start a timer that rings, keep the screen on while cooking, print. A running timer fills up as time passes and has a name, its step number and a colour of its own. Timers survive a reload, and they show and ring on every page of the site, also on the home page; tapping one leads back to its step. On touch, a bubble above the finger shows what a hold does. While one runs, the screen stays on by itself, so the phone does not lock and the alarm rings. The plus buttons fit the timer: +1 for short ones, +5 from 10 minutes, +10 from an hour, and a second step where there is room. Stopping it, adding time or clearing all ticks needs a short hold, so a stray tap loses nothing; a green tick (and a short buzz on Android) confirms it. Motion is off when the phone asks for reduced motion.
 - **Bring import**: every page carries schema.org `Recipe` data. Bring's server reads it from the page URL:
 
       https://api.getbring.com/rest/bringrecipes/deeplink?url=<URL-encoded page>&source=web&baseQuantity=<servings>&requestedQuantity=<servings>
@@ -22,7 +22,7 @@ Every recipe is one JSON file in `recipes/`. `tools/build.mjs` turns them into t
     assets/style.css      all styles (phone first, dark mode, print)
     assets/app.js         recipe page: tick-off, servings, timers, screen on, print
     assets/home.js        home page: search and tags
-    assets/icons.svg      drawn step illustrations (only the used ones are inlined per page)
+    assets/icons.svg      step and dish symbols, from Hugeicons (MIT) plus a few drawn to match (only the used ones are inlined per page)
 
 The generated `index.html` files are committed, because GitHub Pages serves `main` as it is. Never edit them by hand; edit the JSON and rebuild.
 
@@ -76,9 +76,10 @@ Rules:
 - **Quantities** (`q`): number first, then unit: `350 g`, `2 EL`, `1 Bund`, `ca. 1 l`, `3–4 Zweige`, `je 1 TL`, `½ Bund`. They scale with the servings.
 - **Bring line**: by default `q + name` (e.g. `800 g Süßkartoffeln`), German supermarket names. Use `"bring"` when the shopping item differs (a string, a list, or `false` to leave it out).
 - **Optional**: `"optional": true` on a group or an item adds ` (optional)` to its Bring lines, so it can be spotted and unticked in Bring's import screen (Bring has no ingredient sections). Name the group e.g. `"Toppings (optional)"` so the page says it too.
+- **Amounts in steps**: never type them, point to the ingredient: `{Passata|passierte Tomaten}` shows "600 g Passata", `{1/2 Butter|Soße/Butter}` half the butter of the group Soße, `{|Gewürzpulver}` only the amount, `{=2–3 EL} Wasser` an amount that isn't in the list. They all follow the servings. The build stops when an ingredient isn't found, is ambiguous or is used beyond its amount, and lists ingredients no step mentions.
 - **Steps**: start with the action and the heat or doneness cue. `[10–15 Min.|Hack anbraten]` marks a time and names its timer: what is cooking plus what happens, at most 22 characters, unique enough to tell two running timers apart. Times up to 6 hours become tappable timers and need a name; longer ones don't.
 - **Link preview** (WhatsApp etc.): a recipe with a `photo` shares that photo (`og:image` with size); without one the site card `assets/share.png` is used. WhatsApp caches previews per URL.
-- **Illustrations**: drawn SVGs only. A hero `photo` is optional and only when we chose it on purpose; always credit it. Step icons: `cut marinate fridge dry simmer oven sear stir pour serve mix taste roll spread`. Dish icons: `pasta bowl pot tray steak gratin`. New ones go into `assets/icons.svg` (64×64, classes `i-o` line, `i-s` fill, `i-a` accent).
+- **Illustrations**: line symbols in one style. A hero `photo` is optional and only when we chose it on purpose; always credit it. Step icons: `cut wash dry marinate rest fridge preheat oven sear stir simmer pour mix taste spread roll serve`; each shows a verb below it (`DO` in `tools/build.mjs`), and a step can set its own with `"do": "Kneten"` (at most 12 characters). Dish icons: `pasta bowl pot steak gratin bread cookie`. Take new ones from [Hugeicons](https://icon-sets.iconify.design/hugeicons/) and add them to `assets/icons.svg` (24×24, line width 1.5).
 - **Source**: always credit with a link.
 - No caraway (Kümmel); the build refuses it. Cumin (Kreuzkümmel) is fine.
 
