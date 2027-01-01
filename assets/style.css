@@ -18,6 +18,7 @@
   --now:#fff4d6;       /* current step, early note */
   --done:#9aa3b2;
   --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.7 3.7 7.3-8' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  --tick-w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.7 3.7 7.3-8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --r:16px;
   --serif:"Bitter",Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
@@ -54,6 +55,13 @@ button{font:inherit;color:inherit}
 .hold.holding{--h:100%;transition:--h var(--hold) linear}
 @media (prefers-reduced-motion:reduce){.hold,.hold.holding{transition:none}}
 
+/* it worked: green tick over the button */
+.hold{position:relative}
+.hold.fired,.hold.fired.running{--h:0%;transition:none}
+.hold.fired::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;background:#1f7a45 var(--tick-w) center/auto 62% no-repeat;animation:fired .75s ease-out both}
+.link.hold.fired::after{inset:-5px -8px;border-radius:8px}
+@keyframes fired{0%{transform:scale(.9)}18%{transform:scale(1.08)}35%,75%{transform:none;opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hold.fired::after{animation:none}}
 .holdtip{position:fixed;z-index:30;pointer-events:none;background:#18202f;color:#fff;border:1.5px solid #fff;border-radius:9px;padding:5px 11px;font-size:.88rem;font-weight:600;line-height:1.35;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:tip .15s ease-out}
 .holdtip::after{content:"";position:absolute;left:var(--arrow);bottom:-7px;width:10px;height:10px;margin-left:-5px;background:inherit;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 @keyframes tip{from{opacity:0;transform:translateY(4px)}}
@@ -210,8 +218,14 @@ button.timer.running.holding{transition:--p 1s linear,--h var(--hold) linear}
 .timerbar .plus,.timerbar .x{--hold-c:rgba(255,255,255,.45)}
 .timerbar .t.ring{background:var(--t);color:#1a1300;animation:ring 1s ease-in-out infinite}
 .timerbar .t.ring .go b{background:#1a1300;color:#fff}
+.timerbar .t.more time{animation:more .5s ease-out}
+@keyframes more{30%{transform:scale(1.14)}}
+.timerbar .t.gone{pointer-events:none;--t:#8d9bb8}
+.timerbar .t.gone time{font:600 .9rem var(--sans);padding:0}
+.timerbar .t.gone .plus{visibility:hidden}
+.timerbar .t.fold{height:0!important;min-height:0;padding-top:0;padding-bottom:0;margin-top:-6px;opacity:0;transition:height .2s ease,padding .2s ease,margin .2s ease,opacity .15s ease}
 @keyframes ring{50%{opacity:.72}}
-@media (prefers-reduced-motion:reduce){.timerbar .t.ring{animation:none}.timerbar .t{transition:none}}
+@media (prefers-reduced-motion:reduce){.timerbar .t.ring,.timerbar .t.more time{animation:none}.timerbar .t,.timerbar .t.fold{transition:none}}
 @media (max-width:359px){.timerbar{padding-left:8px;padding-right:8px}.timerbar .t{grid-template-columns:minmax(0,1fr) 3.9rem 40px 40px;gap:4px}.timerbar .go{gap:6px}.timerbar .go b{width:26px;height:26px}.timerbar .go span{font-size:.82rem}.timerbar time{font-size:1rem}}
 body{padding-bottom:var(--timerbar,0)}
 @media (min-width:860px){.timerbar{left:auto;right:16px;bottom:16px;width:440px;border-radius:18px;padding:10px;box-shadow:0 8px 28px rgba(10,20,50,.3)}}
@@ -243,7 +257,7 @@ body{padding-bottom:var(--timerbar,0)}
   ol.steps li+li{margin-top:0}
   ol.steps li::before,ol.steps li.done::before{content:counter(s);width:14pt;height:14pt;top:2pt;left:0;font-size:7.5pt;border:1pt solid #000;color:#000}
   ol.steps li.done::after{content:none}
-  .roll i{display:none}
+  .roll i,.hold.fired::after{display:none}
   ol.steps strong{display:inline;font-size:inherit}
   .ill{width:26px;height:26px;margin:0 0 0 6px;opacity:1!important}
   .timer{background:none;border:0;padding:0}
