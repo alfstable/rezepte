@@ -224,13 +224,17 @@ button.timer.running.holding{transition:--p 1s linear,--h var(--hold) linear}
 @keyframes more{30%{transform:scale(1.14)}}
 .timerbar .t.gone{pointer-events:none;--t:#8d9bb8}
 .timerbar .t.gone time{font:600 .9rem var(--sans);padding:0}
+.timerbar .plus{line-height:1.05}
+.timerbar .plus small{display:block;font-size:.66rem;font-weight:600;opacity:.85}
+.timerbar .extra{display:none}
+@media (min-width:480px){.timerbar .t{grid-template-columns:minmax(0,1fr) 4.6rem 44px 44px 44px}.timerbar .extra{display:block}}
 .timerbar .t.gone .plus{visibility:hidden}
 .timerbar .t.fold{height:0!important;min-height:0;padding-top:0;padding-bottom:0;margin-top:-6px;opacity:0;transition:height .2s ease,padding .2s ease,margin .2s ease,opacity .15s ease}
 @keyframes ring{50%{opacity:.72}}
 @media (prefers-reduced-motion:reduce){.timerbar .t.ring,.timerbar .t.more time{animation:none}.timerbar .t,.timerbar .t.fold{transition:none}}
 @media (max-width:359px){.timerbar{padding-left:8px;padding-right:8px}.timerbar .t{grid-template-columns:minmax(0,1fr) 3.9rem 40px 40px;gap:4px}.timerbar .go{gap:6px}.timerbar .go b{width:26px;height:26px}.timerbar .go span{font-size:.82rem}.timerbar time{font-size:1rem}}
 body{padding-bottom:var(--timerbar,0)}
-@media (min-width:860px){.timerbar{left:auto;right:16px;bottom:16px;width:440px;border-radius:18px;padding:10px;box-shadow:0 8px 28px rgba(10,20,50,.3)}}
+@media (min-width:860px){.timerbar{left:auto;right:16px;bottom:16px;width:480px;border-radius:18px;padding:10px;box-shadow:0 8px 28px rgba(10,20,50,.3)}}
 
 /* ---------- print: one A4 page ---------- */
 @media print{

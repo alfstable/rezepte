@@ -174,8 +174,35 @@
     render();
   }
 
+  var timers = [];
+  // --- keep screen on: by button, and by itself while a timer runs, so the phone does not lock and the alarm rings ---
+  var w = document.getElementById('wake'), lock = null, asking = false, manual = false, off = false;
+  function wantAwake() {
+    // a timer nobody answers stops counting 10 minutes after it rang, to save the battery
+    return !off && (manual || timers.some(function (t) { return t.end > Date.now() - 600000; }));
+  }
+  function showAwake() { w.setAttribute('aria-pressed', String(!!lock)); }
+  function syncAwake() {
+    if (!w || w.hidden) return;
+    if (!timers.length && !manual) off = false;
+    if (!wantAwake()) { if (lock) { var l = lock; lock = null; l.release(); showAwake(); } return; }
+    if (lock || asking || document.visibilityState !== 'visible') return;
+    asking = true;
+    navigator.wakeLock.request('screen').then(function (l) {
+      asking = false; lock = l; showAwake();
+      l.addEventListener('release', function () { if (lock === l) { lock = null; showAwake(); } });
+      if (!wantAwake()) syncAwake();
+    }, function () { asking = false; });  // refused, e.g. low battery: the next tap tries again
+  }
+  if (w && 'wakeLock' in navigator) {
+    w.hidden = false;
+    w.addEventListener('click', function () { if (lock) { manual = false; off = true; } else { manual = true; off = false; } syncAwake(); });
+    document.addEventListener('visibilitychange', syncAwake);
+    document.addEventListener('pointerdown', function (e) { if (!w.contains(e.target)) syncAwake(); });
+  }
+
   // --- timers ---
-  var bar = document.getElementById('timerbar'), timers = [], audio;
+  var bar = document.getElementById('timerbar'), audio;
   function beep() {
     try {
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
@@ -199,24 +226,35 @@
   function running(t) { return t.end > Date.now(); }
   function keep() {
     st.t = timers.map(function (t) { return { b: chipsAll.indexOf(t.btn), name: t.name, end: t.end, total: t.total, c: t.c }; });
-    save();
+    save(); syncAwake();
   }
+  // Extra time that makes sense for the length of the timer in the recipe. "extra" shows only where there is room.
+  function plusSteps(min) {
+    var s = min < 10 ? [1, 3] : min < 30 ? [5, 1] : min < 60 ? [5, 10] : [10, 30];
+    return s.map(function (m, i) { return { m: m, extra: i > 0 }; }).sort(function (a, b) { return a.m - b.m; });
+  }
+  function plusText(m) { return m === 1 ? 'eine Minute mehr' : m + ' Minuten mehr'; }
   function row(t) {
     var el = document.createElement('div');
     el.innerHTML = '<button type="button" class="go"><b></b><span></span></button><time></time>' +
-      '<button type="button" class="plus">+1</button><button type="button" class="x"></button>';
-    t.el = el; t.go = el.children[0]; t.time = el.children[1]; t.plus = el.children[2]; t.x = el.children[3];
+      plusSteps(+t.btn.dataset.min).map(function (p) {
+        return '<button type="button" class="plus' + (p.extra ? ' extra' : '') + '" data-m="' + p.m + '">+' + p.m + '<small>Min.</small></button>';
+      }).join('') + '<button type="button" class="x"></button>';
+    t.el = el; t.go = el.children[0]; t.time = el.children[1]; t.x = el.lastChild; t.plus = [].slice.call(el.querySelectorAll('.plus'));
     t.label = t.go.children[1];
     el.className = 't tc' + t.c;
     t.go.children[0].textContent = t.step; t.label.textContent = t.name;
     t.go.setAttribute('aria-label', t.name + ', zu Schritt ' + t.step);
     t.go.onclick = function () { t.btn.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); };
     // like stop: hold while the timer runs, a tap is enough once it rings
-    hold(t.plus, function () { return running(t); }, function () {
-      if (running(t)) { t.end += 60000; t.total += 60000; } else { t.end = Date.now() + 60000; t.total = 60000; }
-      t.next = 0; keep(); draw();
-      say.textContent = t.name + ': eine Minute mehr';
-      t.el.classList.remove('more'); void t.el.offsetWidth; t.el.classList.add('more');
+    t.plus.forEach(function (b) {
+      var m = +b.dataset.m;
+      hold(b, function () { return running(t); }, function () {
+        if (running(t)) { t.end += m * 60000; t.total += m * 60000; } else { t.end = Date.now() + m * 60000; t.total = m * 60000; }
+        t.next = 0; keep(); draw();
+        say.textContent = t.name + ': ' + plusText(m);
+        t.el.classList.remove('more'); void t.el.offsetWidth; t.el.classList.add('more');
+      });
     });
     hold(t.x, function () { return running(t); }, function (held) { hideTip(); stop(t, held); });
     bar.insertBefore(el, bar.firstChild);
@@ -239,7 +277,7 @@
       t.el.classList.toggle('ring', !on);
       t.time.textContent = on ? fmt(left) : 'Fertig';
       t.x.textContent = on ? '✕' : 'OK';
-      t.plus.setAttribute('aria-label', t.name + ': eine Minute mehr' + (on ? ', gedrückt halten' : ''));
+      t.plus.forEach(function (b) { b.setAttribute('aria-label', t.name + ': ' + plusText(+b.dataset.m) + (on ? ', gedrückt halten' : '')); });
       t.x.setAttribute('aria-label', t.name + (on ? ': stoppen, gedrückt halten' : ': fertig, schließen'));
       var p = Math.min(100, Math.max(0, 100 - left * 100000 / t.total)).toFixed(2) + '%';
       t.btn.style.setProperty('--p', p); t.el.style.setProperty('--p', p);
@@ -266,6 +304,7 @@
       if (!t.next || now >= t.next) { t.next = now + 10000; ring = true; }
     });
     if (ring) beep();
+    if (lock && !wantAwake()) syncAwake();
     draw();
   }
   setInterval(tick, 250);
@@ -292,18 +331,6 @@
     if (btn && btn.dataset.name === o.name && o.end > Date.now() - 3600000) add({ btn: btn, end: o.end, total: o.total, c: o.c });
   });
   keep(); tick();
-
-  // --- keep screen on ---
-  var w = document.getElementById('wake'), lock = null;
-  async function grab() { try { lock = await navigator.wakeLock.request('screen'); w.setAttribute('aria-pressed', 'true');
-    lock.addEventListener('release', function () { lock = null; if (document.visibilityState === 'visible') w.setAttribute('aria-pressed', 'false'); }); } catch (e) {} }
-  if (w && 'wakeLock' in navigator) {
-    w.hidden = false;
-    w.addEventListener('click', function () { if (lock) { lock.release(); lock = null; w.setAttribute('aria-pressed', 'false'); } else grab(); });
-    document.addEventListener('visibilitychange', function () {
-      if (w.getAttribute('aria-pressed') === 'true' && !lock && document.visibilityState === 'visible') grab();
-    });
-  }
 
   // --- print, video (load YouTube only when opened) ---
   var p = document.getElementById('print'); if (p) p.addEventListener('click', function () { window.print(); });
