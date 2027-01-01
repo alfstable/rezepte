@@ -42,10 +42,20 @@
       clearTimeout(firedTimer); firedTimer = setTimeout(function () { btn.classList.remove('fired'); }, DONE);
     }
     function end() { clearTimeout(timer); timer = null; btn.classList.remove('holding'); }
-    btn.addEventListener('pointerdown', function (e) { swallow = false; if (e.button === 0) start(); });
+    btn.addEventListener('pointerdown', function (e) {
+      swallow = false; if (e.button !== 0) return;
+      start();
+      if (timer) try { btn.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    // a finger or mouse may drift while holding; only clearly leaving the button cancels
+    btn.addEventListener('pointermove', function (e) {
+      if (!timer) return;
+      var r = btn.getBoundingClientRect(), x = e.clientX, y = e.clientY, d = 24;
+      if (x < r.left - d || x > r.right + d || y < r.top - d || y > r.bottom + d) { end(); hint(btn); }
+    });
     // forget a finished hold shortly after release, in case the browser sends no click for it
     btn.addEventListener('pointerup', function () { setTimeout(function () { swallow = false; }, 400); });
-    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(function (n) { btn.addEventListener(n, end); });
+    ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { btn.addEventListener(n, end); });
     btn.addEventListener('contextmenu', function (e) { if (timer || swallow) e.preventDefault(); });
     btn.addEventListener('keydown', function (e) {
       if (e.key !== ' ' && e.key !== 'Enter') return;
@@ -71,13 +81,15 @@
     b.checked = st.i.indexOf(i) > -1;
     b.addEventListener('change', function () {
       b.classList.toggle('just', b.checked);
-      st.i = []; boxes.forEach(function (x, j) { if (x.checked) st.i.push(j); }); save();
+      st.i = []; boxes.forEach(function (x, j) { if (x.checked) st.i.push(j); }); save(); canReset();
     });
   });
 
   // --- steps tick-off, first open step is highlighted ---
   var steps = document.querySelectorAll('ol.steps li');
+  function canReset() { var r = document.getElementById('reset'); if (r) r.disabled = !(st.i.length + st.s.length); }
   function mark() {
+    canReset();
     var cur = false;
     steps.forEach(function (li, i) {
       var d = st.s.indexOf(i) > -1;

@@ -55,11 +55,12 @@ button{font:inherit;color:inherit}
 .hold.holding{--h:100%;transition:--h var(--hold) linear}
 @media (prefers-reduced-motion:reduce){.hold,.hold.holding{transition:none}}
 
+.reset.hold,.timerbar .hold{touch-action:none}  /* a drifting finger must not start scrolling */
+
 /* it worked: green tick over the button */
 .hold{position:relative}
 .hold.fired,.hold.fired.running{--h:0%;transition:none}
 .hold.fired::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;background:#1f7a45 var(--tick-w) center/auto 62% no-repeat;animation:fired .75s ease-out both}
-.link.hold.fired::after{inset:-5px -8px;border-radius:8px}
 @keyframes fired{0%{transform:scale(.9)}18%{transform:scale(1.08)}35%,75%{transform:none;opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.hold.fired::after{animation:none}}
 .holdtip{position:fixed;z-index:30;pointer-events:none;background:#18202f;color:#fff;border:1.5px solid #fff;border-radius:9px;padding:5px 11px;font-size:.88rem;font-weight:600;line-height:1.35;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:tip .15s ease-out}
@@ -172,8 +173,9 @@ ul.check input:checked+.ing{color:var(--done);text-decoration:line-through}
 .note-i{color:var(--mut)}
 input:checked+.ing .note-i{color:inherit}
 
-.method h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.method h2 .link{font:400 .85rem var(--sans)}
+.method h2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reset{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background-color:var(--enamel);color:var(--rim);font:600 .88rem var(--sans);cursor:pointer}
+.reset:disabled{color:var(--done);cursor:default}
 .hint{font-size:.85rem;color:var(--mut);margin:-.3em 0 .6em}
 ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
 ol.steps li{counter-increment:s;display:flow-root;position:relative;padding:14px 10px 14px 54px;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
