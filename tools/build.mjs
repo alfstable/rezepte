@@ -59,7 +59,8 @@ function timerMinutes(label) {
 //   {Passata|passierte Tomaten}  -> "600 g Passata"   word to show | ingredient (left out: the word itself is looked up)
 //   {1/2 Butter|Soße/Butter}     -> "2 EL Butter"     a share of it; "Group/" when several groups have the ingredient
 //   {|Gewürzpulver}              -> "je 1 TL"         only the amount
-//   {=2–3 EL} Wasser             -> "2–3 EL Wasser"   not in the ingredient list, but still follows the servings
+//   {=2–3 EL|Wasser}             -> "2–3 EL Wasser"   not in the ingredient list, but still follows the servings
+// Amount and ingredient are bold together, so the name belongs inside the braces.
 const REF = /\{(=)?(?:(\d+)\/(\d+) )?([^{}|]*)(?:\|([^{}]+))?\}/g;
 const qtySpan = (q, p) => `<span class="qty"${p ? ` data-a="${p.a}"${p.b != null ? ` data-b="${p.b}"` : ''} data-pre="${esc(p.pre)}" data-unit="${esc(p.unit)}"` : ''}>${esc(q)}</span>`;
 const low = s => s.toLowerCase().trim();
@@ -77,7 +78,7 @@ const nice = (v, unit) => {
    const w = Math.floor(v + 1e-9), f = Object.entries(FR).find(([, x]) => Math.abs(v - w - x) < .01); return f ? (w || '') + f[0] : String(Math.round(v * 100) / 100).replace('.', ','); };
 // -> { q: text, p: parts to scale, word, item, share } or { error }
 function amount(r, [all, literal, top, bottom, word, ref]) {
-  if (literal) { const p = parseQ(word); return p ? { q: word.trim(), p, word: '' } : { error: `${all}: Menge nicht lesbar` }; }
+  if (literal) { const p = parseQ(word); return p ? { q: word.trim(), p, word: ref || '' } : { error: `${all}: Menge nicht lesbar` }; }
   const { item, n } = findItem(r, ref || word);
   if (!item) return { error: `${all}: ${n ? `${n} Zutaten passen, bitte "Gruppe/Zutat" angeben` : 'keine passende Zutat'}` };
   const p = item.q && parseQ(item.q), share = top ? top / bottom : 1;
@@ -86,12 +87,12 @@ function amount(r, [all, literal, top, bottom, word, ref]) {
   const s = { ...p, a: +(p.a * share).toFixed(4), b: p.b == null ? null : +(p.b * share).toFixed(4) };
   return { q: `${s.pre}${nice(s.a, s.unit)}${s.b != null ? '–' + nice(s.b, s.unit) : ''}${s.unit ? ' ' + s.unit : ''}`, p: s, word, item, share };
 }
-const withAmounts = (r, t, show) => t.replace(REF, (...m) => { const x = amount(r, m.slice(0, 6)); return x.error ? '' : show(x) + (x.word ? ' ' + x.word : ''); });
-const stepHtml = (r, t) => withAmounts(r, esc(t), x => qtySpan(x.q, x.p)).replace(MARK, (_, l, name) => {
+const withAmounts = (r, t, show) => t.replace(REF, (...m) => { const x = amount(r, m.slice(0, 6)); return x.error ? '' : show(x, x.word ? ' ' + x.word : ''); });
+const stepHtml = (r, t) => withAmounts(r, esc(t), (x, name) => `<b>${qtySpan(x.q, x.p)}${x.p.unit ? name : name.replace(' ', '\u00a0')}</b>`).replace(MARK, (_, l, name) => {
   const min = timerMinutes(l);
   return min ? `<button type="button" class="timer" data-min="${min}" data-name="${name}" aria-label="Timer ${name}, ${l}">${l}</button>` : `<span class="timer">${l}</span>`;
 });
-const stepPlain = (r, t) => withAmounts(r, t, x => x.q).replace(MARK, '$1');
+const stepPlain = (r, t) => withAmounts(r, t, (x, name) => x.q + name).replace(MARK, '$1');
 
 function bringLines(it) {
   if (it.bring === false) return [];

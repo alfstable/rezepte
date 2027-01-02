@@ -74,7 +74,7 @@
     {
       "icon": "whisk",
       "title": "Knoblauchsahne anrühren.",
-      "text": "{Sahne} mit {Knoblauchzehen}, {=1 TL} Salz (gestrichen), Pfeffer und ein paar Abrieben Muskat verrühren. Kräftig würzen, die Kartoffeln nehmen viel Salz."
+      "text": "{Sahne} mit {Knoblauchzehen}, {=1 TL|Salz} (gestrichen), Pfeffer und ein paar Abrieben Muskat verrühren. Kräftig würzen, die Kartoffeln nehmen viel Salz."
     },
     {
       "icon": "grate", "do": "Hobeln",

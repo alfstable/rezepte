@@ -96,7 +96,7 @@
     {
       "icon": "cut",
       "title": "Kräuter, Zwiebeln und Knoblauch fein hacken.",
-      "text": "{Frühlingszwiebeln}, {rote Zwiebel}, {Koriandergrün}, {Knoblauchzehen} und {|Oregano} Oregano, Basilikum und Thymian. Zitrone und Orange heiß waschen, {|Zitronenabrieb} Zitronen- und {|Orangenabrieb} Orangenschale fein abreiben."
+      "text": "{Frühlingszwiebeln}, {rote Zwiebel}, {Koriandergrün}, {Knoblauchzehen} und {Oregano, Basilikum und Thymian|Oregano}. Zitrone und Orange heiß waschen, {Zitronen-|Zitronenabrieb} und {Orangenschale|Orangenabrieb} fein abreiben."
     },
     {
       "icon": "mix",
