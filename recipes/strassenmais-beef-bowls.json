@@ -148,7 +148,7 @@
     {
       "icon": "cut",
       "title": "Süßkartoffeln würfeln und würzen.",
-      "text": "{Süßkartoffeln} schälen, in 2 cm Würfel schneiden, mit {Olivenöl}, Salz, Pfeffer und {|Paprikapulver} Knoblauch-, Zwiebel- und Paprikapulver mischen."
+      "text": "{Süßkartoffeln} schälen, in 2 cm Würfel schneiden, mit {Olivenöl}, Salz, Pfeffer und {Knoblauch-, Zwiebel- und Paprikapulver|Paprikapulver} mischen."
     },
     {
       "icon": "oven", "do": "Garen",
@@ -168,7 +168,7 @@
     {
       "icon": "sear",
       "title": "Hack zuletzt braten, mittelhohe Hitze.",
-      "text": "{=1 EL} Öl in die Pfanne, {Hack} in groben Stücken einlegen und ungestört braun werden lassen, [3–4 Min.|Hack anbraten] Dann zerkrümeln und durchbraten. {Taco-Gewürz} und {=2–3 EL} Wasser einrühren, [1–2 Min.|Hack fertig braten] bis es saftig glänzt."
+      "text": "{=1 EL|Öl} in die Pfanne, {Hack} in groben Stücken einlegen und ungestört braun werden lassen, [3–4 Min.|Hack anbraten] Dann zerkrümeln und durchbraten. {Taco-Gewürz} und {=2–3 EL|Wasser} einrühren, [1–2 Min.|Hack fertig braten] bis es saftig glänzt."
     },
     {
       "icon": "serve",
